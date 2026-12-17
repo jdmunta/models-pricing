@@ -8,6 +8,7 @@ Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok
 - **Double-check links** to each provider's official price list and the OpenRouter page the data comes from (Meta publishes no per-token price list).
 - **AWS Bedrock** columns and filter: each refresh asks OpenRouter which hosts serve each model (`/api/v1/models/{id}/endpoints`, 8 at a time) and keeps the cheapest Amazon Bedrock region. A failed lookup keeps the last known value.
 - Meta covers both `meta/` (Muse) and `meta-llama/` (Llama) models.
+- **Cost comparison**: monthly bill for a workload (presets or your own token volumes) as ranked bars (cheapest or top-priced per provider, or 15 cheapest overall), plus a list-price vs AWS Bedrock dumbbell chart.
 - **AI buddy** answers pricing questions from the table through the AI proxy (OpenAI chat-completions format).
 
 No dependencies; Node 20+.
