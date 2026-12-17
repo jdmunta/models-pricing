@@ -10,8 +10,8 @@
 <meta property="og:url" content="https://model-pricing.up.railway.app/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b5d63">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5d63'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E$%3C/text%3E%3C/svg%3E">
 <title>AI Model Price Comparison</title>
+<script>try { const t = localStorage.getItem('mp-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b5d63%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3E$%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
 <style>
@@ -33,6 +33,12 @@ button,input{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible,th button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 #refresh{background:#fff;color:#0b5d63;border:0;font-weight:600}
+.hdr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.theme{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
+.theme button{min-height:44px;padding:0 12px;border:0;border-radius:0;background:transparent;color:#fff;font-size:14px}
+.theme button+button{border-left:1px solid rgba(255,255,255,.3)}
+.theme button[aria-pressed=true]{background:rgba(255,255,255,.2);font-weight:600}
+.theme button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 #refresh[disabled]{opacity:.7;cursor:progress}
 #status{font-size:14px;margin:6px 0 0;opacity:.9}
 #banner{margin:16px 0 0;padding:12px 14px;border-radius:6px;border:1px solid var(--rule);display:none}
@@ -154,7 +160,14 @@ footer a{color:var(--ac)}
     <p class="unit">Prices are in US dollars per 1 million tokens, about 750,000 words. <b>Input</b> is the text you send; <b>output</b> is the text the model writes back.</p>
   </div>
   <div>
-    <button id="refresh" type="button">Refresh prices</button>
+    <div class="hdr-actions">
+      <button id="refresh" type="button">Refresh prices</button>
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="auto" title="Follow my device setting">Auto</button>
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
     <p id="status">Loading…</p>
   </div>
 </div></header>
@@ -756,6 +769,15 @@ $('copy').addEventListener('click', async () => {
   catch { getSelection().selectAllChildren($('pCode')); b.textContent = 'Press ⌘C / Ctrl+C'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
+
+// Theme: Auto follows the device; Light/Dark force a scheme. Every colour is a light-dark() token, so nothing is recomputed in script.
+function setTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else { delete document.documentElement.dataset.theme; t = 'auto'; }
+  try { t === 'auto' ? localStorage.removeItem('mp-theme') : localStorage.setItem('mp-theme', t); } catch {}
+  document.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.themeSet === t));
+}
+setTheme(document.documentElement.dataset.theme || 'auto');
+document.querySelector('.theme').addEventListener('click', (e) => { const b = e.target.closest('[data-theme-set]'); if (b) setTheme(b.dataset.themeSet); });
 
 const history = [];
 function say(role, text) {
