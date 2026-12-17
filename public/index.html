@@ -82,7 +82,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 .orig{color:var(--mute)}
 .up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
 #buddy{border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:10px}
-#mail a{color:var(--ac)}
+#mail a,.info a,footer a{color:var(--ac)}
 #play{border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:12px}
 #play .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
 #play select,#play input{min-height:44px;width:100%;box-sizing:border-box}
@@ -268,6 +268,7 @@ footer a{color:var(--ac)}
   <div id="about">
     <h2>About</h2>
     <p>This site compares AI model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta, US model makers Amazon, Microsoft, NVIDIA, IBM and Perplexity, and what the same models cost on AWS Bedrock. Refresh pulls the latest published prices; the original price columns keep the first price recorded for each model so price drops and rises stand out.</p>
+    <p>Open source under the MIT license: <a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">source code on GitHub ↗</a>. Spotted a wrong price or a missing model? <a href="https://github.com/jdmunta/models-pricing/issues" target="_blank" rel="noopener">Open an issue ↗</a>.</p>
     <h2 id="contact">Contact</h2>
     <p>Jagadesh Munta<br><span id="mail">jagadesh.munta at gmail dot com</span></p>
   </div>
@@ -284,7 +285,7 @@ footer a{color:var(--ac)}
   </div>
 </section>
 
-<footer class="wrap">Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
+<footer class="wrap"><a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">Source on GitHub</a> · MIT license · Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
 
 <script src="/playground.js"></script>
 <script>
