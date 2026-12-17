@@ -24,7 +24,7 @@ async function start(fetchImpl) {
   fetchImpl = withEndpoints(fetchImpl);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-'));
   const dataFile = path.join(dir, 'prices.json');
-  const server = createServer({ dataFile, fetchImpl });
+  const server = createServer({ dataFile, fetchImpl, env: { REFRESH_COOLDOWN_MIN: '0' } });
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}`;
   return { base, dataFile, close: () => new Promise((r) => server.close(r)) };
@@ -125,4 +125,40 @@ test('buddy falls back when the proxy fails', async () => {
   const { buddyReply } = require('../lib/buddy');
   const r = await buddyReply({ message: 'hi' }, { snapshot: { models: {} }, providers: {}, env: { AI_PROXY_URL: 'u', AI_PROXY_KEY: 'k' }, fetchImpl: async () => ({ ok: false, status: 500 }) });
   assert.equal(r.source, 'fallback'); assert.match(r.reply, /HTTP 500/);
+});
+
+test('refresh within the cooldown returns saved prices without calling upstream', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-'));
+  const dataFile = path.join(dir, 'prices.json');
+  let calls = 0, t = Date.parse('2026-12-17T00:00:00Z');
+  const fetchImpl = withEndpoints(async () => { calls++; return { ok: true, json: async () => payload(2) }; });
+  const s = createServer({ dataFile, fetchImpl, env: { REFRESH_COOLDOWN_MIN: '10' }, now: () => t });
+  await new Promise((r) => s.listen(0, r));
+  const post = () => fetch(`http://127.0.0.1:${s.address().port}/api/refresh`, { method: 'POST' }).then((x) => x.json());
+  try {
+    await post(); assert.equal(calls, 1);
+    t = Date.now() + 3 * 60e3; // saved lastRefreshed is real time; 3 minutes later
+    const r = await post();
+    assert.equal(calls, 1); assert.equal(r.recentMinutes, 3); assert.equal(r.models.length, 2);
+    t = Date.now() + 11 * 60e3;
+    await post(); assert.equal(calls, 2);
+  } finally { await new Promise((r) => s.close(r)); }
+});
+
+test('buddy is capped per visitor and per day without calling the proxy', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-'));
+  let proxied = 0;
+  const aiFetch = async () => { proxied++; return { ok: true, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) }; };
+  const env = { AI_PROXY_URL: 'https://proxy.example', AI_PROXY_KEY: 'k', BUDDY_PER_IP_PER_HOUR: '2', BUDDY_DAILY_LIMIT: '3' };
+  const s = createServer({ dataFile: path.join(dir, 'prices.json'), env, aiFetch });
+  await new Promise((r) => s.listen(0, r));
+  const ask = (ip) => fetch(`http://127.0.0.1:${s.address().port}/api/buddy`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ message: 'hi' }) }).then((x) => x.json());
+  try {
+    assert.equal((await ask('1.1.1.1')).source, 'ai');
+    assert.equal((await ask('1.1.1.1')).source, 'ai');
+    assert.equal((await ask('1.1.1.1')).source, 'limit'); // third from the same visitor
+    assert.equal((await ask('2.2.2.2')).source, 'ai');   // daily total now 3
+    assert.equal((await ask('3.3.3.3')).source, 'limit'); // daily cap
+    assert.equal(proxied, 3);
+  } finally { await new Promise((r) => s.close(r)); }
 });

@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare what AI models cost across OpenAI, Anthropic, Google, xAI, Meta, other US companies and AWS Bedrock: monthly cost for your workload, price charts and ready-to-run curl commands.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compare AI model prices">
+<meta property="og:description" content="147+ AI models from 10 companies, priced side by side: monthly cost for your workload, price charts, AWS Bedrock prices and ready-to-run curl commands.">
+<meta property="og:url" content="https://model-pricing.up.railway.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b5d63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5d63'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia,serif'%3E$%3C/text%3E%3C/svg%3E">
 <title>AI Model Price Comparison</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b5d63%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3E$%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
@@ -695,6 +703,10 @@ async function refresh() {
     if (!r.ok) throw new Error(body.error || 'HTTP ' + r.status);
     state.data = body;
     render();
+    if (body.recentMinutes != null) {
+      banner('ok', `Prices were refreshed ${body.recentMinutes < 1 ? 'less than a minute' : body.recentMinutes + ' minute' + (body.recentMinutes === 1 ? '' : 's')} ago, so these are current. They also refresh automatically every day.`);
+      return;
+    }
     const c = body.changes, n = c.changed.length;
     const detail = c.changed.slice(0, 5).map((x) => `${x.id} ${money(x.from.input)}/${money(x.from.output)} → ${money(x.to.input)}/${money(x.to.output)}`).join('; ');
     banner('ok', n || c.added.length

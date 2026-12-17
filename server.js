@@ -65,8 +65,33 @@ async function addBedrock(fetchImpl, records, concurrency = 8) {
   if (failed) console.error(`[refresh] Bedrock lookup failed for ${failed} of ${records.length} models; kept previous values`);
 }
 
-function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch } = {}) {
+// Fixed-window counter: allow(key) is false once `max` hits land within `windowMs`.
+function limiter(max, windowMs, now = Date.now) {
+  const hits = new Map();
+  return (key) => {
+    const t = now(), h = hits.get(key);
+    if (!h || t - h.start >= windowMs) { hits.set(key, { start: t, n: 1 }); if (hits.size > 5000) hits.clear(); return true; }
+    return ++h.n <= max;
+  };
+}
+
+// Railway's proxy puts the caller first in x-forwarded-for.
+const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
+
+function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch, now = Date.now } = {}) {
   let refreshing = null;
+  // Public page: a refresh within the cooldown returns the saved prices instead of hitting OpenRouter again,
+  // and the buddy (which spends the AI proxy key) is capped per visitor and per day.
+  const cooldownMs = Number(env.REFRESH_COOLDOWN_MIN ?? 10) * 60e3;
+  const buddyPerIp = limiter(Number(env.BUDDY_PER_IP_PER_HOUR ?? 20), 3600e3, now);
+  const buddyDaily = limiter(Number(env.BUDDY_DAILY_LIMIT ?? 500), 86400e3, now);
+
+  const refreshNow = () => (refreshing = refreshing || (async () => {
+    const fresh = await fetchSource(fetchImpl, sourceUrl);
+    const { snapshot, changes } = merge(loadSnapshot(dataFile), fresh);
+    saveSnapshot(dataFile, snapshot);
+    return { snapshot, changes };
+  })().finally(() => { refreshing = null; }));
 
   const send = (res, code, body) => {
     res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
@@ -75,22 +100,19 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
 
   const payload = (snap, extra = {}) => ({ buddy: aiEnabled(env), providers: PROVIDERS, bedrock: BEDROCK, source: snap.source, lastRefreshed: snap.lastRefreshed, models: Object.values(snap.models), ...extra });
 
-  return http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     try {
       if (url.pathname === '/api/prices' && req.method === 'GET') {
         return send(res, 200, payload(loadSnapshot(dataFile)));
       }
       if (url.pathname === '/api/refresh' && req.method === 'POST') {
-        // Coalesce concurrent clicks into one upstream fetch.
-        refreshing = refreshing || (async () => {
-          const fresh = await fetchSource(fetchImpl, sourceUrl);
-          const { snapshot, changes } = merge(loadSnapshot(dataFile), fresh);
-          saveSnapshot(dataFile, snapshot);
-          return { snapshot, changes };
-        })().finally(() => { refreshing = null; });
+        const saved = loadSnapshot(dataFile), age = now() - Date.parse(saved.lastRefreshed || 0);
+        if (!refreshing && age < cooldownMs) {
+          return send(res, 200, payload(saved, { recentMinutes: Math.floor(age / 60e3), changes: { added: [], changed: [], unchanged: Object.keys(saved.models).length } }));
+        }
         try {
-          const { snapshot, changes } = await refreshing;
+          const { snapshot, changes } = await refreshNow(); // concurrent clicks share one upstream fetch
           return send(res, 200, payload(snapshot, { changes }));
         } catch (err) {
           console.error('[refresh] failed:', err.message);
@@ -99,6 +121,9 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
       }
       if (url.pathname === '/api/buddy' && req.method === 'POST') {
         const body = await readJson(req);
+        if (aiEnabled(env) && !(buddyPerIp(clientIp(req)) && buddyDaily('all'))) {
+          return send(res, 200, { source: 'limit', reply: 'The pricing buddy has answered a lot of questions recently and is taking a short break. Please try again later; the tables and charts above have the same prices.' });
+        }
         const out = await buddyReply(body, { snapshot: loadSnapshot(dataFile), providers: PROVIDERS, env, fetchImpl: aiFetch });
         return send(res, 200, out);
       }
@@ -108,12 +133,14 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
       if (!file.startsWith(PUBLIC_DIR + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         return send(res, 404, { error: 'Not found' });
       }
-      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'cache-control': 'no-cache' });
       fs.createReadStream(file).pipe(res);
     } catch (err) {
       if (!res.headersSent) send(res, err.status || 500, { error: err.message });
     }
   });
+  server.refreshNow = refreshNow;
+  return server;
 }
 
 const SEED_FILE = path.join(__dirname, 'data', 'prices.json');
@@ -130,7 +157,20 @@ function resolveDataFile(env = process.env) {
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 21300;
-  createServer({ dataFile: resolveDataFile() }).listen(port, () => console.log(`Models pricing dashboard on http://localhost:${port}`));
+  const dataFile = resolveDataFile();
+  const server = createServer({ dataFile });
+  server.listen(port, () => console.log(`Models pricing dashboard on http://localhost:${port}`));
+  // Keep prices fresh without anyone clicking Refresh: check hourly, refresh when older than AUTO_REFRESH_HOURS (0 = off).
+  const maxAgeH = Number(process.env.AUTO_REFRESH_HOURS ?? 24);
+  if (maxAgeH > 0) {
+    const tick = () => {
+      const last = Date.parse(loadSnapshot(dataFile).lastRefreshed || 0);
+      if (Date.now() - last < maxAgeH * 3600e3) return;
+      server.refreshNow().then(({ changes: c }) => console.log(`[auto-refresh] ${c.added.length} added, ${c.changed.length} changed`),
+        (e) => console.error('[auto-refresh] failed:', e.message));
+    };
+    setTimeout(tick, 30e3).unref(); setInterval(tick, 3600e3).unref();
+  }
 }
 
-module.exports = { createServer, fetchSource, resolveDataFile };
+module.exports = { createServer, fetchSource, resolveDataFile, limiter };

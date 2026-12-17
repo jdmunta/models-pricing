@@ -30,6 +30,9 @@ npm run refresh    # refresh data/prices.json from the command line
 | `DATA_FILE` | Where the price snapshot lives, e.g. `/data/prices.json` on a Railway volume. Seeded from `data/prices.json` on first start. |
 | `AI_PROXY_URL`, `AI_PROXY_KEY` | AI proxy for the buddy (same values as the value-demand project). Without them the buddy says it is not configured. |
 | `AI_MODEL` | Optional model name passed to the proxy. |
+| `REFRESH_COOLDOWN_MIN` | A Refresh within this many minutes of the last one returns the saved prices without calling OpenRouter (default 10). |
+| `AUTO_REFRESH_HOURS` | The server refreshes by itself when prices are older than this (checked hourly; default 24, 0 turns it off). |
+| `BUDDY_PER_IP_PER_HOUR`, `BUDDY_DAILY_LIMIT` | Caps on buddy questions per visitor per hour (default 20) and in total per day (default 500), so a public link can't run up the AI proxy bill. Over the cap the buddy says it is taking a break. |
 
 ## API
 
