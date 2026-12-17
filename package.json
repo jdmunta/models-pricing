@@ -2,7 +2,8 @@
   "name": "models-pricing-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "Compare LLM model prices across OpenAI, Anthropic, Google, xAI and Meta, with live refresh and original-price tracking.",
+  "description": "Compare AI model prices across OpenAI, Anthropic, Google, xAI, Meta, other US model makers and AWS Bedrock.",
+  "license": "MIT",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
