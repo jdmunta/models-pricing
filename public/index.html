@@ -109,6 +109,7 @@ a.oid{color:inherit;text-decoration:none}
 .gp .dot{stroke:var(--bg);stroke-width:2}
 .gp .dot.lst{fill:var(--bar2)}.gp .dot.best{fill:var(--ac)}.gp .dot.bed{fill:var(--bedrock)}.gp .dot.mute{fill:var(--gmaj)}
 .gp .conn{stroke:var(--mute);stroke-width:2}
+.gp .lead{stroke:var(--mute);stroke-width:1}
 .gp .iso{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:6 4}
 .gp .isol{fill:var(--mute);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 .legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:0 0 8px}
@@ -447,12 +448,15 @@ function dotPlot(svg, rows, unitLabel) {
 
 // Price map: input vs output price, log–log, with equal-monthly-cost lines for the workload.
 function priceMap(svg, models, inM, outM, hl) {
-  const W = svg.clientWidth || 600, H = Math.round(Math.min(Math.max(W * 0.62, 300), 520));
+  const W = svg.clientWidth || 600, H = Math.round(Math.min(Math.max(W * 0.7, 320), 680));
   const box = { l: 58, r: W - 14, t: 30, b: H - 40 };
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
   const x = logScale(models.map((m) => m.input), box.l, box.r);
   const yl = logScale(models.map((m) => m.output), box.b, box.t);
   let g = paper(x, yl, box, money, money);
+  const reserved = [];
+  measure.font = '12px Inter, system-ui, sans-serif';
+  const titleBox = { l: box.l - 2, r: box.l + 6 + measure.measureText('↑ Output price, $ per 1M tokens').width, t: box.t - 24, b: box.t - 4 };
   g += `<text class="tick" x="${box.r}" y="${box.b + 34}" text-anchor="end">Input price, $ per 1M tokens →</text>`;
   g += `<text class="tick" x="${box.l}" y="${box.t - 10}">↑ Output price, $ per 1M tokens</text>`;
   // Equal-cost curves: inM*x + outM*y = C, for each decade C in view.
@@ -467,35 +471,78 @@ function priceMap(svg, models, inM, outM, hl) {
       }
       if (pts.length < 2) continue;
       g += `<polyline class="iso" points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`;
-      const [lx, ly] = pts[Math.min(pts.length - 1, Math.floor(pts.length * 0.4))];
-      g += `<text class="isol" x="${lx + 4}" y="${ly - 5}">${bill(C)}/mo</text>`;
+      // Slide the label along its curve until it clears the axis title and the other curve labels.
+      measure.font = '12px Inter, system-ui, sans-serif';
+      const tw = measure.measureText(bill(C) + '/mo').width;
+      let spot = null;
+      for (const f of [0.4, 0.55, 0.3, 0.7, 0.2, 0.85]) {
+        const [lx, ly] = pts[Math.min(pts.length - 1, Math.floor(pts.length * f))];
+        const r = { l: lx + 2, r: lx + 8 + tw, t: ly - 18, b: ly - 1 };
+        if (r.r > box.r || r.t < box.t - 22) continue;
+        if (![titleBox, ...reserved].some((p) => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t)) { spot = [lx, ly, r]; break; }
+      }
+      if (spot) { g += `<text class="isol" x="${spot[0] + 4}" y="${spot[1] - 5}">${bill(C)}/mo</text>`; reserved.push(spot[2]); }
     }
   }
   const order = [...models].sort((a, b) => (a.provider === hl) - (b.provider === hl)); // highlighted drawn on top
-  // Labels for the highlighted provider: one per position ("Fable 5.1 +2"), skipped if it would overlap one already placed.
-  const labels = {}, placed = [];
-  if (hl) {
-    const groups = {};
-    for (const m of models.filter((m) => m.provider === hl).sort((a, b) => b.released?.localeCompare(a.released || '') || 0)) {
-      const k = x.f(m.input).toFixed(0) + ',' + yl.f(m.output).toFixed(0); (groups[k] ||= []).push(m);
-    }
-    measure.font = '12px Inter, system-ui, sans-serif';
-    for (const ms of Object.values(groups).sort((a, b) => b.length - a.length)) {
-      const m = ms[0], text = shortName(m) + (ms.length > 1 ? ` +${ms.length - 1}` : '');
-      const bx = x.f(m.input) + 9, by = yl.f(m.output) - 8, w = measure.measureText(text).width;
-      const r = { l: bx, r: bx + w, t: by, b: by + 14 };
-      if (r.r > box.r || placed.some((p) => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t)) continue;
-      placed.push(r); labels[m.id] = text;
-    }
-  }
+  const pos = (m) => [x.f(m.input), yl.f(m.output)];
+  // Dots first, coloured by provider (or grey when another provider is highlighted).
   for (const m of order) {
-    const on = !hl || m.provider === hl, cx = x.f(m.input).toFixed(1), cy = yl.f(m.output).toFixed(1);
+    const on = !hl || m.provider === hl, [cx, cy] = pos(m);
     g += `<g class="sp" tabindex="0" data-id="${esc(m.id)}" role="button" aria-label="${esc(m.name)} ${money(m.input)} in ${money(m.output)} out">` +
-      `<circle class="hit" cx="${cx}" cy="${cy}" r="11"/><circle class="dot ${on ? (hl ? 'hl' : 'lst') : 'mute'}" cx="${cx}" cy="${cy}" r="${on && hl ? 6 : 5}"${on && hl ? ` style="fill:var(--${esc(hl)})"` : ''}/>` + '</g>';
+      `<circle class="hit" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11"/><circle class="dot${on ? '' : ' mute'}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${on && hl ? 6 : 5}"${on ? ` style="fill:var(--${esc(m.provider)})"` : ''}/></g>`;
   }
-  for (const m of models) if (labels[m.id]) g += `<text class="pl" x="${(x.f(m.input) + 9).toFixed(1)}" y="${(yl.f(m.output) + 4).toFixed(1)}">${esc(labels[m.id])}</text>`;
+  g += placeLabels(models.filter((m) => !hl || m.provider === hl), models, pos, box, hl ? 12 : 11, hl ? shortName : fullShort, reserved, !hl && W < 560);
   svg.innerHTML = g;
 }
+
+// Name without the noise: "(…)" notes and "Instruct"; keeps the family word so names stand alone.
+const fullShort = (m) => m.name.replace(/\s*\(.*?\)/g, '').replace(/\s+Instruct$/i, '').replace(/\s+Preview\b.*$/i, ' prev').trim();
+
+// Direct annotations: one label per dot position ("Opus 5 +4" for shared prices), tried at 4 near spots and
+// 8 farther spots (with a leader line); a label never covers another label or a dot. Unplaced ones keep the tooltip.
+function placeLabels(list, all, pos, box, size, name, reserved = [], endsOnly = false) {
+  const font = `${size}px Inter, system-ui, sans-serif`; measure.font = font;
+  const groups = {};
+  const rank = (m) => (m.released || '');
+  for (const m of [...list].sort((a, b) => rank(b).localeCompare(rank(a)))) {
+    const [px, py] = pos(m), k = px.toFixed(0) + ',' + py.toFixed(0); (groups[k] ||= []).push(m);
+  }
+  // Priority: each provider's cheapest and priciest, then shared positions, then newest.
+  const ends = new Set();
+  for (const k of new Set(list.map((m) => m.provider))) {
+    const ms = list.filter((m) => m.provider === k);
+    ends.add(ms.reduce((a, b) => a.input + a.output <= b.input + b.output ? a : b).id);
+    ends.add(ms.reduce((a, b) => a.input + a.output >= b.input + b.output ? a : b).id);
+  }
+  const gs = Object.values(groups).sort((a, b) =>
+    (b.some((m) => ends.has(m.id)) - a.some((m) => ends.has(m.id))) || (b.length - a.length) || rank(b[0]).localeCompare(rank(a[0])));
+  const h = size + 3, placed = [...reserved];
+  const dots = all.map((m) => { const [px, py] = pos(m); return { l: px - 6, r: px + 6, t: py - 6, b: py + 6 }; });
+  const hit = (r) => r.l < box.l + 2 || r.r > box.r - 2 || r.t < box.t + 2 || r.b > box.b - 2 ||
+    placed.some((p) => r.l < p.r + 2 && r.r > p.l - 2 && r.t < p.b && r.b > p.t) || dots.some((d) => r.l < d.r && r.r > d.l && r.t < d.b && r.b > d.t);
+  let out = '';
+  for (const ms of gs) {
+    if (endsOnly && !ms.some((m) => ends.has(m.id))) continue; // narrow screens: each provider's cheapest and priciest only
+    const m = ms[0], text = name(m) + (ms.length > 1 ? ` +${ms.length - 1}` : '');
+    const w = measure.measureText(text).width, [px, py] = pos(m);
+    const spots = [[9, -h / 2], [-9 - w, -h / 2], [-w / 2, -h - 7], [-w / 2, 7],
+      [16, -h - 12], [16, 12], [-16 - w, -h - 12], [-16 - w, 12], [-w / 2, -h - 22], [-w / 2, 22], [30, -h / 2], [-30 - w, -h / 2]];
+    for (const [i, [dx, dy]] of spots.entries()) {
+      const r = { l: px + dx, r: px + dx + w, t: py + dy, b: py + dy + h };
+      if (hit(r)) continue;
+      placed.push(r);
+      if (i >= 4) { // leader from the dot's edge to the nearest point of the label box
+        const lx = Math.max(r.l, Math.min(px, r.r)), ly = Math.max(r.t, Math.min(py, r.b)), d = Math.hypot(lx - px, ly - py) || 1;
+        out += `<line class="lead" x1="${(px + (lx - px) / d * 6).toFixed(1)}" y1="${(py + (ly - py) / d * 6).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}"/>`;
+      }
+      out += `<text class="pl" style="font-size:${size}px" x="${r.l.toFixed(1)}" y="${(r.b - 4).toFixed(1)}">${esc(text)}</text>`;
+      break;
+    }
+  }
+  return out;
+}
+
 
 function renderCost() {
   const { inM, outM } = work(), P = state.data.providers, models = state.data.models, view = $('view').value;
