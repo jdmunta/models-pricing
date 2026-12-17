@@ -285,7 +285,7 @@ footer a{color:var(--ac)}
   </div>
 </section>
 
-<footer class="wrap"><a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">Source on GitHub</a> · MIT license · Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
+<footer class="wrap"><a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">Source on GitHub</a> · MIT license · <a href="/stats">Usage stats</a> · Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
 
 <script src="/playground.js"></script>
 <script>
@@ -733,6 +733,10 @@ async function refresh() {
   } finally { btn.disabled = false; btn.textContent = 'Refresh prices'; }
 }
 
+// Usage counter (daily totals only, no cookies): see /stats.
+function count(kind) { try { navigator.sendBeacon('/api/hit', JSON.stringify({ kind })); } catch {} }
+count('visits');
+
 // Playground: curl command for the chosen model, through the maker's API or OpenRouter.
 const play = { id: '', via: 'native' };
 try { Object.assign(play, JSON.parse(localStorage.getItem('mp-play') || '{}')); } catch {}
@@ -768,6 +772,7 @@ $('pPrompt').addEventListener('input', () => renderPlay());
 document.querySelector('#play .via').addEventListener('click', (e) => { const b = e.target.closest('button[data-via]'); if (b && !b.disabled) { play.via = b.dataset.via; renderPlay(); } });
 $('copy').addEventListener('click', async () => {
   const b = $('copy'), text = $('pCode').textContent;
+  count('tries');
   try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
   catch { getSelection().selectAllChildren($('pCode')); b.textContent = 'Press ⌘C / Ctrl+C'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);

@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { PROVIDERS, BEDROCK, SOURCE_URL, endpointsUrl, pickBedrock, normalize, emptySnapshot, merge } = require('./lib/pricing');
 const { aiEnabled, buddyReply } = require('./lib/buddy');
+const { createStats } = require('./lib/stats');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -78,13 +79,15 @@ function limiter(max, windowMs, now = Date.now) {
 // Railway's proxy puts the caller first in x-forwarded-for.
 const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
 
-function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch, now = Date.now } = {}) {
+function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch, now = Date.now, stats = createStats({ file: path.join(path.dirname(dataFile), 'stats.json'), now }) } = {}) {
   let refreshing = null;
   // Public page: a refresh within the cooldown returns the saved prices instead of hitting OpenRouter again,
   // and the buddy (which spends the AI proxy key) is capped per visitor and per day.
   const cooldownMs = Number(env.REFRESH_COOLDOWN_MIN ?? 10) * 60e3;
   const buddyPerIp = limiter(Number(env.BUDDY_PER_IP_PER_HOUR ?? 20), 3600e3, now);
   const buddyDaily = limiter(Number(env.BUDDY_DAILY_LIMIT ?? 500), 86400e3, now);
+  const hitsPerIp = limiter(300, 3600e3, now); // stops one client inflating the usage counts
+  const who = (req) => ({ ip: clientIp(req), ua: String(req.headers['user-agent'] || '') });
 
   const refreshNow = () => (refreshing = refreshing || (async () => {
     const fresh = await fetchSource(fetchImpl, sourceUrl);
@@ -119,16 +122,25 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
           return send(res, 502, { error: `Refresh failed: ${err.message}. Showing last saved prices.` });
         }
       }
+      if (url.pathname === '/api/hit' && req.method === 'POST') {
+        const { kind } = await readJson(req, 1024);
+        if ((kind === 'visits' || kind === 'tries') && hitsPerIp(clientIp(req))) stats.hit(kind, who(req));
+        res.writeHead(204, { 'cache-control': 'no-store' }); return res.end();
+      }
+      if (url.pathname === '/api/stats' && req.method === 'GET') {
+        return send(res, 200, stats.summary());
+      }
       if (url.pathname === '/api/buddy' && req.method === 'POST') {
         const body = await readJson(req);
         if (aiEnabled(env) && !(buddyPerIp(clientIp(req)) && buddyDaily('all'))) {
           return send(res, 200, { source: 'limit', reply: 'The pricing buddy has answered a lot of questions recently and is taking a short break. Please try again later; the tables and charts above have the same prices.' });
         }
+        stats.hit('questions', who(req));
         const out = await buddyReply(body, { snapshot: loadSnapshot(dataFile), providers: PROVIDERS, env, fetchImpl: aiFetch });
         return send(res, 200, out);
       }
       if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
-      const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '');
+      const rel = url.pathname === '/' ? 'index.html' : url.pathname === '/stats' ? 'stats.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '');
       const file = path.join(PUBLIC_DIR, rel);
       if (!file.startsWith(PUBLIC_DIR + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         return send(res, 404, { error: 'Not found' });
@@ -140,6 +152,7 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
     }
   });
   server.refreshNow = refreshNow;
+  server.stats = stats;
   return server;
 }
 
@@ -160,6 +173,7 @@ if (require.main === module) {
   const dataFile = resolveDataFile();
   const server = createServer({ dataFile });
   server.listen(port, () => console.log(`Models pricing dashboard on http://localhost:${port}`));
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { server.stats.flush(); process.exit(0); }); // keep the last counts on redeploy
   // Keep prices fresh without anyone clicking Refresh: check hourly, refresh when older than AUTO_REFRESH_HOURS (0 = off).
   const maxAgeH = Number(process.env.AUTO_REFRESH_HOURS ?? 24);
   if (maxAgeH > 0) {

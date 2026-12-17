@@ -18,6 +18,7 @@ Prices are in US dollars per 1 million tokens (about 750,000 words). *Input* is 
 - **Check prices at the source**: links to each company's official price list.
 - **Refresh**: pulls the latest prices on demand, and the server refreshes on its own once a day.
 - Light, dark or automatic theme.
+- **Usage stats** at [`/stats`](https://model-pricing.up.railway.app/stats): visitors, visits, questions and Try copies per day. No cookies or third-party trackers; a visitor is a hash of address + browser + a salt replaced every day, so people are counted per day but never identified. Saved next to the prices (`stats.json` beside `DATA_FILE`).
 
 ## Where the prices come from
 
@@ -61,6 +62,8 @@ Any Node host works: `npm start`, with `PORT` set by the host. The live site run
 
 - `GET /api/prices` → `{ buddy, providers, bedrock, source, lastRefreshed, models[] }`
 - `POST /api/refresh` → the same plus `changes: { added, changed, unchanged }`; within the cooldown it adds `recentMinutes` and returns the saved prices; `502` keeps saved prices on failure.
+- `POST /api/hit` `{ kind: "visits" | "tries" }` → `204` (bots ignored, 300 per address per hour)
+- `GET /api/stats` → `{ since, today, last7, last30, all, days[] }`
 - `POST /api/buddy` `{ message, history? }` → `{ source: "ai" | "fallback" | "limit", reply }`
 
 ## Project layout
@@ -69,6 +72,8 @@ Any Node host works: `npm start`, with `PORT` set by the host. The live site run
 | --- | --- |
 | `server.js` | HTTP server: static files, JSON API, refresh, rate limits, daily auto-refresh. |
 | `lib/pricing.js` | Provider list, normalising OpenRouter data, merging snapshots (original price, history), Bedrock price pick. |
+| `lib/stats.js` | Daily usage counter (privacy-friendly unique visitors). |
+| `public/stats.html` | The usage stats page. |
 | `lib/buddy.js` | Price assistant: builds the price table context and calls the AI endpoint. |
 | `public/index.html` | The whole page: layout, charts (SVG) and behaviour, no framework. |
 | `public/playground.js` | Builds the `curl` commands. |
