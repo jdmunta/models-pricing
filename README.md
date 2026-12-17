@@ -1,11 +1,12 @@
 # Models Pricing
 
-Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta.
+Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta, the US model makers Amazon, Microsoft, NVIDIA, IBM and Perplexity, and the same models' prices on AWS Bedrock.
 
 - **Refresh** pulls the latest prices from the OpenRouter models API (`/api/v1/models`, no key needed).
 - **Original price** columns keep the first price recorded for each model; the Change column shows the move since.
 - **Labelled price strip**: every model's input price on a log scale with a short name; click a model or provider name to jump to it in the table.
 - **Double-check links** to each provider's official price list and the OpenRouter page the data comes from (Meta publishes no per-token price list).
+- **AWS Bedrock** columns and filter: each refresh asks OpenRouter which hosts serve each model (`/api/v1/models/{id}/endpoints`, 8 at a time) and keeps the cheapest Amazon Bedrock region. A failed lookup keeps the last known value.
 - Meta covers both `meta/` (Muse) and `meta-llama/` (Llama) models.
 - **AI buddy** answers pricing questions from the table through the AI proxy (OpenAI chat-completions format).
 

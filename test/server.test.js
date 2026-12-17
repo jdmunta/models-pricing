@@ -11,7 +11,17 @@ const payload = (input) => ({ data: [
   { id: 'meta-llama/llama-w', name: 'Meta: Llama W', pricing: { prompt: '0.0000001', completion: '0.0000003' }, context_length: 1000, created: 1700000000 },
 ] });
 
+// Fake upstream: models list for the source URL, an endpoints list (GPT X on Bedrock) for per-model lookups.
+const withEndpoints = (models) => async (url) => {
+  if (String(url).endsWith('/endpoints')) {
+    const onBedrock = String(url).includes('openai/gpt-x');
+    return { ok: true, json: async () => ({ data: { endpoints: onBedrock ? [{ provider_name: 'Amazon Bedrock', tag: 'amazon-bedrock', pricing: { prompt: '0.0000018', completion: '0.000009' } }] : [] } }) };
+  }
+  return models(url);
+};
+
 async function start(fetchImpl) {
+  fetchImpl = withEndpoints(fetchImpl);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-'));
   const dataFile = path.join(dir, 'prices.json');
   const server = createServer({ dataFile, fetchImpl });
@@ -33,6 +43,9 @@ test('refresh fetches, saves and later reports price changes against the origina
     assert.equal(r.changes.changed.length, 1);
     const g = (await fetch(s.base + '/api/prices').then((x) => x.json())).models.find((m) => m.id === 'openai/gpt-x');
     assert.equal(g.input, 1.5); assert.equal(g.originalInput, 2);
+    assert.deepEqual(g.bedrock, { input: 1.8, output: 9, regions: 1 });
+    const l = (await fetch(s.base + '/api/prices').then((x) => x.json())).models.find((m) => m.id === 'meta-llama/llama-w');
+    assert.equal(l.bedrock, null);
   } finally { await s.close(); }
 });
 

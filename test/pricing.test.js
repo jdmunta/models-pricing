@@ -73,3 +73,31 @@ test('every provider has an https pricing link and at least one id prefix', () =
     assert.ok(p.prefixes.length > 0);
   }
 });
+
+test('pickBedrock takes the cheapest Bedrock region, null when not hosted, throws on bad payload', () => {
+  const { pickBedrock } = require('../lib/pricing');
+  const ep = (provider_name, tag, p, c) => ({ provider_name, tag, pricing: { prompt: String(p), completion: String(c) } });
+  assert.deepEqual(pickBedrock({ data: { endpoints: [
+    ep('Azure', 'azure', 0.0000005, 0.000001),
+    ep('Amazon Bedrock', 'amazon-bedrock/eu-west-1', 0.00000018, 0.0000007),
+    ep('Amazon Bedrock', 'amazon-bedrock', 0.00000015, 0.0000006),
+  ] } }), { input: 0.15, output: 0.6, regions: 2 });
+  assert.equal(pickBedrock({ data: { endpoints: [ep('Anthropic', 'anthropic', 1, 1)] } }), null);
+  assert.throws(() => pickBedrock({}), /Unexpected/);
+});
+
+test('merge keeps the last known Bedrock price when a lookup failed, and updates it otherwise', () => {
+  const base = { id: 'amazon/nova', provider: 'amazon', name: 'Nova', input: 1, output: 2, context: 1, released: null };
+  const r1 = merge(emptySnapshot(), [{ ...base, bedrock: { input: 1, output: 2, regions: 1 } }], 't1');
+  const r2 = merge(r1.snapshot, [{ ...base }], 't2'); // lookup failed -> undefined
+  assert.deepEqual(r2.snapshot.models['amazon/nova'].bedrock, { input: 1, output: 2, regions: 1 });
+  const r3 = merge(r2.snapshot, [{ ...base, bedrock: null }], 't3'); // no longer on Bedrock
+  assert.equal(r3.snapshot.models['amazon/nova'].bedrock, null);
+});
+
+test('normalize maps the US providers and drops negative (dynamic) prices', () => {
+  const out = normalize(src([m('amazon/nova-pro-v1', 0.0000008, 0.0000032), m('microsoft/phi-4', 0.00000007, 0.00000014),
+    m('nvidia/nemotron', 0.00000006, 0.00000024), m('ibm-granite/granite', 0.00000006, 0.00000015), m('perplexity/sonar', 0.000001, 0.000001),
+    m('nvidia/switchyard', -1, -1)]));
+  assert.deepEqual(out.map((r) => r.provider), ['amazon', 'microsoft', 'nvidia', 'ibm', 'perplexity']);
+});

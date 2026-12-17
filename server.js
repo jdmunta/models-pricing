@@ -2,7 +2,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { PROVIDERS, SOURCE_URL, normalize, emptySnapshot, merge } = require('./lib/pricing');
+const { PROVIDERS, BEDROCK, SOURCE_URL, endpointsUrl, pickBedrock, normalize, emptySnapshot, merge } = require('./lib/pricing');
 const { aiEnabled, buddyReply } = require('./lib/buddy');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -43,7 +43,26 @@ async function fetchSource(fetchImpl, url) {
   if (!res.ok) throw new Error(`Source returned HTTP ${res.status}`);
   const records = normalize(await res.json());
   if (records.length === 0) throw new Error('Source returned no models for the tracked providers');
+  await addBedrock(fetchImpl, records);
   return records;
+}
+
+// Look up each model's hosts (8 at a time) and attach its AWS Bedrock price. A failed lookup leaves
+// bedrock undefined so merge keeps the last known value instead of erasing it.
+async function addBedrock(fetchImpl, records, concurrency = 8) {
+  let i = 0, failed = 0;
+  const worker = async () => {
+    while (i < records.length) {
+      const r = records[i++];
+      try {
+        const res = await fetchImpl(endpointsUrl(r.id), { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        r.bedrock = pickBedrock(await res.json());
+      } catch { failed++; }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, records.length) }, worker));
+  if (failed) console.error(`[refresh] Bedrock lookup failed for ${failed} of ${records.length} models; kept previous values`);
 }
 
 function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch } = {}) {
@@ -54,7 +73,7 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
     res.end(JSON.stringify(body));
   };
 
-  const payload = (snap, extra = {}) => ({ buddy: aiEnabled(env), providers: PROVIDERS, source: snap.source, lastRefreshed: snap.lastRefreshed, models: Object.values(snap.models), ...extra });
+  const payload = (snap, extra = {}) => ({ buddy: aiEnabled(env), providers: PROVIDERS, bedrock: BEDROCK, source: snap.source, lastRefreshed: snap.lastRefreshed, models: Object.values(snap.models), ...extra });
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
