@@ -1,0 +1,30 @@
+# Models Pricing
+
+Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta.
+
+- **Refresh** pulls the latest prices from the OpenRouter models API (`/api/v1/models`, no key needed).
+- **Original price** columns keep the first price recorded for each model; the Change column shows the move since.
+- **AI buddy** answers pricing questions from the table through the AI proxy (OpenAI chat-completions format).
+
+No dependencies; Node 20+.
+
+```sh
+npm start          # http://localhost:21300 (or $PORT)
+npm test           # unit + API tests
+npm run refresh    # refresh data/prices.json from the command line
+```
+
+## Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | HTTP port (default 21300) |
+| `DATA_FILE` | Where the price snapshot lives, e.g. `/data/prices.json` on a Railway volume. Seeded from `data/prices.json` on first start. |
+| `AI_PROXY_URL`, `AI_PROXY_KEY` | AI proxy for the buddy (same values as the value-demand project). Without them the buddy says it is not configured. |
+| `AI_MODEL` | Optional model name passed to the proxy. |
+
+## API
+
+- `GET /api/prices` → `{ buddy, providers, source, lastRefreshed, models[] }`
+- `POST /api/refresh` → same plus `changes: { added, changed, unchanged }`; `502` keeps saved prices on failure
+- `POST /api/buddy` `{ message, history? }` → `{ source: "ai" | "fallback", reply }`

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Models pricing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b5d63%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mute:light-dark(#5b6469,#94a3a8);--ac:light-dark(#0b5d63,#5fc3c9);--rule:light-dark(#dde2e4,#26343a);--band:light-dark(#0b5d63,#0f2a2d);--up:light-dark(#b42318,#ff8a7a);--down:light-dark(#0b7a3e,#6fdc9c);
+--openai:light-dark(#14161a,#e6ecee);--anthropic:light-dark(#c2410c,#fb923c);--google:light-dark(#1d4ed8,#7aa7ff);--xai:light-dark(#6b7280,#b8c0c8);--meta:light-dark(#0e7490,#5fc3c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding-block:28px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(30px,4.5vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 8px;max-width:22ch}
+header p{margin:0;opacity:.85;font-size:15px}
+h2{font:400 24px/1.2 "Libre Caslon Text",Georgia,serif;margin:36px 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,th button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#refresh{background:#fff;color:#0b5d63;border:0;font-weight:600}
+#refresh[disabled]{opacity:.7;cursor:progress}
+#status{font-size:14px;margin:6px 0 0;opacity:.9}
+#banner{margin:16px 0 0;padding:12px 14px;border-radius:6px;border:1px solid var(--rule);display:none}
+#banner.ok{display:block;border-color:var(--ac)}#banner.err{display:block;border-color:var(--up);color:var(--up)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:1px solid var(--rule);margin-top:20px}
+.tile{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.tile b{display:block;font-size:15px}
+.tile .big{font:400 30px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--ac)}
+.tile small{display:block;color:var(--mute);font-size:13px}
+.strip{display:grid;gap:4px;margin-top:8px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;min-height:34px}
+.row span{font-size:14px;font-weight:600}
+.track{position:relative;height:22px;border-bottom:1px solid var(--rule)}
+.dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;opacity:.7;border:1px solid var(--bg)}
+.axis{position:relative;height:20px;margin-left:calc(7.5em + 12px);font-size:13px;color:var(--mute)}
+.axis i{position:absolute;transform:translateX(-50%);font-style:normal}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.chip{border-radius:22px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#q{min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+label.tog{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{font-weight:600;font-size:14px;color:var(--mute);vertical-align:bottom}
+th button{all:unset;cursor:pointer;padding:4px 0}
+th button[data-dir]::after{content:" ↑";color:var(--ac)}th button[data-dir=desc]::after{content:" ↓"}
+td .p{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+td small{display:block;color:var(--mute);font-size:13px}
+.orig{color:var(--mute)}
+.up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
+#buddy{border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:10px}
+#log{display:grid;gap:10px;max-height:420px;overflow-y:auto}
+.msg{padding:10px 12px;border-radius:8px;white-space:pre-wrap;max-width:80ch}
+.msg.user{background:var(--ac);color:var(--bg);justify-self:end}
+.msg.ai{background:light-dark(#eef4f4,#16262a)}
+.msg.note{color:var(--mute);font-size:14px;padding:0}
+#ask{display:flex;gap:8px;flex-wrap:wrap}#ask input{flex:1 1 240px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+#ask button{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}.sugg button{font-size:14px;min-height:36px;border-radius:18px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px;border-top:1px solid var(--rule);margin-top:40px}
+.info p,.info li{font-size:15px;color:var(--mute)}.info ul{padding-left:18px;margin:0}
+footer{color:var(--mute);font-size:13px;padding:32px 0 48px}
+footer a{color:var(--ac)}
+@media(prefers-reduced-motion:no-preference){.dot{transition:left .3s}}
+@media(max-width:600px){table{font-size:14px}.row{grid-template-columns:5.5em minmax(0,1fr)}.axis{margin-left:calc(5.5em + 12px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1 id="headline">LLM prices across five providers</h1>
+    <p>OpenAI, Anthropic, Google, xAI (Grok) and Meta · USD per 1M tokens</p>
+  </div>
+  <div>
+    <button id="refresh" type="button">Refresh prices</button>
+    <p id="status">Loading…</p>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="banner" role="status" aria-live="polite"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Input price spread by provider</h2>
+  <p class="sub">Each dot is one model's input price, log scale. Hover a dot for the model.</p>
+  <div class="strip" id="strip"></div>
+  <div class="axis" id="axis"></div>
+
+  <h2>Ask the pricing buddy</h2>
+  <p class="sub">An AI assistant that answers from the price table on this page.</p>
+  <div id="buddy">
+    <div id="log" aria-live="polite"></div>
+    <div class="sugg" id="sugg">
+      <button type="button">Cheapest model from each provider?</button>
+      <button type="button">Cost of 10M input + 2M output tokens on the top Anthropic and OpenAI models?</button>
+      <button type="button">Which models have the largest context window under $1 input?</button>
+    </div>
+    <form id="ask"><input id="msg" type="text" placeholder="Ask about models and prices" aria-label="Ask the pricing buddy" maxlength="2000" autocomplete="off"><button type="submit" id="send">Ask</button></form>
+  </div>
+
+  <h2>All models</h2>
+  <p class="sub">Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
+  <div class="controls">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input id="q" type="search" placeholder="Search models" aria-label="Search models">
+    <label class="tog"><input id="changed" type="checkbox"> Price changed only</label>
+  </div>
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <p class="sub" id="count"></p>
+</main>
+
+<section class="wrap info">
+  <div id="about">
+    <h2>About</h2>
+    <p>Models Pricing is built by Jagadesh Munta to compare large language model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta in one place. Refresh pulls the latest published prices; the original price columns keep the first price recorded for each model so price drops and rises stand out.</p>
+  </div>
+  <div id="disclaimers">
+    <h2>Disclaimers</h2>
+    <ul>
+      <li>Prices are taken from the OpenRouter models API and may differ from each provider's direct list price, regional pricing, discounts, batch, cached-token or enterprise rates.</li>
+      <li>Information is provided as is, for comparison only, and may be out of date. Check the provider's official pricing page before making purchasing decisions.</li>
+      <li>AI buddy answers are generated by an AI model and can be wrong. Verify any figure against the table.</li>
+      <li>Product and company names are trademarks of their owners. This site is not affiliated with or endorsed by any provider listed.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap">Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = (n) => { if (n == null) return '–'; if (n >= 100) return '$' + n.toFixed(0); if (n >= 0.1) return '$' + n.toFixed(2); const s = String(+n.toPrecision(2)); return '$' + (s.split('.')[1]?.length >= 2 ? s : n.toFixed(2)); };
+const ctx = (n) => !n ? '–' : n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 2 : 0).replace(/\.?0+$/, '') + 'M' : Math.round(n / 1000) + 'K';
+const pct = (o, c) => o ? Math.round((c - o) / o * 1000) / 10 : 0;
+const change = (m) => pct((m.originalInput || 0) + (m.originalOutput || 0), m.input + m.output);
+
+const COLS = [
+  ['provider', 'Provider'], ['name', 'Model'], ['input', 'Input'], ['output', 'Output'],
+  ['originalInput', 'Original input'], ['originalOutput', 'Original output'], ['change', 'Change'],
+  ['context', 'Context'], ['released', 'Released'],
+];
+const state = { data: null, providers: new Set(), q: '', changedOnly: false, sort: 'input', dir: 'asc' };
+try { Object.assign(state, JSON.parse(localStorage.getItem('mp-view') || '{}'), { data: null, providers: new Set(JSON.parse(localStorage.getItem('mp-prov') || '[]')) }); } catch {}
+const save = () => { try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
+
+function rows() {
+  const { models } = state.data;
+  const q = state.q.toLowerCase();
+  const list = models.filter((m) =>
+    (state.providers.size === 0 || state.providers.has(m.provider)) &&
+    (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)) &&
+    (!state.changedOnly || change(m) !== 0));
+  const key = state.sort, mul = state.dir === 'asc' ? 1 : -1;
+  const val = (m) => key === 'change' ? change(m) : key === 'provider' ? state.data.providers[m.provider].name : m[key];
+  return list.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * mul || a.input - b.input;
+  });
+}
+
+function renderHead() {
+  $('head').innerHTML = COLS.map(([k, label]) =>
+    `<th scope="col"><button type="button" data-k="${k}"${state.sort === k ? ` data-dir="${state.dir}"` : ''}>${label}</button></th>`).join('');
+}
+
+function renderTable() {
+  const P = state.data.providers;
+  const list = rows();
+  $('body').innerHTML = list.map((m) => {
+    const c = change(m);
+    return `<tr>
+      <td><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(P[m.provider].name)}</td>
+      <td>${esc(m.name)}<small>${esc(m.id)}</small></td>
+      <td>${money(m.input)}</td><td>${money(m.output)}</td>
+      <td class="orig">${money(m.originalInput)}</td><td class="orig">${money(m.originalOutput)}</td>
+      <td class="${c > 0 ? 'up' : c < 0 ? 'down' : ''}">${c === 0 ? '–' : (c > 0 ? '+' : '') + c + '%'}</td>
+      <td>${ctx(m.context)}</td><td>${esc(m.released || '–')}</td></tr>`;
+  }).join('') || `<tr><td colspan="9" style="text-align:left">No models match.</td></tr>`;
+  $('count').textContent = `${list.length} of ${state.data.models.length} models`;
+}
+
+function renderChips() {
+  const P = state.data.providers;
+  $('chips').innerHTML = `<button type="button" class="chip" data-p="" aria-pressed="${state.providers.size === 0}">All</button>` +
+    Object.entries(P).map(([k, p]) => `<button type="button" class="chip" data-p="${esc(k)}" aria-pressed="${state.providers.has(k)}">${esc(p.name)}</button>`).join('');
+}
+
+function renderSummary() {
+  const P = state.data.providers, models = state.data.models;
+  const by = (k) => models.filter((m) => m.provider === k);
+  $('tiles').innerHTML = Object.entries(P).map(([k, p]) => {
+    const ms = by(k);
+    if (!ms.length) return `<div class="tile"><b>${esc(p.name)}</b><small>No models</small></div>`;
+    const cin = ms.reduce((a, b) => b.input < a.input ? b : a);
+    const top = ms.reduce((a, b) => b.input > a.input ? b : a);
+    return `<div class="tile"><b><span class="p" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--${esc(k)})"></span>${esc(p.name)}</b>
+      <span class="big">${ms.length}</span> <small>models · from ${money(cin.input)} in (${esc(cin.name)})</small>
+      <small>up to ${money(top.input)} in / ${money(top.output)} out</small></div>`;
+  }).join('');
+  // Headline: the provider with the cheapest model and the overall price span.
+  const min = models.reduce((a, b) => b.input < a.input ? b : a);
+  const max = models.reduce((a, b) => b.input > a.input ? b : a);
+  $('headline').textContent = `Input prices span ${Math.round(max.input / min.input)}× across ${models.length} models`;
+  // Log-scale strip.
+  const lo = Math.log10(min.input), hi = Math.log10(max.input), span = hi - lo || 1;
+  const x = (v) => ((Math.log10(v) - lo) / span) * 100;
+  $('strip').innerHTML = Object.entries(P).map(([k, p]) => `<div class="row"><span>${esc(p.name)}</span><div class="track">${
+    by(k).map((m) => `<i class="dot" style="left:${x(m.input).toFixed(2)}%;background:var(--${esc(k)})" title="${esc(m.name)}: ${money(m.input)} in / ${money(m.output)} out"></i>`).join('')}</div></div>`).join('');
+  const ticks = [0.01, 0.1, 1, 10, 100].filter((t) => t >= min.input / 1.01 && t <= max.input * 1.01);
+  $('axis').innerHTML = ticks.map((t) => `<i style="left:${x(t)}%">${money(t)}</i>`).join('');
+}
+
+function renderStatus() {
+  const t = state.data.lastRefreshed;
+  $('status').textContent = t ? 'Updated ' + new Date(t).toLocaleString() : 'Never refreshed';
+  if (state.data.source) $('src').href = state.data.source;
+}
+
+function render() {
+  if (!state.data) return;
+  renderStatus(); renderSummary(); renderChips(); renderHead(); renderTable();
+}
+
+function banner(kind, text) { const b = $('banner'); b.className = kind; b.textContent = text; }
+
+async function load() {
+  try {
+    const r = await fetch('/api/prices');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    state.data = await r.json();
+    if (!state.data.models.length) { banner('err', 'No prices saved yet. Click Refresh prices to fetch them.'); $('status').textContent = 'Never refreshed'; return; }
+    render();
+  } catch (e) { banner('err', 'Could not load prices: ' + e.message); $('status').textContent = ''; }
+}
+
+async function refresh() {
+  const btn = $('refresh');
+  btn.disabled = true; btn.textContent = 'Refreshing…';
+  try {
+    const r = await fetch('/api/refresh', { method: 'POST' });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || 'HTTP ' + r.status);
+    state.data = body;
+    render();
+    const c = body.changes, n = c.changed.length;
+    const detail = c.changed.slice(0, 5).map((x) => `${x.id} ${money(x.from.input)}/${money(x.from.output)} → ${money(x.to.input)}/${money(x.to.output)}`).join('; ');
+    banner('ok', n || c.added.length
+      ? `Prices updated: ${c.added.length} new model${c.added.length === 1 ? '' : 's'}, ${n} price change${n === 1 ? '' : 's'}${detail ? ': ' + detail : ''}${n > 5 ? '…' : ''}.`
+      : `Prices are up to date. No changes across ${c.unchanged} models.`);
+  } catch (e) {
+    banner('err', e.message);
+  } finally { btn.disabled = false; btn.textContent = 'Refresh prices'; }
+}
+
+const history = [];
+function say(role, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + role; d.textContent = text;
+  $('log').appendChild(d); $('log').scrollTop = $('log').scrollHeight; return d;
+}
+async function ask(text) {
+  text = text.trim(); if (!text) return;
+  say('user', text); $('msg').value = '';
+  const wait = say('note', 'Thinking…'); $('send').disabled = true;
+  try {
+    const r = await fetch('/api/buddy', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: text, history }) });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || 'HTTP ' + r.status);
+    wait.remove(); say(body.source === 'ai' ? 'ai' : 'note', body.reply);
+    if (body.source === 'ai') history.push({ role: 'user', content: text }, { role: 'assistant', content: body.reply });
+  } catch (e) { wait.textContent = 'Could not get an answer: ' + e.message; }
+  finally { $('send').disabled = false; }
+}
+$('ask').addEventListener('submit', (e) => { e.preventDefault(); ask($('msg').value); });
+$('sugg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+$('refresh').addEventListener('click', refresh);
+$('head').addEventListener('click', (e) => {
+  const k = e.target.closest('button')?.dataset.k; if (!k) return;
+  state.dir = state.sort === k && state.dir === 'asc' ? 'desc' : 'asc'; state.sort = k;
+  save(); renderHead(); renderTable();
+});
+$('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = b.dataset.p;
+  if (!p) state.providers.clear(); else state.providers.has(p) ? state.providers.delete(p) : state.providers.add(p);
+  save(); renderChips(); renderTable();
+});
+$('q').addEventListener('input', (e) => { state.q = e.target.value; renderTable(); });
+$('changed').addEventListener('change', (e) => { state.changedOnly = e.target.checked; renderTable(); });
+load();
+}
+</script>
+</body>
+</html>

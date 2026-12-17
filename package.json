@@ -1,0 +1,13 @@
+{
+  "name": "models-pricing-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare LLM model prices across OpenAI, Anthropic, Google, xAI and Meta, with live refresh and original-price tracking.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "refresh": "node scripts/refresh.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
