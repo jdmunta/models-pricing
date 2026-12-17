@@ -67,6 +67,19 @@ td small{display:block;color:var(--mute);font-size:13px}
 .orig{color:var(--mute)}
 .up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
 #buddy{border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:10px}
+#play{border:1px solid var(--rule);border-radius:8px;padding:14px;display:grid;gap:12px}
+#play .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+#play select,#play input{min-height:44px;width:100%;box-sizing:border-box}
+#play .via{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#play .via button{min-height:36px;border-radius:18px;font-size:14px}
+#play .via button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#play .codebox{position:relative}
+#play pre{margin:0;padding:14px 16px;border-radius:6px;background:light-dark(#f2f4f3,#0c1414);border:1px solid var(--rule);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+#play #copy{position:absolute;top:8px;right:8px;min-height:32px;font-size:13px;padding:0 12px}
+#play .note{font-size:14px;color:var(--mute);margin:0}
+#play code{font:13px ui-monospace,Menlo,monospace}
+td .try{all:unset;cursor:pointer;color:var(--ac);font-size:13px;margin-left:8px;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:640px){#play .row2{grid-template-columns:1fr}#play pre{padding-top:48px}}
 #log{display:grid;gap:10px;max-height:420px;overflow-y:auto}
 .msg{padding:10px 12px;border-radius:8px;white-space:pre-wrap;max-width:80ch}
 .msg.user{background:var(--ac);color:var(--bg);justify-self:end}
@@ -189,6 +202,22 @@ footer a{color:var(--ac)}
     <form id="ask"><input id="msg" type="text" placeholder="Ask about models and prices" aria-label="Ask the pricing buddy" maxlength="2000" autocomplete="off"><button type="submit" id="send">Ask</button></form>
   </div>
 
+  <h2 id="try">Try a model: copy a curl command</h2>
+  <p class="sub">Pick a model and a prompt, copy the command, and run it in your own terminal with your own key. This page never sees your key.</p>
+  <div id="play">
+    <div class="row2">
+      <label>Model<select id="pModel" aria-label="Model to try"></select></label>
+      <label>Prompt<input id="pPrompt" type="text" maxlength="1000" value="Explain prompt caching in two sentences." aria-label="Prompt"></label>
+    </div>
+    <div class="via" role="group" aria-label="Which API to call">
+      <span class="note">Call it through</span>
+      <button type="button" data-via="native" id="viaNative">Maker's API</button>
+      <button type="button" data-via="openrouter" id="viaOR">OpenRouter (any model, one key)</button>
+    </div>
+    <div class="codebox"><pre id="pCode" tabindex="0" aria-label="curl command"></pre><button type="button" id="copy">Copy</button></div>
+    <p class="note" id="pNote"></p>
+  </div>
+
   <h2 id="models">All models</h2>
   <p class="sub">Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
   <div class="controls">
@@ -232,6 +261,7 @@ footer a{color:var(--ac)}
 
 <footer class="wrap">Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
 
+<script src="/playground.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -281,7 +311,7 @@ function renderTable() {
     const c = change(m);
     return `<tr data-id="${esc(m.id)}">
       <td><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(P[m.provider].name)}</td>
-      <td>${esc(m.name)}<small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
+      <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
       <td>${money(m.input)}</td><td>${money(m.output)}</td>
       <td class="orig">${money(m.originalInput)}</td><td class="orig">${money(m.originalOutput)}</td>
       <td class="${c > 0 ? 'up' : c < 0 ? 'down' : ''}">${c === 0 ? '–' : (c > 0 ? '+' : '') + c + '%'}</td>
@@ -638,7 +668,7 @@ function renderStatus() {
 
 function render() {
   if (!state.data) return;
-  renderStatus(); renderSummary(); renderCost(); renderChips(); renderHead(); renderTable(); renderLinks();
+  renderStatus(); renderSummary(); renderCost(); renderChips(); renderHead(); renderTable(); renderLinks(); renderPlayOptions();
 }
 
 function banner(kind, text) { const b = $('banner'); b.className = kind; b.textContent = text; }
@@ -673,6 +703,46 @@ async function refresh() {
   } finally { btn.disabled = false; btn.textContent = 'Refresh prices'; }
 }
 
+// Playground: curl command for the chosen model, through the maker's API or OpenRouter.
+const play = { id: '', via: 'native' };
+try { Object.assign(play, JSON.parse(localStorage.getItem('mp-play') || '{}')); } catch {}
+function renderPlayOptions() {
+  const P = state.data.providers, by = {};
+  for (const m of state.data.models) (by[m.provider] ||= []).push(m);
+  if (!state.data.models.some((m) => m.id === play.id)) play.id = (by.anthropic || state.data.models)[0]?.id || '';
+  $('pModel').innerHTML = Object.keys(P).filter((k) => by[k]).map((k) =>
+    `<optgroup label="${esc(P[k].name)}">` + by[k].slice().sort((a, b) => a.name.localeCompare(b.name))
+      .map((m) => `<option value="${esc(m.id)}"${m.id === play.id ? ' selected' : ''}>${esc(m.name)} · ${money(m.input)} / ${money(m.output)}</option>`).join('') + '</optgroup>').join('');
+  renderPlay();
+}
+function renderPlay() {
+  const m = state.data.models.find((x) => x.id === play.id); if (!m) return;
+  const native = Playground.hasNative(m.provider), via = native ? play.via : 'openrouter';
+  $('viaNative').disabled = !native;
+  $('viaNative').textContent = native ? Playground.NATIVE[m.provider].label : "Maker's API (not available here)";
+  $('viaNative').setAttribute('aria-pressed', via === 'native'); $('viaOR').setAttribute('aria-pressed', via === 'openrouter');
+  const c = Playground.buildCurl(m, $('pPrompt').value, via);
+  $('pCode').textContent = c.command;
+  $('pNote').innerHTML = `First set your key: <code>export ${esc(c.env)}=…</code> (<a href="${esc(c.keyUrl)}" target="_blank" rel="noopener">get your ${esc(c.label)} key</a>). ` +
+    (via === 'native' ? `Model id <code>${esc(c.model)}</code> is mapped from OpenRouter's; if the call says the model isn't found, check ${esc(c.label)}'s model list, or switch to OpenRouter.`
+      : `OpenRouter bills at about the list prices shown here${native ? '' : `; this page has no ready-made command for ${esc(state.data.providers[m.provider].name)}'s own API`}.`);
+  try { localStorage.setItem('mp-play', JSON.stringify(play)); } catch {}
+}
+function tryModel(id) {
+  play.id = id; $('pModel').value = id; renderPlay();
+  $('try').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  $('pPrompt').focus({ preventScroll: true });
+}
+$('pModel').addEventListener('change', (e) => { play.id = e.target.value; renderPlay(); });
+$('pPrompt').addEventListener('input', () => renderPlay());
+document.querySelector('#play .via').addEventListener('click', (e) => { const b = e.target.closest('button[data-via]'); if (b && !b.disabled) { play.via = b.dataset.via; renderPlay(); } });
+$('copy').addEventListener('click', async () => {
+  const b = $('copy'), text = $('pCode').textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('pCode')); b.textContent = 'Press ⌘C / Ctrl+C'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+});
+
 const history = [];
 function say(role, text) {
   const d = document.createElement('div'); d.className = 'msg ' + role; d.textContent = text;
@@ -695,6 +765,8 @@ $('ask').addEventListener('submit', (e) => { e.preventDefault(); ask($('msg').va
 $('sugg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
 $('refresh').addEventListener('click', refresh);
 document.addEventListener('click', (e) => {
+  const tr = e.target.closest('[data-try]');
+  if (tr) return tryModel(tr.dataset.try);
   const go = e.target.closest('[data-go]');
   if (go) return goProvider(go.dataset.go);
   const pt = e.target.closest('button.pt');

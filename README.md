@@ -8,7 +8,8 @@ Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok
 - **Double-check links** to each provider's official price list and the OpenRouter page the data comes from (Meta publishes no per-token price list).
 - **AWS Bedrock** columns and filter: each refresh asks OpenRouter which hosts serve each model (`/api/v1/models/{id}/endpoints`, 8 at a time) and keeps the cheapest Amazon Bedrock region. A failed lookup keeps the last known value.
 - Meta covers both `meta/` (Muse) and `meta-llama/` (Llama) models.
-- **Cost comparison**: monthly bill for a workload (presets or your own token volumes) drawn on log graph paper: a dot plot (cheapest or top-priced per provider, or 15 cheapest overall), a log–log price map (input vs output price) with equal-monthly-cost curves and provider highlight, and list price vs AWS Bedrock.
+- **Cost comparison**: monthly bill for a workload (presets or your own token volumes) drawn on log graph paper: a dot plot (cheapest or top-priced per provider, or 15 cheapest overall), a log–log price map (input vs output price) with provider-coloured, directly labelled dots, equal-monthly-cost curves and provider highlight, and list price vs AWS Bedrock.
+- **Try a model**: builds a copy-and-run `curl` command for any model and prompt, through the maker's own API (OpenAI Responses, Claude Messages, Gemini, xAI, Perplexity; model ids mapped from OpenRouter's) or through OpenRouter for every model. The user runs it with their own key; the page never sees it. Logic in `public/playground.js`, tested in `test/playground.test.js`. Each table row has a **Try** link.
 - **AI buddy** answers pricing questions from the table through the AI proxy (OpenAI chat-completions format).
 
 No dependencies; Node 20+.
