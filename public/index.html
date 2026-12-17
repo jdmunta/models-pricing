@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Models pricing</title>
+<title>AI Model Price Comparison</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b5d63%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27%3E$%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
 <style>
@@ -17,6 +17,7 @@ header{background:var(--band);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header .wrap{padding-block:28px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
 h1{font:400 clamp(30px,4.5vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 8px;max-width:22ch}
+header .unit{font-size:14px;opacity:.85;max-width:70ch;margin-top:6px}
 header p{margin:0;opacity:.85;font-size:15px}
 h2{font:400 24px/1.2 "Libre Caslon Text",Georgia,serif;margin:36px 0 6px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
@@ -140,8 +141,9 @@ footer a{color:var(--ac)}
 <body>
 <header><div class="wrap">
   <div>
-    <h1 id="headline">LLM prices across five providers</h1>
-    <p>OpenAI, Anthropic, Google, xAI (Grok), Meta, US providers and AWS Bedrock · USD per 1M tokens</p>
+    <h1>Compare AI model prices</h1>
+    <p id="headline">OpenAI, Anthropic, Google, xAI (Grok), Meta, other US companies and AWS Bedrock</p>
+    <p class="unit">Prices are in US dollars per 1 million tokens, about 750,000 words. <b>Input</b> is the text you send; <b>output</b> is the text the model writes back.</p>
   </div>
   <div>
     <button id="refresh" type="button">Refresh prices</button>
@@ -154,13 +156,13 @@ footer a{color:var(--ac)}
 
   <div class="tiles" id="tiles"></div>
 
-  <h2>Input price spread by provider</h2>
-  <p class="sub">Each dot is one model's input price, log scale. Hover a model for its prices, click it or a provider name to jump to the table.</p>
+  <h2>Prices at a glance</h2>
+  <p class="sub">Each dot is one model's input price. The scale grows tenfold at each step, so cheap and expensive models both fit. Hover a model for its prices, click it or a provider name to jump to the table.</p>
   <div class="strip" id="strip"></div>
   <div class="axis" id="axis"></div>
   <div id="tip" role="tooltip"></div>
 
-  <h2 id="cost">Cost comparison</h2>
+  <h2 id="cost">What would it cost per month?</h2>
   <p class="sub">Estimated monthly bill for a workload: tokens × each model's price per 1M tokens. Hover a row for the breakdown, click it to find the model in the table.</p>
   <div class="work">
     <div class="presets" id="presets">
@@ -180,17 +182,17 @@ footer a{color:var(--ac)}
   <p class="finding" id="finding"></p>
   <svg class="gp" id="bars" role="group" aria-label="Monthly cost per model, log scale"></svg>
 
-  <h3>Price map</h3>
+  <h3>Input price vs output price, every model</h3>
   <p class="sub">Every model by input price (across) and output price (up), on log–log graph paper. Dashed lines join points of equal monthly cost for the workload above: everything below a line costs less than its label. Pick a provider to highlight and name its models.</p>
   <div class="presets hlchips" id="hl" role="group" aria-label="Highlight a provider"></div>
   <svg class="gp" id="map" role="group" aria-label="Input versus output price for every model"></svg>
 
-  <h3>List price vs AWS Bedrock</h3>
+  <h3>Same model: bought direct or on AWS Bedrock</h3>
   <p class="sub" id="bedSub"></p>
   <div class="legend"><span><i class="k lst"></i>List price</span><span><i class="k bed"></i>AWS Bedrock</span></div>
   <svg class="gp" id="dumb" role="group" aria-label="List price versus AWS Bedrock monthly cost"></svg>
 
-  <h2>Ask the pricing buddy</h2>
+  <h2>Ask a question about prices</h2>
   <p class="sub">An AI assistant that answers from the price table on this page.</p>
   <div id="buddy">
     <div id="log" aria-live="polite"></div>
@@ -202,8 +204,8 @@ footer a{color:var(--ac)}
     <form id="ask"><input id="msg" type="text" placeholder="Ask about models and prices" aria-label="Ask the pricing buddy" maxlength="2000" autocomplete="off"><button type="submit" id="send">Ask</button></form>
   </div>
 
-  <h2 id="try">Try a model: copy a curl command</h2>
-  <p class="sub">Pick a model and a prompt, copy the command, and run it in your own terminal with your own key. This page never sees your key.</p>
+  <h2 id="try">Try a model yourself</h2>
+  <p class="sub">Pick a model and a question, copy the ready-made <code>curl</code> command, and run it in your own terminal with your own key. This page never sees your key.</p>
   <div id="play">
     <div class="row2">
       <label>Model<select id="pModel" aria-label="Model to try"></select></label>
@@ -218,7 +220,7 @@ footer a{color:var(--ac)}
     <p class="note" id="pNote"></p>
   </div>
 
-  <h2 id="models">All models</h2>
+  <h2 id="models">All models and prices</h2>
   <p class="sub">Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
   <div class="controls">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -235,7 +237,7 @@ footer a{color:var(--ac)}
 </main>
 
 <section class="wrap" id="check">
-  <h2>Double-check prices</h2>
+  <h2>Check prices at the source</h2>
   <p class="sub">Official price lists from each provider, and the OpenRouter page this dashboard reads. Each model id in the table also links to its OpenRouter page.</p>
   <div class="links" id="links"></div>
 </section>
@@ -354,7 +356,7 @@ function renderSummary() {
   // Headline: the provider with the cheapest model and the overall price span.
   const min = models.reduce((a, b) => b.input < a.input ? b : a);
   const max = models.reduce((a, b) => b.input > a.input ? b : a);
-  $('headline').textContent = `Input prices span ${Math.round(max.input / min.input)}× across ${models.length} models`;
+  $('headline').textContent = `${models.length} models from ${new Set(models.map((m) => m.provider)).size} companies. The most expensive costs ${Math.round(max.input / min.input).toLocaleString()}× the cheapest.`;
   drawStrip();
 }
 

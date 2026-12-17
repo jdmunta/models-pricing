@@ -1,6 +1,8 @@
-# Models Pricing
+# AI Model Price Comparison
 
-Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta, the US model makers Amazon, Microsoft, NVIDIA, IBM and Perplexity, and the same models' prices on AWS Bedrock.
+Dashboard comparing AI model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta, the US model makers Amazon, Microsoft, NVIDIA, IBM and Perplexity, and the same models' prices on AWS Bedrock.
+
+Live: https://model-pricing.up.railway.app
 
 - **Refresh** pulls the latest prices from the OpenRouter models API (`/api/v1/models`, no key needed).
 - **Original price** columns keep the first price recorded for each model; the Change column shows the move since.
