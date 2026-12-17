@@ -4,6 +4,9 @@ Dashboard comparing LLM model prices across OpenAI, Anthropic, Google, xAI (Grok
 
 - **Refresh** pulls the latest prices from the OpenRouter models API (`/api/v1/models`, no key needed).
 - **Original price** columns keep the first price recorded for each model; the Change column shows the move since.
+- **Labelled price strip**: every model's input price on a log scale with a short name; click a model or provider name to jump to it in the table.
+- **Double-check links** to each provider's official price list and the OpenRouter page the data comes from (Meta publishes no per-token price list).
+- Meta covers both `meta/` (Muse) and `meta-llama/` (Llama) models.
 - **AI buddy** answers pricing questions from the table through the AI proxy (OpenAI chat-completions format).
 
 No dependencies; Node 20+.

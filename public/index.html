@@ -34,9 +34,19 @@ button:focus-visible,input:focus-visible,th button:focus-visible{outline:3px sol
 .tile small{display:block;color:var(--mute);font-size:13px}
 .strip{display:grid;gap:4px;margin-top:8px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;min-height:34px}
-.row span{font-size:14px;font-weight:600}
+.row{align-items:start}.row .pname{padding-top:4px}
 .track{position:relative;height:22px;border-bottom:1px solid var(--rule)}
-.dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;opacity:.7;border:1px solid var(--bg)}
+button.pname{all:unset;cursor:pointer;font-weight:600;font-size:14px;border-radius:3px}
+.tile button.pname{font-size:15px}
+button.pname:hover{text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:3px}
+button.pname:focus-visible,button.pt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.pt{position:absolute;display:flex;align-items:center;gap:3px;height:18px;min-height:0;padding:0;border:0;border-radius:3px;background:none;color:var(--ink);font:12px/18px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transform:translateX(-6px)}
+button.pt.l{flex-direction:row-reverse;transform:translateX(calc(-100% + 6px))}
+button.pt i{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--bg)}
+button.pt span{opacity:.85}button.pt:hover span{opacity:1;text-decoration:underline}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:280px;display:none}
+#tip div:first-child{font-weight:600}
+tr.hit td{background:light-dark(#e3f1f1,#163236)}
 .axis{position:relative;height:20px;margin-left:calc(7.5em + 12px);font-size:13px;color:var(--mute)}
 .axis i{position:absolute;transform:translateX(-50%);font-style:normal}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
@@ -67,8 +77,14 @@ td small{display:block;color:var(--mute);font-size:13px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px;border-top:1px solid var(--rule);margin-top:40px}
 .info p,.info li{font-size:15px;color:var(--mute)}.info ul{padding-left:18px;margin:0}
 footer{color:var(--mute);font-size:13px;padding:32px 0 48px}
+#check{margin-top:24px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--rule)}
+.links div{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px;align-content:start}
+.links b{font-size:15px}.links a{color:var(--ac);font-size:15px;min-height:28px;display:inline-flex;align-items:center}
+.links small{color:var(--mute);font-size:13px}
+a.oid{color:inherit;text-decoration:none}a.oid:hover{color:var(--ac);text-decoration:underline}
 footer a{color:var(--ac)}
-@media(prefers-reduced-motion:no-preference){.dot{transition:left .3s}}
+@media(prefers-reduced-motion:no-preference){tr.hit td{transition:background 1.5s}}
 @media(max-width:600px){table{font-size:14px}.row{grid-template-columns:5.5em minmax(0,1fr)}.axis{margin-left:calc(5.5em + 12px)}}
 </style>
 </head>
@@ -90,9 +106,10 @@ footer a{color:var(--ac)}
   <div class="tiles" id="tiles"></div>
 
   <h2>Input price spread by provider</h2>
-  <p class="sub">Each dot is one model's input price, log scale. Hover a dot for the model.</p>
+  <p class="sub">Each dot is one model's input price, log scale. Hover a model for its prices, click it or a provider name to jump to the table.</p>
   <div class="strip" id="strip"></div>
   <div class="axis" id="axis"></div>
+  <div id="tip" role="tooltip"></div>
 
   <h2>Ask the pricing buddy</h2>
   <p class="sub">An AI assistant that answers from the price table on this page.</p>
@@ -106,7 +123,7 @@ footer a{color:var(--ac)}
     <form id="ask"><input id="msg" type="text" placeholder="Ask about models and prices" aria-label="Ask the pricing buddy" maxlength="2000" autocomplete="off"><button type="submit" id="send">Ask</button></form>
   </div>
 
-  <h2>All models</h2>
+  <h2 id="models">All models</h2>
   <p class="sub">Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
   <div class="controls">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -122,10 +139,18 @@ footer a{color:var(--ac)}
   <p class="sub" id="count"></p>
 </main>
 
+<section class="wrap" id="check">
+  <h2>Double-check prices</h2>
+  <p class="sub">Official price lists from each provider, and the OpenRouter page this dashboard reads. Each model id in the table also links to its OpenRouter page.</p>
+  <div class="links" id="links"></div>
+</section>
+
 <section class="wrap info">
   <div id="about">
     <h2>About</h2>
-    <p>Models Pricing is built by Jagadesh Munta to compare large language model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta in one place. Refresh pulls the latest published prices; the original price columns keep the first price recorded for each model so price drops and rises stand out.</p>
+    <p>Models Pricing compares large language model prices across OpenAI, Anthropic, Google, xAI (Grok) and Meta in one place. Refresh pulls the latest published prices; the original price columns keep the first price recorded for each model so price drops and rises stand out.</p>
+    <h2 id="contact">Contact</h2>
+    <p>Jagadesh Munta</p>
   </div>
   <div id="disclaimers">
     <h2>Disclaimers</h2>
@@ -184,9 +209,9 @@ function renderTable() {
   const list = rows();
   $('body').innerHTML = list.map((m) => {
     const c = change(m);
-    return `<tr>
+    return `<tr data-id="${esc(m.id)}">
       <td><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(P[m.provider].name)}</td>
-      <td>${esc(m.name)}<small>${esc(m.id)}</small></td>
+      <td>${esc(m.name)}<small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
       <td>${money(m.input)}</td><td>${money(m.output)}</td>
       <td class="orig">${money(m.originalInput)}</td><td class="orig">${money(m.originalOutput)}</td>
       <td class="${c > 0 ? 'up' : c < 0 ? 'down' : ''}">${c === 0 ? '–' : (c > 0 ? '+' : '') + c + '%'}</td>
@@ -209,7 +234,7 @@ function renderSummary() {
     if (!ms.length) return `<div class="tile"><b>${esc(p.name)}</b><small>No models</small></div>`;
     const cin = ms.reduce((a, b) => b.input < a.input ? b : a);
     const top = ms.reduce((a, b) => b.input > a.input ? b : a);
-    return `<div class="tile"><b><span class="p" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--${esc(k)})"></span>${esc(p.name)}</b>
+    return `<div class="tile"><b><button type="button" class="pname" data-go="${esc(k)}" title="Show ${esc(p.name)} models"><span class="p" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--${esc(k)})"></span>${esc(p.name)}</button></b>
       <span class="big">${ms.length}</span> <small>models · from ${money(cin.input)} in (${esc(cin.name)})</small>
       <small>up to ${money(top.input)} in / ${money(top.output)} out</small></div>`;
   }).join('');
@@ -217,13 +242,81 @@ function renderSummary() {
   const min = models.reduce((a, b) => b.input < a.input ? b : a);
   const max = models.reduce((a, b) => b.input > a.input ? b : a);
   $('headline').textContent = `Input prices span ${Math.round(max.input / min.input)}× across ${models.length} models`;
-  // Log-scale strip.
-  const lo = Math.log10(min.input), hi = Math.log10(max.input), span = hi - lo || 1;
-  const x = (v) => ((Math.log10(v) - lo) / span) * 100;
-  $('strip').innerHTML = Object.entries(P).map(([k, p]) => `<div class="row"><span>${esc(p.name)}</span><div class="track">${
-    by(k).map((m) => `<i class="dot" style="left:${x(m.input).toFixed(2)}%;background:var(--${esc(k)})" title="${esc(m.name)}: ${money(m.input)} in / ${money(m.output)} out"></i>`).join('')}</div></div>`).join('');
-  const ticks = [0.01, 0.1, 1, 10, 100].filter((t) => t >= min.input / 1.01 && t <= max.input * 1.01);
-  $('axis').innerHTML = ticks.map((t) => `<i style="left:${x(t)}%">${money(t)}</i>`).join('');
+  drawStrip();
+}
+
+// Short label for a dot: drop the family word the provider row already implies.
+const shortName = (m) => m.name.replace(/\s*\(.*?\)/g, '').replace(/^(Claude|Gemini|Grok|Llama|Muse)\s+/i, '').replace(/^GPT-/i, '')
+  .replace(/\s+Instruct$/i, '').replace(/\s+Preview\b.*$/i, ' prev').trim() || m.name;
+let stripW = 0;
+const measure = document.createElement('canvas').getContext('2d');
+
+// Log-scale strip with a short label beside each dot; labels stack into lanes so none overlap.
+function drawStrip() {
+  const P = state.data.providers, models = state.data.models;
+  if (!models.length) return;
+  const min = Math.min(...models.map((m) => m.input)), max = Math.max(...models.map((m) => m.input));
+  const lo = Math.log10(min), span = Math.log10(max) - lo || 1;
+  const f = (v) => (Math.log10(v) - lo) / span;
+  $('strip').innerHTML = Object.entries(P).map(([k, p]) =>
+    `<div class="row"><button type="button" class="pname" data-go="${esc(k)}" title="Show ${esc(p.name)} models">${esc(p.name)}</button><div class="track" data-k="${esc(k)}"></div></div>`).join('');
+  const tracks = [...document.querySelectorAll('#strip .track')];
+  const W = stripW = tracks[0].clientWidth;
+  measure.font = '12px Inter, system-ui, sans-serif';
+  const LANE = 18, MAXL = W < 520 ? 6 : Infinity; // wide screens label every dot; phones cap the height
+  for (const t of tracks) {
+    const k = t.dataset.k;
+    const ends = []; let over = false;
+    t.innerHTML = models.filter((m) => m.provider === k).sort((a, b) => a.input - b.input).map((m) => {
+      const x = f(m.input) * W, label = shortName(m), w = measure.measureText(label).width;
+      const right = x + 9 + w <= W;
+      const a = right ? x - 6 : x - 9 - w, b = right ? x + 9 + w : x + 6;
+      let lane = ends.findIndex((e) => e + 6 < a), show = true;
+      if (lane < 0 && ends.length < MAXL) { lane = ends.length; ends.push(-Infinity); }
+      if (lane < 0) { show = false; lane = MAXL; over = true; } // phone, no room: dot goes on an overflow line below the labels
+      else ends[lane] = b;
+      return `<button type="button" class="pt${right || !show ? '' : ' l'}" data-id="${esc(m.id)}" aria-label="${esc(m.name)} ${money(m.input)} input" style="left:${x.toFixed(1)}px;top:${lane * LANE + 2}px"><i style="background:var(--${esc(k)})"></i>${show ? `<span>${esc(label)}</span>` : ''}</button>`;
+    }).join('');
+    t.style.height = (Math.max(1, ends.length) + (over ? 1 : 0)) * LANE + 6 + 'px';
+  }
+  const ticks = [0.01, 0.1, 1, 10, 100].filter((v) => v >= min / 1.01 && v <= max * 1.01);
+  $('axis').innerHTML = ticks.map((v) => `<i style="left:${(f(v) * 100).toFixed(2)}%">${money(v)}</i>`).join('');
+}
+
+function showTip(el) {
+  const m = state.data.models.find((x) => x.id === el.dataset.id); if (!m) return;
+  const lines = [m.name, `${money(m.input)} in / ${money(m.output)} out per 1M`, `Original ${money(m.originalInput)} / ${money(m.originalOutput)}`, `Context ${ctx(m.context)} · released ${m.released || '–'}`];
+  const tip = $('tip');
+  tip.replaceChildren(...lines.map((l) => { const d = document.createElement('div'); d.textContent = l; return d; }));
+  tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.min(Math.max(8, r.left), innerWidth - tw - 8) + 'px';
+  tip.style.top = (r.top - th - 8 < 8 ? r.bottom + 8 : r.top - th - 8) + 'px';
+}
+const hideTip = () => { $('tip').style.display = 'none'; };
+
+// Jump to the table filtered to one provider (and optionally highlight one model).
+function goProvider(k, id) {
+  state.providers = new Set([k]); state.q = ''; $('q').value = ''; state.changedOnly = false; $('changed').checked = false;
+  save(); renderChips(); renderTable(); hideTip();
+  const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto';
+  const row = id && document.querySelector(`#body tr[data-id="${CSS.escape(id)}"]`);
+  if (row) {
+    row.classList.add('hit'); row.scrollIntoView({ behavior: smooth, block: 'center' });
+    setTimeout(() => row.classList.remove('hit'), 2500);
+  } else {
+    $('models').scrollIntoView({ behavior: smooth, block: 'start' });
+    if (matchMedia('(pointer: fine)').matches) $('q').focus({ preventScroll: true });
+  }
+}
+
+function renderLinks() {
+  $('links').innerHTML = Object.entries(state.data.providers).map(([k, p]) => `<div>
+    <b><span class="p" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--${esc(k)})"></span>${esc(p.name)}</b>
+    ${p.pricingUrl ? `<a href="${esc(p.pricingUrl)}" target="_blank" rel="noopener">${p.noPriceList ? 'Developer platform ↗' : 'Official pricing ↗'}</a>` : ''}
+    ${p.noPriceList ? '<small>No public per-token price list found</small>' : ''}
+    ${(p.prefixes || []).map((x) => `<a href="https://openrouter.ai/${esc(x.replace(/\/$/, ''))}" target="_blank" rel="noopener">OpenRouter: ${esc(x.replace(/\/$/, ''))} ↗</a>`).join('')}
+  </div>`).join('');
 }
 
 function renderStatus() {
@@ -234,7 +327,7 @@ function renderStatus() {
 
 function render() {
   if (!state.data) return;
-  renderStatus(); renderSummary(); renderChips(); renderHead(); renderTable();
+  renderStatus(); renderSummary(); renderChips(); renderHead(); renderTable(); renderLinks();
 }
 
 function banner(kind, text) { const b = $('banner'); b.className = kind; b.textContent = text; }
@@ -289,6 +382,17 @@ async function ask(text) {
 $('ask').addEventListener('submit', (e) => { e.preventDefault(); ask($('msg').value); });
 $('sugg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
 $('refresh').addEventListener('click', refresh);
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go) return goProvider(go.dataset.go);
+  const pt = e.target.closest('button.pt');
+  if (pt) { const m = state.data.models.find((x) => x.id === pt.dataset.id); if (m) goProvider(m.provider, m.id); }
+});
+for (const [ev, fn] of [['pointerover', showTip], ['focusin', showTip]]) $('strip').addEventListener(ev, (e) => { const pt = e.target.closest('button.pt'); if (pt) fn(pt); });
+for (const ev of ['pointerout', 'focusout']) $('strip').addEventListener(ev, hideTip);
+addEventListener('scroll', hideTip, { passive: true });
+const stripRO = new ResizeObserver(() => { if (state.data && state.data.models.length && $('strip').clientWidth && document.querySelector('#strip .track')?.clientWidth !== stripW) drawStrip(); });
+stripRO.observe($('strip'));
 $('head').addEventListener('click', (e) => {
   const k = e.target.closest('button')?.dataset.k; if (!k) return;
   state.dir = state.sort === k && state.dir === 'asc' ? 'desc' : 'asc'; state.sort = k;

@@ -18,10 +18,11 @@ test('normalize keeps the 5 providers, drops variants, other vendors and unprice
     m('openai/gpt-x', 0.000002, 0.00001), m('anthropic/claude-y', 0.000003, 0.000015),
     m('google/gemini-z', 0.000001, 0.000004), m('x-ai/grok-q', 0.000002, 0.000006),
     m('meta-llama/llama-w', 0.0000001, 0.0000003),
+    m('meta/muse-v', 0.0000001, 0.0000005),
     m('openai/gpt-x:batch', 0.000001, 0.000005), m('mistralai/m', 0.000001, 0.000001),
-    m('google/lyria', 0, 0), { id: 'openai/broken' },
+    m('google/lyria', 0, 0), { id: 'openai/broken' }, m('~openai/gpt-latest', 0.000001, 0.000001), m('metaphor/x', 0.000001, 0.000001),
   ]));
-  assert.deepEqual(out.map((r) => r.provider), ['openai', 'anthropic', 'google', 'xai', 'meta']);
+  assert.deepEqual(out.map((r) => r.provider), ['openai', 'anthropic', 'google', 'xai', 'meta', 'meta']);
   assert.equal(out[0].input, 2); assert.equal(out[0].output, 10);
   assert.equal(out[0].name, 'openai/gpt-x');
   assert.equal(out[0].released, '2023-11-14');
@@ -63,4 +64,12 @@ test('merge with unchanged prices reports no changes and keeps models missing fr
 test('pctChange', () => {
   assert.equal(pctChange(10, 5), -50);
   assert.equal(pctChange(0, 5), null);
+});
+
+test('every provider has an https pricing link and at least one id prefix', () => {
+  const { PROVIDERS } = require('../lib/pricing');
+  for (const p of Object.values(PROVIDERS)) {
+    assert.match(p.pricingUrl, /^https:\/\//);
+    assert.ok(p.prefixes.length > 0);
+  }
 });
