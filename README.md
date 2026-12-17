@@ -52,6 +52,7 @@ All optional.
 | `AI_MODEL` | Model name sent to that endpoint. |
 | `REFRESH_COOLDOWN_MIN` | A Refresh within this many minutes of the last one returns the saved prices without calling OpenRouter (default 10). |
 | `AUTO_REFRESH_HOURS` | The server refreshes by itself when prices are older than this (checked hourly; default 24, `0` turns it off). |
+| `REQ_PER_IP_PER_MIN` | Site-wide requests allowed per visitor per minute before a `429` (default 240; a page load makes about 4). Visitors are identified by the `X-Real-IP` header that Railway's edge sets; behind another proxy, make sure it sets that header. |
 | `BUDDY_PER_IP_PER_HOUR`, `BUDDY_DAILY_LIMIT` | Caps on assistant questions per visitor per hour (default 20) and in total per day (default 500), so a public link can't run up the AI bill. |
 
 ## Deploy

@@ -152,7 +152,7 @@ test('buddy is capped per visitor and per day without calling the proxy', async 
   const env = { AI_PROXY_URL: 'https://proxy.example', AI_PROXY_KEY: 'k', BUDDY_PER_IP_PER_HOUR: '2', BUDDY_DAILY_LIMIT: '3' };
   const s = createServer({ dataFile: path.join(dir, 'prices.json'), env, aiFetch });
   await new Promise((r) => s.listen(0, r));
-  const ask = (ip) => fetch(`http://127.0.0.1:${s.address().port}/api/buddy`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ message: 'hi' }) }).then((x) => x.json());
+  const ask = (ip) => fetch(`http://127.0.0.1:${s.address().port}/api/buddy`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': ip }, body: JSON.stringify({ message: 'hi' }) }).then((x) => x.json());
   try {
     assert.equal((await ask('1.1.1.1')).source, 'ai');
     assert.equal((await ask('1.1.1.1')).source, 'ai');
@@ -160,5 +160,18 @@ test('buddy is capped per visitor and per day without calling the proxy', async 
     assert.equal((await ask('2.2.2.2')).source, 'ai');   // daily total now 3
     assert.equal((await ask('3.3.3.3')).source, 'limit'); // daily cap
     assert.equal(proxied, 3);
+  } finally { await new Promise((r) => s.close(r)); }
+});
+
+test('site-wide per-visitor cap returns 429 and uses the real address, not X-Forwarded-For', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-'));
+  const s = createServer({ dataFile: path.join(dir, 'prices.json'), env: { REQ_PER_IP_PER_MIN: '3' } });
+  await new Promise((r) => s.listen(0, r));
+  const get = (h) => fetch(`http://127.0.0.1:${s.address().port}/api/prices`, { headers: h });
+  try {
+    for (let i = 0; i < 3; i++) assert.equal((await get({ 'x-real-ip': '7.7.7.7', 'x-forwarded-for': `10.0.0.${i}` })).status, 200);
+    const r = await get({ 'x-real-ip': '7.7.7.7', 'x-forwarded-for': '10.0.0.99' }); // faking X-Forwarded-For doesn't help
+    assert.equal(r.status, 429); assert.equal(r.headers.get('retry-after'), '60');
+    assert.equal((await get({ 'x-real-ip': '8.8.8.8' })).status, 200); // other visitors unaffected
   } finally { await new Promise((r) => s.close(r)); }
 });

@@ -71,13 +71,18 @@ function limiter(max, windowMs, now = Date.now) {
   const hits = new Map();
   return (key) => {
     const t = now(), h = hits.get(key);
-    if (!h || t - h.start >= windowMs) { hits.set(key, { start: t, n: 1 }); if (hits.size > 5000) hits.clear(); return true; }
+    if (!h || t - h.start >= windowMs) {
+      if (hits.size >= 20000) for (const [k, v] of hits) if (t - v.start >= windowMs) hits.delete(k); // bound memory
+      if (hits.size >= 20000) hits.clear();
+      hits.set(key, { start: t, n: 1 }); return true;
+    }
     return ++h.n <= max;
   };
 }
 
-// Railway's proxy puts the caller first in x-forwarded-for.
-const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '?';
+// Railway's edge sets X-Real-IP to the caller's address. X-Forwarded-For is not used: its first entry
+// comes from the client and could be faked to slip past per-visitor limits.
+const clientIp = (req) => String(req.headers['x-real-ip'] || '').trim() || req.socket.remoteAddress || '?';
 
 function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), fetchImpl = fetch, sourceUrl = SOURCE_URL, env = process.env, aiFetch = fetch, now = Date.now, stats = createStats({ file: path.join(path.dirname(dataFile), 'stats.json'), now }) } = {}) {
   let refreshing = null;
@@ -87,6 +92,20 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
   const buddyPerIp = limiter(Number(env.BUDDY_PER_IP_PER_HOUR ?? 20), 3600e3, now);
   const buddyDaily = limiter(Number(env.BUDDY_DAILY_LIMIT ?? 500), 86400e3, now);
   const hitsPerIp = limiter(300, 3600e3, now); // stops one client inflating the usage counts
+  // Site-wide cap per visitor: a normal page load makes about 4 requests, so this only stops floods.
+  const reqPerIp = limiter(Number(env.REQ_PER_IP_PER_MIN ?? 240), 60e3, now);
+
+  // Under load, don't re-read and re-serialise files on every request: reuse them until they change on disk.
+  const cache = new Map();
+  const cached = (file, build) => {
+    const m = fs.statSync(file).mtimeMs, c = cache.get(file);
+    if (c && c.m === m) return c.v;
+    const v = build(); cache.set(file, { m, v }); return v;
+  };
+  const pricesJson = () => {
+    try { return cached(dataFile, () => JSON.stringify(payload(loadSnapshot(dataFile)))); }
+    catch { return JSON.stringify(payload(loadSnapshot(dataFile))); } // no file yet
+  };
   const who = (req) => ({ ip: clientIp(req), ua: String(req.headers['user-agent'] || '') });
 
   const refreshNow = () => (refreshing = refreshing || (async () => {
@@ -105,9 +124,14 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
+    if (!reqPerIp(clientIp(req))) {
+      res.writeHead(429, { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '60', 'cache-control': 'no-store' });
+      return res.end('Too many requests. Please wait a minute and try again.');
+    }
     try {
       if (url.pathname === '/api/prices' && req.method === 'GET') {
-        return send(res, 200, payload(loadSnapshot(dataFile)));
+        res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+        return res.end(pricesJson());
       }
       if (url.pathname === '/api/refresh' && req.method === 'POST') {
         const saved = loadSnapshot(dataFile), age = now() - Date.parse(saved.lastRefreshed || 0);
@@ -146,11 +170,14 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
         return send(res, 404, { error: 'Not found' });
       }
       res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'cache-control': 'no-cache' });
-      fs.createReadStream(file).pipe(res);
+      res.end(cached(file, () => fs.readFileSync(file)));
     } catch (err) {
       if (!res.headersSent) send(res, err.status || 500, { error: err.message });
     }
   });
+  // Slow-client protection: drop connections that dribble their headers or body.
+  server.headersTimeout = 10e3;
+  server.requestTimeout = 20e3;
   server.refreshNow = refreshNow;
   server.stats = stats;
   return server;
