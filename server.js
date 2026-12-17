@@ -74,6 +74,7 @@ function createServer({ dataFile = path.join(__dirname, 'data', 'prices.json'), 
           const { snapshot, changes } = await refreshing;
           return send(res, 200, payload(snapshot, { changes }));
         } catch (err) {
+          console.error('[refresh] failed:', err.message);
           return send(res, 502, { error: `Refresh failed: ${err.message}. Showing last saved prices.` });
         }
       }
