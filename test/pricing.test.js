@@ -101,3 +101,14 @@ test('normalize maps the US providers and drops negative (dynamic) prices', () =
     m('nvidia/switchyard', -1, -1)]));
   assert.deepEqual(out.map((r) => r.provider), ['amazon', 'microsoft', 'nvidia', 'ibm', 'perplexity']);
 });
+
+test('cached-input price: kept when listed (including 0), null when absent or invalid, and updated on merge', () => {
+  const rec = (pricing) => normalize({ data: [{ id: 'anthropic/claude-x', name: 'Anthropic: Claude X', pricing: { prompt: '0.000005', completion: '0.000025', ...pricing } }] })[0];
+  assert.equal(rec({ input_cache_read: '0.0000005' }).cacheRead, 0.5);
+  assert.equal(rec({ input_cache_read: '0' }).cacheRead, 0);
+  assert.equal(rec({}).cacheRead, null);
+  assert.equal(rec({ input_cache_read: '-1' }).cacheRead, null);
+  const first = merge(emptySnapshot(), [rec({})], 't1').snapshot;
+  const second = merge(first, [rec({ input_cache_read: '0.0000005' })], 't2').snapshot; // price unchanged, cache price appears
+  assert.equal(second.models['anthropic/claude-x'].cacheRead, 0.5);
+});
