@@ -83,6 +83,27 @@ td small{display:block;color:var(--mute);font-size:13px}
 td.cache small{display:block;color:var(--mute);font-size:12px}
 .share{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .linkbox{flex:1 1 260px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.needs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:14px}
+.needs button{min-height:36px;border-radius:18px;font-size:14px}
+.needs button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.needs label{display:flex;gap:6px;align-items:center}
+.needs select,.cmpadd select{min-height:36px;max-width:100%;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.needs .n{color:var(--mute)}
+.needs button.clr{border:0;background:none;color:var(--ac);text-decoration:underline;padding:0 4px}
+.cmpadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
+.cmpadd select{min-height:44px;flex:0 1 380px}
+#cmpBox table{width:auto;min-width:min(100%,520px)}
+#cmpBox th,#cmpBox td{text-align:right;vertical-align:top;min-width:150px}
+#cmpBox tr>:first-child{text-align:left;min-width:0;position:sticky;left:0;background:var(--bg);z-index:1}
+@media(max-width:600px){#cmpBox th,#cmpBox td{min-width:104px;padding-inline:6px}#cmpBox thead th{font-size:14px}}
+#cmpBox thead th{color:var(--ink);font-size:15px}
+#cmpBox td.best{color:var(--down);font-weight:600}
+#cmpBox small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+#cmpBox .rm{all:unset;cursor:pointer;color:var(--ac);font-size:13px;font-weight:400;text-decoration:underline}
+#cmpBox .rm:focus-visible{outline:2px solid var(--ac)}
+#cmpbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:8px 8px 8px 16px;border-radius:28px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap}
+#cmpbar[hidden]{display:none}
+#cmpbar button{min-height:40px;border-radius:20px;border:0;font-size:14px;font-weight:600}
 .callout{border-left:3px solid var(--ac);padding:8px 12px;margin:4px 0 14px;font-size:14px;color:var(--mute);max-width:110ch}
 .callout b{color:var(--ink)}
 .callout a{color:var(--ac)}
@@ -100,6 +121,7 @@ td.cache small{display:block;color:var(--mute);font-size:12px}
 #play #copy{position:absolute;top:8px;right:8px;min-height:32px;font-size:13px;padding:0 12px}
 #play .note{font-size:14px;color:var(--mute);margin:0}
 #play code{font:13px ui-monospace,Menlo,monospace}
+td .try[aria-pressed=true]{font-weight:600;color:var(--down)}
 td .try{all:unset;cursor:pointer;color:var(--ac);font-size:13px;margin-left:8px;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:640px){#play .row2{grid-template-columns:1fr}#play pre{padding-top:48px}}
 #log{display:grid;gap:10px;max-height:420px;overflow-y:auto}
@@ -211,13 +233,14 @@ footer a{color:var(--ac)}
       <option value="overall">15 cheapest models overall</option>
     </select></span></label>
   </div>
+  <div class="needs" data-needs></div>
   <p class="finding" id="finding"></p>
   <p class="share"><button type="button" data-share="cost">Copy link to this comparison</button></p>
   <p class="callout"><b>Price per token isn't cost per task.</b> Models use very different numbers of tokens for the same job (longer reasoning, retries, more verbose answers), so a model with higher prices can still finish a task for less. These estimates use the token volumes you enter, the same for every model. To compare tokens used and cost to complete the same benchmark tasks, see <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">Artificial Analysis ↗</a> and, for coding (older models), the <a href="https://aider.chat/docs/leaderboards/" target="_blank" rel="noopener">Aider leaderboard ↗</a>.</p>
   <svg class="gp" id="bars" role="group" aria-label="Monthly cost per model, log scale"></svg>
 
-  <h3>Input price vs output price, every model</h3>
-  <p class="sub">Every model by input price (across) and output price (up), on log–log graph paper. Dashed lines join points of equal monthly cost for the workload above: everything below a line costs less than its label (curves ignore caching). Pick a provider to highlight and name its models.</p>
+  <h3>Input price vs output price</h3>
+  <p class="sub">Every model that meets your must-haves, by input price (across) and output price (up), on log–log graph paper. Dashed lines join points of equal monthly cost for the workload above: everything below a line costs less than its label (curves ignore caching). Pick a provider to highlight and name its models.</p>
   <div class="presets hlchips" id="hl" role="group" aria-label="Highlight a provider"></div>
   <svg class="gp" id="map" role="group" aria-label="Input versus output price for every model"></svg>
 
@@ -225,6 +248,11 @@ footer a{color:var(--ac)}
   <p class="sub" id="bedSub"></p>
   <div class="legend"><span><i class="k lst"></i>List price</span><span><i class="k bed"></i>AWS Bedrock</span></div>
   <svg class="gp" id="dumb" role="group" aria-label="List price versus AWS Bedrock monthly cost"></svg>
+
+  <h2 id="compare">Compare models side by side</h2>
+  <p class="sub">Pick 2 to 4 models here, or press Compare next to any model in the table below. Monthly cost uses the token volumes and cache share set above.</p>
+  <div class="cmpadd"><label for="cmpPick">Add a model</label><select id="cmpPick"></select><button type="button" id="cmpClear">Clear</button><button type="button" data-share="compare">Copy link to these models</button></div>
+  <div class="scroll" id="cmpBox" tabindex="0" role="region" aria-label="Side by side comparison"></div>
 
   <h2>Ask a question about prices</h2>
   <p class="sub">An AI assistant that answers from the price table on this page.</p>
@@ -256,6 +284,7 @@ footer a{color:var(--ac)}
 
   <h2 id="models">All models and prices</h2>
   <p class="sub">Cached input is the price for input tokens read from the provider's prompt cache (repeated system prompts, documents, conversation history); “–” means no cache price is listed. Context is the most text a model can take in at once, and max output the longest single reply, both in tokens (1K = 1,000 tokens, about 750 words). Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
+  <div class="needs" data-needs></div>
   <div class="controls">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
     <input id="q" type="search" placeholder="Search models" aria-label="Search models">
@@ -270,6 +299,7 @@ footer a{color:var(--ac)}
   </div>
   <p class="sub" id="count"></p>
 </main>
+<div id="cmpbar" role="status" hidden><span></span><button type="button" id="cmpGo">Compare</button></div>
 
 <section class="wrap" id="check">
   <h2>Check prices at the source</h2>
@@ -302,6 +332,7 @@ footer a{color:var(--ac)}
 <footer class="wrap"><a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">Source on GitHub</a> · MIT license · <a href="/stats">Usage stats</a> · Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
 
 <script src="/playground.js"></script>
+<script src="/choose.js"></script>
 <script src="/share.js"></script>
 <script>
 {
@@ -318,17 +349,19 @@ const COLS = [
   ['bedrockInput', 'Bedrock input'], ['bedrockOutput', 'Bedrock output'],
   ['released', 'Released'],
 ];
-const state = { data: null, providers: new Set(), q: '', changedOnly: false, bedrockOnly: false, sort: 'input', dir: 'asc' };
+const state = { data: null, providers: new Set(), q: '', changedOnly: false, bedrockOnly: false, needs: [], minCtx: 0, compare: [], sort: 'input', dir: 'asc' };
 try { Object.assign(state, JSON.parse(localStorage.getItem('mp-view') || '{}'), { data: null, providers: new Set(JSON.parse(localStorage.getItem('mp-prov') || '[]')) }); } catch {}
 // Opened from a shared link: show the sender's view, and leave this visitor's own saved settings alone
 // until they change something (own()), which also drops the now outdated settings from the address bar.
 let shared = Share.decode(location.search);
 if (shared) {
-  Object.assign(state, { providers: new Set(shared.providers), q: shared.q, changedOnly: shared.changed, bedrockOnly: shared.bedrock, sort: shared.sort, dir: shared.dir });
+  Object.assign(state, { providers: new Set(shared.providers), q: shared.q, changedOnly: shared.changed, bedrockOnly: shared.bedrock, needs: shared.needs, minCtx: shared.minCtx, compare: shared.compare, sort: shared.sort, dir: shared.dir });
   $('q').value = shared.q; $('changed').checked = shared.changed;
 }
 const own = () => { if (shared) { shared = null; window.history.replaceState(null, '', location.pathname + location.hash); } };
-const save = () => { own(); try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
+const save = () => { own(); try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir, needs: state.needs, minCtx: state.minCtx, compare: state.compare })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
+
+const fits = (m) => Choose.fits(m, state.needs, state.minCtx);
 
 function rows() {
   const { models } = state.data;
@@ -337,7 +370,7 @@ function rows() {
     (state.providers.size === 0 || state.providers.has(m.provider)) &&
     (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)) &&
     (!state.changedOnly || change(m) !== 0) &&
-    (!state.bedrockOnly || !!m.bedrock));
+    (!state.bedrockOnly || !!m.bedrock) && fits(m));
   const key = state.sort, mul = state.dir === 'asc' ? 1 : -1;
   const val = (m) => key === 'change' ? change(m) : key === 'provider' ? state.data.providers[m.provider].name
     : key === 'bedrockInput' ? m.bedrock?.input : key === 'bedrockOutput' ? m.bedrock?.output : m[key];
@@ -360,7 +393,7 @@ function renderTable() {
     const c = change(m);
     return `<tr data-id="${esc(m.id)}">
       <td><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(P[m.provider].name)}</td>
-      <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
+      <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><button type="button" class="try" data-cmp="${esc(m.id)}" aria-pressed="${state.compare.includes(m.id)}">${state.compare.includes(m.id) ? '✓ Comparing' : 'Compare'}</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
       <td>${money(m.input)}</td><td>${money(m.output)}</td>
       <td class="cache" title="${m.cacheRead == null ? 'No cache price listed: cached input is billed at the normal input price' : 'Price per 1M input tokens read from the prompt cache'}">${m.cacheRead == null ? '–' : money(m.cacheRead) + (m.input ? `<small>${Math.round(m.cacheRead / m.input * 100)}% of input</small>` : '')}</td>
       <td>${ctx(m.context)}</td><td>${ctx(m.maxOutput)}</td>
@@ -629,7 +662,8 @@ function placeLabels(list, all, pos, box, size, name, reserved = [], endsOnly = 
 
 
 function renderCost() {
-  const { inM, outM, cache } = work(), P = state.data.providers, models = state.data.models, view = $('view').value;
+  const { inM, outM, cache } = work(), P = state.data.providers, models = state.data.models.filter(fits), view = $('view').value;
+  renderCompare();
   if (hlProv && !(hlProv in P)) hlProv = '';
   const hl = hlProv;
   if (!shared) try { localStorage.setItem('mp-work', JSON.stringify({ inM, outM, cache, view, hl })); } catch {}
@@ -640,6 +674,11 @@ function renderCost() {
   // No Bedrock cache prices in the source: Bedrock rows always pay full input.
   const onBed = models.filter((m) => m.bedrock).map((m) => ({ m, c: cost(inM, outM, m.bedrock, cache), price: m.bedrock, who: 'on AWS Bedrock', bed: true }));
   costRows = {};
+  if (!models.length) {
+    $('finding').textContent = 'No model meets all of these must-haves. Remove one to see costs.'; $('bedSub').textContent = '';
+    for (const id of ['bars', 'dumb', 'map']) { $(id).innerHTML = ''; $(id).style.height = 0; }
+    return;
+  }
   if (inM + outM === 0) {
     $('finding').textContent = 'Enter a token volume to compare costs.';
     for (const id of ['bars', 'dumb']) $(id).innerHTML = '';
@@ -664,15 +703,80 @@ function renderCost() {
     const diff = pairs.filter((p) => Math.abs(p.b - p.a) > 1e-9).sort((x, y) => (y.b - y.a) / (y.a || 1) - (x.b - x.a) / (x.a || 1));
     $('bedSub').textContent = pairs.length
       ? `${pairs.length - diff.length} of ${pairs.length} models on Bedrock cost the same as their list price for this workload; ${diff.length ? `these ${diff.length} differ, biggest premium first` : 'none differ'}.` + (cache ? ' Compared without caching: the source lists no Bedrock cache prices.' : '')
-      : 'No Bedrock prices yet: click Refresh prices.';
+      : state.needs.length || state.minCtx ? 'None of the models that meet your must-haves is on AWS Bedrock.' : 'No Bedrock prices yet: click Refresh prices.';
     if (diff.length) dotPlot($('dumb'), diff.map((p) => {
       const key = 'pair:' + p.m.id; costRows[key] = p;
       const pct = p.a ? Math.round((p.b - p.a) / p.a * 100) : 0;
       return { key, name: p.m.name, sub: P[p.m.provider].name, color: p.m.provider, vals: [{ v: p.a, cls: 'lst' }, { v: p.b, cls: 'bed' }], label: `${pct > 0 ? '+' : ''}${pct}%` };
-    }), 'Monthly cost, log scale'); else $('dumb').innerHTML = '';
+    }), 'Monthly cost, log scale'); else { $('dumb').innerHTML = ''; $('dumb').style.height = 0; }
   }
   priceMap($('map'), models, inM, outM, hl);
 }
+
+// Must-have bar: the same controls above the cost section and above the table.
+for (const box of document.querySelectorAll('[data-needs]')) {
+  box.innerHTML = '<span>Must have</span>' + Object.entries(Choose.NEEDS).map(([k, t]) => `<button type="button" data-need="${k}">${t}</button>`).join('') +
+    `<label>Context at least <select data-ctx>${Choose.CONTEXTS.map((n) => `<option value="${n}">${n ? ctx(n) : 'Any'}</option>`).join('')}</select></label><span class="n" role="status"></span><button type="button" class="clr" data-needclear>Clear</button>`;
+  box.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-need]')?.dataset.need;
+    if (k) setNeeds(state.needs.includes(k) ? state.needs.filter((x) => x !== k) : [...state.needs, k], state.minCtx);
+    else if (e.target.closest('[data-needclear]')) setNeeds([], 0);
+  });
+  box.querySelector('select').addEventListener('change', (e) => setNeeds(state.needs, +e.target.value));
+}
+function setNeeds(needs, minCtx) {
+  if (!state.data) return;
+  state.needs = needs; state.minCtx = minCtx; save(); renderNeeds(); renderCost(); renderTable();
+}
+function renderNeeds() {
+  const all = state.data.models, on = state.needs.length > 0 || state.minCtx > 0, n = all.filter(fits).length;
+  for (const box of document.querySelectorAll('[data-needs]')) {
+    for (const b of box.querySelectorAll('[data-need]')) b.setAttribute('aria-pressed', state.needs.includes(b.dataset.need));
+    box.querySelector('select').value = state.minCtx;
+    box.querySelector('.n').textContent = on ? `${n} of ${all.length} models fit` : '';
+    box.querySelector('.clr').hidden = !on;
+  }
+}
+
+// Side by side: one column per chosen model, best value in each row marked in words as well as colour.
+function renderCompare() {
+  const P = state.data.providers, { inM, outM, cache } = work();
+  const ms = state.compare.map((id) => state.data.models.find((m) => m.id === id)).filter(Boolean);
+  const full = ms.length >= Choose.MAX_COMPARE;
+  $('cmpPick').innerHTML = `<option value="">${full ? `${Choose.MAX_COMPARE} models is the limit` : 'Choose a model…'}</option>` + modelOptions('', new Set(state.compare)); $('cmpPick').disabled = full;
+  $('cmpClear').hidden = !ms.length; document.querySelector('[data-share=compare]').hidden = !ms.length;
+  $('cmpbar').querySelector('span').textContent = `${ms.length} of ${Choose.MAX_COMPARE} models chosen`; updateBar();
+  if (!ms.length) { $('cmpBox').innerHTML = '<p class="sub">No models chosen yet.</p>'; return; }
+  const costs = ms.map((m) => cost(inM, outM, m, cache)), low = Math.min(...costs);
+  const yes = (v) => (v === true ? 'Yes' : v === false ? 'No' : 'Not listed');
+  const row = (label, vals, show, dir, word, note = () => '') => {
+    const top = dir ? Choose.best(vals, dir, show) : [];
+    return `<tr><th scope="row">${label}</th>${vals.map((v, i) => `<td${top.includes(i) ? ' class="best"' : ''}>${show(v)}${top.includes(i) ? `<small>${word}</small>` : ''}${note(i, top.includes(i))}</td>`).join('')}</tr>`;
+  };
+  $('cmpBox').innerHTML = `<table><thead><tr><td></td>${ms.map((m) => `<th scope="col"><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(m.name)}<small>${esc(P[m.provider].name)}</small><button type="button" class="rm" data-cmp="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">Remove</button></th>`).join('')}</tr></thead><tbody>` +
+    row(`Monthly cost<small>${toks(inM)} in${cache ? `, ${Math.round(cache * 100)}% cached` : ''} + ${toks(outM)} out</small>`, costs, bill, 'min', 'lowest', (i, isBest) => (!isBest && low > 0 && costs[i] / low >= 1.05 ? `<small>${(costs[i] / low).toFixed(1)}× the lowest</small>` : '')) +
+    row('Input per 1M', ms.map((m) => m.input), money, 'min', 'lowest') +
+    row('Output per 1M', ms.map((m) => m.output), money, 'min', 'lowest') +
+    row('Cached input per 1M', ms.map((m) => m.cacheRead), (v) => (v == null ? 'Not listed' : money(v)), 'min', 'lowest') +
+    row('Context', ms.map((m) => m.context), ctx, 'max', 'largest') +
+    row('Max output', ms.map((m) => m.maxOutput), ctx, 'max', 'largest') +
+    Object.entries(Choose.NEEDS).map(([k, t]) => row(t, ms.map((m) => m[k]), yes)).join('') +
+    row('On AWS Bedrock<small>input / output per 1M</small>', ms.map((m) => m.bedrock), (b) => (b ? `${money(b.input)} / ${money(b.output)}` : 'No')) +
+    row('Released', ms.map((m) => m.released), (v) => esc(v || '–')) + '</tbody></table>';
+}
+function toggleCompare(id) {
+  const next = Choose.toggle(state.compare, id);
+  if (next === state.compare) { $('cmpbar').querySelector('span').textContent = `${Choose.MAX_COMPARE} models is the limit: remove one first`; return; }
+  state.compare = next; save(); renderCompare();
+  for (const b of document.querySelectorAll('#body [data-cmp]')) { const on = next.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Comparing' : 'Compare'; }
+}
+// The floating "N chosen" bar shows only while the comparison itself is off screen.
+let cmpSeen = false;
+const updateBar = () => { $('cmpbar').hidden = cmpSeen || !state.compare.length; };
+new IntersectionObserver((es) => { cmpSeen = es[es.length - 1].isIntersecting; updateBar(); }).observe($('cmpBox'));
+$('cmpPick').addEventListener('change', (e) => { if (e.target.value) toggleCompare(e.target.value); });
+$('cmpClear').addEventListener('click', () => { state.compare = []; save(); renderCompare(); renderTable(); });
+$('cmpGo').addEventListener('click', () => $('compare').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto', block: 'start' }));
 
 function costTip(el) {
   const r = costRows[el.dataset.row]; if (!r) return;
@@ -694,6 +798,8 @@ function goProvider(k, id) {
   const bed = k === 'bedrock';
   state.providers = bed ? new Set() : new Set([k]); state.bedrockOnly = bed;
   state.q = ''; $('q').value = ''; state.changedOnly = false; $('changed').checked = false;
+  const target = id && state.data.models.find((m) => m.id === id);
+  if (target && !fits(target)) { state.needs = []; state.minCtx = 0; renderNeeds(); renderCost(); } // the clicked model must be visible
   save(); renderChips(); renderTable(); hideTip();
   const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto';
   const row = id && document.querySelector(`#body tr[data-id="${CSS.escape(id)}"]`);
@@ -727,7 +833,7 @@ function renderStatus() {
 
 function render() {
   if (!state.data) return;
-  renderStatus(); renderSummary(); renderCost(); renderChips(); renderHead(); renderTable(); renderLinks(); renderPlayOptions();
+  renderStatus(); renderSummary(); renderNeeds(); renderCost(); renderChips(); renderHead(); renderTable(); renderLinks(); renderPlayOptions();
 }
 
 function banner(kind, text) { const b = $('banner'); b.className = kind; b.textContent = text; }
@@ -738,6 +844,9 @@ async function load() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     state.data = await r.json();
     state.providers = new Set([...state.providers].filter((k) => k in state.data.providers)); // drop stale saved filters
+    state.needs = (Array.isArray(state.needs) ? state.needs : []).filter((k) => k in Choose.NEEDS);
+    if (!Choose.CONTEXTS.includes(state.minCtx)) state.minCtx = 0;
+    state.compare = (Array.isArray(state.compare) ? state.compare : []).filter((id) => state.data.models.some((m) => m.id === id)).slice(0, Choose.MAX_COMPARE);
     if (!state.data.models.length) { banner('err', 'No prices saved yet. Click Refresh prices to fetch them.'); $('status').textContent = 'Never refreshed'; return; }
     render();
     if (shared && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); // charts above have only now got their height
@@ -774,13 +883,16 @@ count('visits');
 // Playground: curl command for the chosen model, through the maker's API or OpenRouter.
 const play = { id: '', via: 'native' };
 try { Object.assign(play, JSON.parse(localStorage.getItem('mp-play') || '{}')); } catch {}
-function renderPlayOptions() {
+function modelOptions(selected, skip = new Set()) {
   const P = state.data.providers, by = {};
-  for (const m of state.data.models) (by[m.provider] ||= []).push(m);
-  if (!state.data.models.some((m) => m.id === play.id)) play.id = (by.anthropic || state.data.models)[0]?.id || '';
-  $('pModel').innerHTML = Object.keys(P).filter((k) => by[k]).map((k) =>
+  for (const m of state.data.models) if (!skip.has(m.id)) (by[m.provider] ||= []).push(m);
+  return Object.keys(P).filter((k) => by[k]).map((k) =>
     `<optgroup label="${esc(P[k].name)}">` + by[k].slice().sort((a, b) => a.name.localeCompare(b.name))
-      .map((m) => `<option value="${esc(m.id)}"${m.id === play.id ? ' selected' : ''}>${esc(m.name)} · ${money(m.input)} / ${money(m.output)}</option>`).join('') + '</optgroup>').join('');
+      .map((m) => `<option value="${esc(m.id)}"${m.id === selected ? ' selected' : ''}>${esc(m.name)} · ${money(m.input)} / ${money(m.output)}</option>`).join('') + '</optgroup>').join('');
+}
+function renderPlayOptions() {
+  if (!state.data.models.some((m) => m.id === play.id)) play.id = (state.data.models.find((m) => m.provider === 'anthropic') || state.data.models[0])?.id || '';
+  $('pModel').innerHTML = modelOptions(play.id);
   renderPlay();
 }
 function renderPlay() {
@@ -816,7 +928,7 @@ $('copy').addEventListener('click', async () => {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-share]'); if (!b || b.dataset.busy) return;
   const { inM, outM, cache } = work();
-  const qs = Share.encode({ inM, outM, cache: Math.round(cache * 100), view: $('view').value, hl: hlProv, providers: [...state.providers], bedrock: state.bedrockOnly, changed: state.changedOnly, q: state.q, sort: state.sort, dir: state.dir });
+  const qs = Share.encode({ inM, outM, cache: Math.round(cache * 100), view: $('view').value, hl: hlProv, providers: [...state.providers], bedrock: state.bedrockOnly, changed: state.changedOnly, needs: state.needs, minCtx: state.minCtx, compare: state.compare, q: state.q, sort: state.sort, dir: state.dir });
   const link = location.origin + location.pathname + (qs ? '?' + qs : '') + '#' + b.dataset.share, label = b.textContent;
   b.parentNode.querySelector('.linkbox')?.remove();
   try { await navigator.clipboard.writeText(link); b.textContent = 'Link copied'; }
@@ -863,6 +975,8 @@ $('refresh').addEventListener('click', refresh);
 document.addEventListener('click', (e) => {
   const tr = e.target.closest('[data-try]');
   if (tr) return tryModel(tr.dataset.try);
+  const cb = e.target.closest('[data-cmp]');
+  if (cb) return toggleCompare(cb.dataset.cmp);
   const go = e.target.closest('[data-go]');
   if (go) return goProvider(go.dataset.go);
   const pt = e.target.closest('button.pt');

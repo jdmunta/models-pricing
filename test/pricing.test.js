@@ -122,3 +122,14 @@ test('max output: read from the source, null when absent, and updated on merge w
   const second = merge(first, [rec({ top_provider: { max_completion_tokens: 128000 } })], 't2').snapshot;
   assert.equal(second.models['openai/gpt-x'].maxOutput, 128000);
 });
+
+test('capabilities: true or false from the source, null when it does not say, and updated on merge', () => {
+  const rec = (extra) => normalize(src([m('openai/gpt-x', 0.000002, 0.00001, extra)]))[0];
+  const pick = ({ images, tools, openWeights }) => ({ images, tools, openWeights });
+  const full = rec({ architecture: { input_modalities: ['text', 'image'] }, supported_parameters: ['max_tokens'], is_open_weight: false });
+  assert.deepEqual(pick(full), { images: true, tools: false, openWeights: false });
+  assert.deepEqual(pick(rec({})), { images: null, tools: null, openWeights: null });
+  const s = merge(merge(emptySnapshot(), [rec({})], 't1').snapshot, [full], 't2').snapshot.models['openai/gpt-x'];
+  assert.deepEqual(pick(s), { images: true, tools: false, openWeights: false });
+  assert.equal(s.firstSeen, 't1'); assert.equal(s.originalInput, 2); assert.equal(s.history.length, 1);
+});

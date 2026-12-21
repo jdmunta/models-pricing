@@ -1,6 +1,6 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
-  "lastRefreshed": "2026-12-21T04:03:29.158Z",
+  "lastRefreshed": "2026-12-21T05:00:49.569Z",
   "models": {
     "openai/gpt-6.3-astra": {
       "id": "openai/gpt-6.3-astra",
@@ -27,7 +27,10 @@
         "regions": 1
       },
       "cacheRead": 0.4,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-nano-banana-3": {
       "id": "google/gemini-nano-banana-3",
@@ -50,7 +53,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-4-neon": {
       "id": "google/gemini-4-neon",
@@ -73,7 +79,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.2-astra-pro": {
       "id": "openai/gpt-6.2-astra-pro",
@@ -96,7 +105,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.4,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.2-astra": {
       "id": "openai/gpt-6.2-astra",
@@ -123,7 +135,10 @@
         "regions": 1
       },
       "cacheRead": 0.4,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.2-sol-pro": {
       "id": "openai/gpt-6.2-sol-pro",
@@ -146,7 +161,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.2-sol": {
       "id": "openai/gpt-6.2-sol",
@@ -173,7 +191,10 @@
         "regions": 1
       },
       "cacheRead": 0.1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-4-hydrogen": {
       "id": "google/gemini-4-hydrogen",
@@ -196,7 +217,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-4-carbon": {
       "id": "google/gemini-4-carbon",
@@ -219,7 +243,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-fable-5.2": {
       "id": "anthropic/claude-fable-5.2",
@@ -242,7 +269,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-mythos-5.2": {
       "id": "anthropic/claude-mythos-5.2",
@@ -265,7 +295,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-omni-1.2-flash": {
       "id": "google/gemini-omni-1.2-flash",
@@ -288,7 +321,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "google/gemini-omni-1.1-flash": {
       "id": "google/gemini-omni-1.1-flash",
@@ -311,7 +347,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "openai/gpt-5.6-cyber": {
       "id": "openai/gpt-5.6-cyber",
@@ -334,7 +373,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1.25,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-mythos-5": {
       "id": "anthropic/claude-mythos-5",
@@ -357,7 +399,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-mythos-5.1": {
       "id": "anthropic/claude-mythos-5.1",
@@ -380,7 +425,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.25,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.1-terra-pro": {
       "id": "openai/gpt-6.1-terra-pro",
@@ -403,7 +451,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.05,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.1-terra": {
       "id": "openai/gpt-6.1-terra",
@@ -426,7 +477,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.05,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-4-argon": {
       "id": "google/gemini-4-argon",
@@ -449,7 +503,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-haiku-5.5": {
       "id": "anthropic/claude-haiku-5.5",
@@ -476,7 +533,10 @@
         "regions": 1
       },
       "cacheRead": 0.01,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-nano-banana-2.1": {
       "id": "google/gemini-nano-banana-2.1",
@@ -499,7 +559,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 58982
+      "maxOutput": 58982,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.1-sol-pro": {
       "id": "openai/gpt-6.1-sol-pro",
@@ -522,7 +585,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6.1-sol": {
       "id": "openai/gpt-6.1-sol",
@@ -549,7 +615,10 @@
         "regions": 1
       },
       "cacheRead": 0.1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-sonnet-5.5": {
       "id": "anthropic/claude-sonnet-5.5",
@@ -576,7 +645,10 @@
         "regions": 1
       },
       "cacheRead": 0.1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-luna-pro": {
       "id": "openai/gpt-6-luna-pro",
@@ -599,7 +671,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.01,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-luna": {
       "id": "openai/gpt-6-luna",
@@ -626,7 +701,10 @@
         "regions": 1
       },
       "cacheRead": 0.01,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-sol-pro": {
       "id": "openai/gpt-6-sol-pro",
@@ -649,7 +727,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-sol": {
       "id": "openai/gpt-6-sol",
@@ -676,7 +757,10 @@
         "regions": 1
       },
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-opus-5.5": {
       "id": "anthropic/claude-opus-5.5",
@@ -703,7 +787,10 @@
         "regions": 1
       },
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "x-ai/grok-4.7": {
       "id": "x-ai/grok-4.7",
@@ -730,7 +817,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 450000
+      "maxOutput": 450000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-astra": {
       "id": "openai/gpt-6-astra",
@@ -757,7 +847,10 @@
         "regions": 1
       },
       "cacheRead": 1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-6-astra-pro": {
       "id": "openai/gpt-6-astra-pro",
@@ -780,7 +873,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.8-flash": {
       "id": "google/gemini-3.8-flash",
@@ -803,7 +899,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.0825,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-fable-5.1": {
       "id": "anthropic/claude-fable-5.1",
@@ -826,7 +925,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.25,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.7-flash": {
       "id": "google/gemini-3.7-flash",
@@ -849,7 +951,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "x-ai/grok-4.6": {
       "id": "x-ai/grok-4.6",
@@ -872,7 +977,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.5,
-      "maxOutput": 450000
+      "maxOutput": 450000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-opus-5": {
       "id": "anthropic/claude-opus-5",
@@ -899,7 +1007,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.6-flash": {
       "id": "google/gemini-3.6-flash",
@@ -922,7 +1033,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.5-flash-lite": {
       "id": "google/gemini-3.5-flash-lite",
@@ -945,7 +1059,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.03,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-luna-pro": {
       "id": "openai/gpt-5.6-luna-pro",
@@ -968,7 +1085,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.02,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-luna": {
       "id": "openai/gpt-5.6-luna",
@@ -995,7 +1115,10 @@
         "regions": 1
       },
       "cacheRead": 0.02,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-terra-pro": {
       "id": "openai/gpt-5.6-terra-pro",
@@ -1018,7 +1141,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-terra": {
       "id": "openai/gpt-5.6-terra",
@@ -1041,7 +1167,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-sol-pro": {
       "id": "openai/gpt-5.6-sol-pro",
@@ -1064,7 +1193,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.6-sol": {
       "id": "openai/gpt-5.6-sol",
@@ -1091,7 +1223,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "x-ai/grok-4.5": {
       "id": "x-ai/grok-4.5",
@@ -1114,7 +1249,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.3,
-      "maxOutput": 450000
+      "maxOutput": 450000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-sonnet-5": {
       "id": "anthropic/claude-sonnet-5",
@@ -1141,7 +1279,10 @@
         "regions": 1
       },
       "cacheRead": 0.2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.1-flash-lite-image": {
       "id": "google/gemini-3.1-flash-lite-image",
@@ -1164,7 +1305,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 58982
+      "maxOutput": 58982,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "google/gemini-3.1-flash-image": {
       "id": "google/gemini-3.1-flash-image",
@@ -1187,7 +1331,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 58982
+      "maxOutput": 58982,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "google/gemini-3-pro-image": {
       "id": "google/gemini-3-pro-image",
@@ -1210,7 +1357,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-fable-5": {
       "id": "anthropic/claude-fable-5",
@@ -1233,7 +1383,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-opus-4.8": {
       "id": "anthropic/claude-opus-4.8",
@@ -1260,7 +1413,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.5-flash": {
       "id": "google/gemini-3.5-flash",
@@ -1283,7 +1439,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.1-flash-lite": {
       "id": "google/gemini-3.1-flash-lite",
@@ -1306,7 +1465,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.025,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-chat-latest": {
       "id": "openai/gpt-chat-latest",
@@ -1329,7 +1491,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "x-ai/grok-4.3": {
       "id": "x-ai/grok-4.3",
@@ -1352,7 +1517,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 900000
+      "maxOutput": 900000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.5-pro": {
       "id": "openai/gpt-5.5-pro",
@@ -1375,7 +1543,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.5": {
       "id": "openai/gpt-5.5",
@@ -1398,7 +1569,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.4-image-2": {
       "id": "openai/gpt-5.4-image-2",
@@ -1421,7 +1595,10 @@
       ],
       "bedrock": null,
       "cacheRead": 2,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "anthropic/claude-opus-4.7": {
       "id": "anthropic/claude-opus-4.7",
@@ -1448,7 +1625,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemma-4-26b-a4b-it": {
       "id": "google/gemma-4-26b-a4b-it",
@@ -1485,7 +1665,10 @@
         "regions": 1
       },
       "cacheRead": 0.0281,
-      "maxOutput": 235929
+      "maxOutput": 235929,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "google/gemma-4-31b-it": {
       "id": "google/gemma-4-31b-it",
@@ -1512,7 +1695,10 @@
         "regions": 1
       },
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "x-ai/grok-4.20-multi-agent": {
       "id": "x-ai/grok-4.20-multi-agent",
@@ -1535,7 +1721,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 1800000
+      "maxOutput": 1800000,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "x-ai/grok-4.20": {
       "id": "x-ai/grok-4.20",
@@ -1558,7 +1747,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 1800000
+      "maxOutput": 1800000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.4-nano": {
       "id": "openai/gpt-5.4-nano",
@@ -1581,7 +1773,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.02,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.4-mini": {
       "id": "openai/gpt-5.4-mini",
@@ -1604,7 +1799,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.4-pro": {
       "id": "openai/gpt-5.4-pro",
@@ -1627,7 +1825,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.4": {
       "id": "openai/gpt-5.4",
@@ -1650,7 +1851,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.25,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.1-flash-lite-preview": {
       "id": "google/gemini-3.1-flash-lite-preview",
@@ -1673,7 +1877,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.025,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.1-flash-image-preview": {
       "id": "google/gemini-3.1-flash-image-preview",
@@ -1696,7 +1903,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 58982
+      "maxOutput": 58982,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "google/gemini-3.1-pro-preview-customtools": {
       "id": "google/gemini-3.1-pro-preview-customtools",
@@ -1719,7 +1929,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.3-codex": {
       "id": "openai/gpt-5.3-codex",
@@ -1742,7 +1955,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.175,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3.1-pro-preview": {
       "id": "google/gemini-3.1-pro-preview",
@@ -1765,7 +1981,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-sonnet-4.6": {
       "id": "anthropic/claude-sonnet-4.6",
@@ -1792,7 +2011,10 @@
         "regions": 1
       },
       "cacheRead": 0.3,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-opus-4.6": {
       "id": "anthropic/claude-opus-4.6",
@@ -1819,7 +2041,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-audio": {
       "id": "openai/gpt-audio",
@@ -1842,7 +2067,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": false,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-audio-mini": {
       "id": "openai/gpt-audio-mini",
@@ -1865,7 +2093,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": false,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.2-codex": {
       "id": "openai/gpt-5.2-codex",
@@ -1888,7 +2119,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.175,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3-flash-preview": {
       "id": "google/gemini-3-flash-preview",
@@ -1911,7 +2145,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.05,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.2-chat": {
       "id": "openai/gpt-5.2-chat",
@@ -1934,7 +2171,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.175,
-      "maxOutput": 32000
+      "maxOutput": 32000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.2-pro": {
       "id": "openai/gpt-5.2-pro",
@@ -1957,7 +2197,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.2": {
       "id": "openai/gpt-5.2",
@@ -1980,7 +2223,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.175,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.1-codex-max": {
       "id": "openai/gpt-5.1-codex-max",
@@ -2003,7 +2249,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.125,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "anthropic/claude-opus-4.5": {
       "id": "anthropic/claude-opus-4.5",
@@ -2030,7 +2279,10 @@
         "regions": 1
       },
       "cacheRead": 0.5,
-      "maxOutput": 64000
+      "maxOutput": 64000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-3-pro-image-preview": {
       "id": "google/gemini-3-pro-image-preview",
@@ -2053,7 +2305,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "openai/gpt-5.1": {
       "id": "openai/gpt-5.1",
@@ -2076,7 +2331,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.125,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.1-codex": {
       "id": "openai/gpt-5.1-codex",
@@ -2099,7 +2357,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.13,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5.1-codex-mini": {
       "id": "openai/gpt-5.1-codex-mini",
@@ -2122,7 +2383,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.03,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-oss-safeguard-20b": {
       "id": "openai/gpt-oss-safeguard-20b",
@@ -2149,7 +2413,10 @@
         "regions": 1
       },
       "cacheRead": 0.09,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "anthropic/claude-haiku-4.5": {
       "id": "anthropic/claude-haiku-4.5",
@@ -2176,7 +2443,10 @@
         "regions": 1
       },
       "cacheRead": 0.1,
-      "maxOutput": 64000
+      "maxOutput": 64000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-2.5-flash-image": {
       "id": "google/gemini-2.5-flash-image",
@@ -2199,7 +2469,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.03,
-      "maxOutput": 8192
+      "maxOutput": 8192,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "anthropic/claude-sonnet-4.5": {
       "id": "anthropic/claude-sonnet-4.5",
@@ -2226,7 +2499,10 @@
         "regions": 1
       },
       "cacheRead": 0.3,
-      "maxOutput": 64000
+      "maxOutput": 64000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5": {
       "id": "openai/gpt-5",
@@ -2249,7 +2525,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.125,
-      "maxOutput": 128000
+      "maxOutput": 128000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5-mini": {
       "id": "openai/gpt-5-mini",
@@ -2272,7 +2551,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.03,
-      "maxOutput": 360000
+      "maxOutput": 360000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-5-nano": {
       "id": "openai/gpt-5-nano",
@@ -2295,7 +2577,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.01,
-      "maxOutput": 360000
+      "maxOutput": 360000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-oss-120b": {
       "id": "openai/gpt-oss-120b",
@@ -2327,7 +2612,10 @@
         "regions": 2
       },
       "cacheRead": 0.0185,
-      "maxOutput": 117964
+      "maxOutput": 117964,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "openai/gpt-oss-20b": {
       "id": "openai/gpt-oss-20b",
@@ -2354,7 +2642,10 @@
         "regions": 2
       },
       "cacheRead": 0.03,
-      "maxOutput": 117964
+      "maxOutput": 117964,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "anthropic/claude-opus-4.1": {
       "id": "anthropic/claude-opus-4.1",
@@ -2381,7 +2672,10 @@
         "regions": 1
       },
       "cacheRead": 1.5,
-      "maxOutput": 32000
+      "maxOutput": 32000,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-2.5-flash-lite": {
       "id": "google/gemini-2.5-flash-lite",
@@ -2404,7 +2698,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.01,
-      "maxOutput": 65535
+      "maxOutput": 65535,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemini-2.5-pro-preview": {
       "id": "google/gemini-2.5-pro-preview",
@@ -2427,7 +2724,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.125,
-      "maxOutput": 65536
+      "maxOutput": 65536,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta-llama/llama-guard-4-12b": {
       "id": "meta-llama/llama-guard-4-12b",
@@ -2450,7 +2750,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": false,
+      "openWeights": true
     },
     "openai/gpt-4.1": {
       "id": "openai/gpt-4.1",
@@ -2473,7 +2776,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.5,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-4.1-mini": {
       "id": "openai/gpt-4.1-mini",
@@ -2496,7 +2802,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.1,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-4.1-nano": {
       "id": "openai/gpt-4.1-nano",
@@ -2519,7 +2828,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.03,
-      "maxOutput": 942818
+      "maxOutput": 942818,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta-llama/llama-4-maverick": {
       "id": "meta-llama/llama-4-maverick",
@@ -2542,7 +2854,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.17,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "meta-llama/llama-4-scout": {
       "id": "meta-llama/llama-4-scout",
@@ -2565,7 +2880,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "google/gemma-3-4b-it": {
       "id": "google/gemma-3-4b-it",
@@ -2588,7 +2906,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": false,
+      "openWeights": true
     },
     "google/gemma-3-12b-it": {
       "id": "google/gemma-3-12b-it",
@@ -2611,7 +2932,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "google/gemma-3-27b-it": {
       "id": "google/gemma-3-27b-it",
@@ -2634,7 +2958,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "meta-llama/llama-3.3-70b-instruct": {
       "id": "meta-llama/llama-3.3-70b-instruct",
@@ -2661,7 +2988,10 @@
         "regions": 1
       },
       "cacheRead": 0.295,
-      "maxOutput": 32768
+      "maxOutput": 32768,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "openai/gpt-4o-2024-11-20": {
       "id": "openai/gpt-4o-2024-11-20",
@@ -2684,7 +3014,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1.25,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta-llama/llama-3.2-3b-instruct": {
       "id": "meta-llama/llama-3.2-3b-instruct",
@@ -2707,7 +3040,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 117964
+      "maxOutput": 117964,
+      "images": false,
+      "tools": false,
+      "openWeights": true
     },
     "openai/gpt-4o-2024-08-06": {
       "id": "openai/gpt-4o-2024-08-06",
@@ -2730,7 +3066,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1.25,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta-llama/llama-3.1-70b-instruct": {
       "id": "meta-llama/llama-3.1-70b-instruct",
@@ -2757,7 +3096,10 @@
         "regions": 1
       },
       "cacheRead": null,
-      "maxOutput": 8192
+      "maxOutput": 8192,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "meta-llama/llama-3.1-8b-instruct": {
       "id": "meta-llama/llama-3.1-8b-instruct",
@@ -2784,7 +3126,10 @@
         "regions": 1
       },
       "cacheRead": 0.025,
-      "maxOutput": 117964
+      "maxOutput": 117964,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "openai/gpt-4o-mini": {
       "id": "openai/gpt-4o-mini",
@@ -2807,7 +3152,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-4o-mini-2024-07-18": {
       "id": "openai/gpt-4o-mini-2024-07-18",
@@ -2830,7 +3178,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.075,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "google/gemma-2-27b-it": {
       "id": "google/gemma-2-27b-it",
@@ -2853,7 +3204,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 2048
+      "maxOutput": 2048,
+      "images": false,
+      "tools": false,
+      "openWeights": true
     },
     "openai/gpt-4o": {
       "id": "openai/gpt-4o",
@@ -2876,7 +3230,10 @@
       ],
       "bedrock": null,
       "cacheRead": 1.25,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "openai/gpt-4o-2024-05-13": {
       "id": "openai/gpt-4o-2024-05-13",
@@ -2899,7 +3256,10 @@
       ],
       "bedrock": null,
       "cacheRead": null,
-      "maxOutput": 4096
+      "maxOutput": 4096,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-ember-1.1": {
       "id": "meta/muse-ember-1.1",
@@ -2922,7 +3282,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.002,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-ember": {
       "id": "meta/muse-ember",
@@ -2945,7 +3308,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.004,
-      "maxOutput": 524288
+      "maxOutput": 524288,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-spark-open": {
       "id": "meta/muse-spark-open",
@@ -2968,7 +3334,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "meta/muse-wonder": {
       "id": "meta/muse-wonder",
@@ -2991,7 +3360,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.2,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-spark-1.3-contributor": {
       "id": "meta/muse-spark-1.3-contributor",
@@ -3036,7 +3408,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-spark-1.2-contributor": {
       "id": "meta/muse-spark-1.2-contributor",
@@ -3086,7 +3461,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.04,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "meta/muse-spark-1.2": {
       "id": "meta/muse-spark-1.2",
@@ -3109,7 +3487,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-spark-1.1": {
       "id": "meta/muse-spark-1.1",
@@ -3132,7 +3513,10 @@
       ],
       "bedrock": null,
       "cacheRead": 0.15,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "amazon/ergo-1.0": {
       "id": "amazon/ergo-1.0",
@@ -3159,7 +3543,10 @@
         }
       ],
       "cacheRead": 0.03,
-      "maxOutput": 131072
+      "maxOutput": 131072,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "nvidia/nemotron-3.5-super-vl": {
       "id": "nvidia/nemotron-3.5-super-vl",
@@ -3182,7 +3569,10 @@
         }
       ],
       "cacheRead": 0.02,
-      "maxOutput": 943718
+      "maxOutput": 943718,
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "ibm-granite/granite-4.2-8b": {
       "id": "ibm-granite/granite-4.2-8b",
@@ -3205,7 +3595,10 @@
         }
       ],
       "cacheRead": 0.015,
-      "maxOutput": 117964
+      "maxOutput": 117964,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "nvidia/nemotron-3.5-lightning": {
       "id": "nvidia/nemotron-3.5-lightning",
@@ -3233,7 +3626,10 @@
         }
       ],
       "cacheRead": 0.005,
-      "maxOutput": 235929
+      "maxOutput": 235929,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "nvidia/nemotron-3-ultra-550b-a55b": {
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -3261,7 +3657,10 @@
         }
       ],
       "cacheRead": 0.06,
-      "maxOutput": 235929
+      "maxOutput": 235929,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "nvidia/nemotron-3-super-120b-a12b": {
       "id": "nvidia/nemotron-3-super-120b-a12b",
@@ -3284,7 +3683,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 16384
+      "maxOutput": 16384,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "nvidia/nemotron-3-nano-30b-a3b": {
       "id": "nvidia/nemotron-3-nano-30b-a3b",
@@ -3307,7 +3709,10 @@
         }
       ],
       "cacheRead": 0.012,
-      "maxOutput": 235929
+      "maxOutput": 235929,
+      "images": false,
+      "tools": true,
+      "openWeights": true
     },
     "amazon/nova-2-lite-v1": {
       "id": "amazon/nova-2-lite-v1",
@@ -3334,7 +3739,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 65535
+      "maxOutput": 65535,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "perplexity/sonar-pro-search": {
       "id": "perplexity/sonar-pro-search",
@@ -3357,7 +3765,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 8000
+      "maxOutput": 8000,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "perplexity/sonar-reasoning-pro": {
       "id": "perplexity/sonar-reasoning-pro",
@@ -3380,7 +3791,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 115200
+      "maxOutput": 115200,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "perplexity/sonar-pro": {
       "id": "perplexity/sonar-pro",
@@ -3403,7 +3817,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 8000
+      "maxOutput": 8000,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "perplexity/sonar-deep-research": {
       "id": "perplexity/sonar-deep-research",
@@ -3426,7 +3843,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 115200
+      "maxOutput": 115200,
+      "images": false,
+      "tools": false,
+      "openWeights": false
     },
     "perplexity/sonar": {
       "id": "perplexity/sonar",
@@ -3449,7 +3869,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 114364
+      "maxOutput": 114364,
+      "images": true,
+      "tools": false,
+      "openWeights": false
     },
     "microsoft/phi-4": {
       "id": "microsoft/phi-4",
@@ -3472,7 +3895,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 14745
+      "maxOutput": 14745,
+      "images": false,
+      "tools": false,
+      "openWeights": true
     },
     "amazon/nova-lite-v1": {
       "id": "amazon/nova-lite-v1",
@@ -3499,7 +3925,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 5120
+      "maxOutput": 5120,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "amazon/nova-micro-v1": {
       "id": "amazon/nova-micro-v1",
@@ -3526,7 +3955,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 5120
+      "maxOutput": 5120,
+      "images": false,
+      "tools": true,
+      "openWeights": false
     },
     "amazon/nova-pro-v1": {
       "id": "amazon/nova-pro-v1",
@@ -3553,7 +3985,10 @@
         }
       ],
       "cacheRead": null,
-      "maxOutput": 5120
+      "maxOutput": 5120,
+      "images": true,
+      "tools": true,
+      "openWeights": false
     },
     "meta/muse-glimmer-1.5": {
       "id": "meta/muse-glimmer-1.5",
@@ -3576,7 +4011,10 @@
           "input": 0.3,
           "output": 1.2
         }
-      ]
+      ],
+      "images": true,
+      "tools": true,
+      "openWeights": true
     },
     "google/gemini-helium": {
       "id": "google/gemini-helium",
@@ -3599,7 +4037,10 @@
           "input": 1.5,
           "output": 7.5
         }
-      ]
+      ],
+      "images": true,
+      "tools": true,
+      "openWeights": false
     }
   }
 }
