@@ -1,6 +1,6 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
-  "lastRefreshed": "2026-12-17T15:22:43.229Z",
+  "lastRefreshed": "2026-12-21T04:03:29.158Z",
   "models": {
     "openai/gpt-6.3-astra": {
       "id": "openai/gpt-6.3-astra",
@@ -26,7 +26,8 @@
         "output": 40,
         "regions": 1
       },
-      "cacheRead": 0.4
+      "cacheRead": 0.4,
+      "maxOutput": 128000
     },
     "google/gemini-nano-banana-3": {
       "id": "google/gemini-nano-banana-3",
@@ -48,7 +49,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 65536
     },
     "google/gemini-4-neon": {
       "id": "google/gemini-4-neon",
@@ -70,7 +72,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 943718
     },
     "openai/gpt-6.2-astra-pro": {
       "id": "openai/gpt-6.2-astra-pro",
@@ -92,7 +95,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.4
+      "cacheRead": 0.4,
+      "maxOutput": 128000
     },
     "openai/gpt-6.2-astra": {
       "id": "openai/gpt-6.2-astra",
@@ -118,7 +122,8 @@
         "output": 40,
         "regions": 1
       },
-      "cacheRead": 0.4
+      "cacheRead": 0.4,
+      "maxOutput": 128000
     },
     "openai/gpt-6.2-sol-pro": {
       "id": "openai/gpt-6.2-sol-pro",
@@ -140,7 +145,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 128000
     },
     "openai/gpt-6.2-sol": {
       "id": "openai/gpt-6.2-sol",
@@ -166,7 +172,8 @@
         "output": 10,
         "regions": 1
       },
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 128000
     },
     "google/gemini-4-hydrogen": {
       "id": "google/gemini-4-hydrogen",
@@ -188,7 +195,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 943718
     },
     "google/gemini-4-carbon": {
       "id": "google/gemini-4-carbon",
@@ -210,7 +218,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 943718
     },
     "anthropic/claude-fable-5.2": {
       "id": "anthropic/claude-fable-5.2",
@@ -232,7 +241,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "anthropic/claude-mythos-5.2": {
       "id": "anthropic/claude-mythos-5.2",
@@ -254,7 +264,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "google/gemini-omni-1.2-flash": {
       "id": "google/gemini-omni-1.2-flash",
@@ -276,7 +287,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 65536
     },
     "google/gemini-omni-1.1-flash": {
       "id": "google/gemini-omni-1.1-flash",
@@ -298,7 +310,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 65536
     },
     "openai/gpt-5.6-cyber": {
       "id": "openai/gpt-5.6-cyber",
@@ -320,7 +333,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1.25
+      "cacheRead": 1.25,
+      "maxOutput": 128000
     },
     "anthropic/claude-mythos-5": {
       "id": "anthropic/claude-mythos-5",
@@ -342,7 +356,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1
+      "cacheRead": 1,
+      "maxOutput": 128000
     },
     "anthropic/claude-mythos-5.1": {
       "id": "anthropic/claude-mythos-5.1",
@@ -364,7 +379,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.25
+      "cacheRead": 0.25,
+      "maxOutput": 128000
     },
     "openai/gpt-6.1-terra-pro": {
       "id": "openai/gpt-6.1-terra-pro",
@@ -386,7 +402,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.05
+      "cacheRead": 0.05,
+      "maxOutput": 128000
     },
     "openai/gpt-6.1-terra": {
       "id": "openai/gpt-6.1-terra",
@@ -408,7 +425,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.05
+      "cacheRead": 0.05,
+      "maxOutput": 128000
     },
     "google/gemini-4-argon": {
       "id": "google/gemini-4-argon",
@@ -430,7 +448,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 943718
     },
     "anthropic/claude-haiku-5.5": {
       "id": "anthropic/claude-haiku-5.5",
@@ -456,7 +475,8 @@
         "output": 0.5,
         "regions": 1
       },
-      "cacheRead": 0.01
+      "cacheRead": 0.01,
+      "maxOutput": 128000
     },
     "google/gemini-nano-banana-2.1": {
       "id": "google/gemini-nano-banana-2.1",
@@ -478,7 +498,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 58982
     },
     "openai/gpt-6.1-sol-pro": {
       "id": "openai/gpt-6.1-sol-pro",
@@ -500,7 +521,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 128000
     },
     "openai/gpt-6.1-sol": {
       "id": "openai/gpt-6.1-sol",
@@ -526,7 +548,8 @@
         "output": 10,
         "regions": 1
       },
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 128000
     },
     "anthropic/claude-sonnet-5.5": {
       "id": "anthropic/claude-sonnet-5.5",
@@ -552,7 +575,8 @@
         "output": 10,
         "regions": 1
       },
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 128000
     },
     "openai/gpt-6-luna-pro": {
       "id": "openai/gpt-6-luna-pro",
@@ -574,7 +598,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.01
+      "cacheRead": 0.01,
+      "maxOutput": 128000
     },
     "openai/gpt-6-luna": {
       "id": "openai/gpt-6-luna",
@@ -600,7 +625,8 @@
         "output": 0.5,
         "regions": 1
       },
-      "cacheRead": 0.01
+      "cacheRead": 0.01,
+      "maxOutput": 128000
     },
     "openai/gpt-6-sol-pro": {
       "id": "openai/gpt-6-sol-pro",
@@ -622,7 +648,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "openai/gpt-6-sol": {
       "id": "openai/gpt-6-sol",
@@ -648,7 +675,8 @@
         "output": 10,
         "regions": 1
       },
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "anthropic/claude-opus-5.5": {
       "id": "anthropic/claude-opus-5.5",
@@ -674,7 +702,8 @@
         "output": 20,
         "regions": 1
       },
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "x-ai/grok-4.7": {
       "id": "x-ai/grok-4.7",
@@ -700,7 +729,8 @@
         "output": 6,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 450000
     },
     "openai/gpt-6-astra": {
       "id": "openai/gpt-6-astra",
@@ -726,7 +756,8 @@
         "output": 50,
         "regions": 1
       },
-      "cacheRead": 1
+      "cacheRead": 1,
+      "maxOutput": 128000
     },
     "openai/gpt-6-astra-pro": {
       "id": "openai/gpt-6-astra-pro",
@@ -748,7 +779,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1
+      "cacheRead": 1,
+      "maxOutput": 128000
     },
     "google/gemini-3.8-flash": {
       "id": "google/gemini-3.8-flash",
@@ -770,7 +802,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.0825
+      "cacheRead": 0.0825,
+      "maxOutput": 65536
     },
     "anthropic/claude-fable-5.1": {
       "id": "anthropic/claude-fable-5.1",
@@ -792,7 +825,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.25
+      "cacheRead": 0.25,
+      "maxOutput": 128000
     },
     "google/gemini-3.7-flash": {
       "id": "google/gemini-3.7-flash",
@@ -814,7 +848,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 65536
     },
     "x-ai/grok-4.6": {
       "id": "x-ai/grok-4.6",
@@ -836,7 +871,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 450000
     },
     "anthropic/claude-opus-5": {
       "id": "anthropic/claude-opus-5",
@@ -862,7 +898,8 @@
         "output": 25,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "google/gemini-3.6-flash": {
       "id": "google/gemini-3.6-flash",
@@ -884,7 +921,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 65536
     },
     "google/gemini-3.5-flash-lite": {
       "id": "google/gemini-3.5-flash-lite",
@@ -906,7 +944,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 65536
     },
     "openai/gpt-5.6-luna-pro": {
       "id": "openai/gpt-5.6-luna-pro",
@@ -928,7 +967,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.02
+      "cacheRead": 0.02,
+      "maxOutput": 128000
     },
     "openai/gpt-5.6-luna": {
       "id": "openai/gpt-5.6-luna",
@@ -954,7 +994,8 @@
         "output": 1.2,
         "regions": 1
       },
-      "cacheRead": 0.02
+      "cacheRead": 0.02,
+      "maxOutput": 128000
     },
     "openai/gpt-5.6-terra-pro": {
       "id": "openai/gpt-5.6-terra-pro",
@@ -976,7 +1017,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "openai/gpt-5.6-terra": {
       "id": "openai/gpt-5.6-terra",
@@ -998,7 +1040,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "openai/gpt-5.6-sol-pro": {
       "id": "openai/gpt-5.6-sol-pro",
@@ -1020,7 +1063,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "openai/gpt-5.6-sol": {
       "id": "openai/gpt-5.6-sol",
@@ -1046,7 +1090,8 @@
         "output": 30,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "x-ai/grok-4.5": {
       "id": "x-ai/grok-4.5",
@@ -1068,7 +1113,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.3
+      "cacheRead": 0.3,
+      "maxOutput": 450000
     },
     "anthropic/claude-sonnet-5": {
       "id": "anthropic/claude-sonnet-5",
@@ -1094,7 +1140,8 @@
         "output": 10,
         "regions": 1
       },
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 128000
     },
     "google/gemini-3.1-flash-lite-image": {
       "id": "google/gemini-3.1-flash-lite-image",
@@ -1116,7 +1163,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 58982
     },
     "google/gemini-3.1-flash-image": {
       "id": "google/gemini-3.1-flash-image",
@@ -1138,7 +1186,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 58982
     },
     "google/gemini-3-pro-image": {
       "id": "google/gemini-3-pro-image",
@@ -1160,7 +1209,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 32768
     },
     "anthropic/claude-fable-5": {
       "id": "anthropic/claude-fable-5",
@@ -1182,7 +1232,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1
+      "cacheRead": 1,
+      "maxOutput": 128000
     },
     "anthropic/claude-opus-4.8": {
       "id": "anthropic/claude-opus-4.8",
@@ -1208,7 +1259,8 @@
         "output": 25,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "google/gemini-3.5-flash": {
       "id": "google/gemini-3.5-flash",
@@ -1230,7 +1282,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 65536
     },
     "google/gemini-3.1-flash-lite": {
       "id": "google/gemini-3.1-flash-lite",
@@ -1252,7 +1305,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.025
+      "cacheRead": 0.025,
+      "maxOutput": 65536
     },
     "openai/gpt-chat-latest": {
       "id": "openai/gpt-chat-latest",
@@ -1274,7 +1328,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "x-ai/grok-4.3": {
       "id": "x-ai/grok-4.3",
@@ -1296,7 +1351,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 900000
     },
     "openai/gpt-5.5-pro": {
       "id": "openai/gpt-5.5-pro",
@@ -1318,7 +1374,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 128000
     },
     "openai/gpt-5.5": {
       "id": "openai/gpt-5.5",
@@ -1340,7 +1397,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "openai/gpt-5.4-image-2": {
       "id": "openai/gpt-5.4-image-2",
@@ -1362,7 +1420,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 2
+      "cacheRead": 2,
+      "maxOutput": 128000
     },
     "anthropic/claude-opus-4.7": {
       "id": "anthropic/claude-opus-4.7",
@@ -1388,20 +1447,21 @@
         "output": 25,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "google/gemma-4-26b-a4b-it": {
       "id": "google/gemma-4-26b-a4b-it",
       "provider": "google",
       "name": "Gemma 4 26B A4B ",
-      "input": 0.09,
-      "output": 0.27,
+      "input": 0.0563,
+      "output": 0.1688,
       "context": 262144,
       "released": "2026-04-03",
       "originalInput": 0.0765,
       "originalOutput": 0.2295,
       "firstSeen": "2026-12-17T01:43:26.798Z",
-      "lastChanged": "2026-12-17T15:22:43.229Z",
+      "lastChanged": "2026-12-21T04:03:29.158Z",
       "history": [
         {
           "at": "2026-12-17T01:43:26.798Z",
@@ -1412,6 +1472,11 @@
           "at": "2026-12-17T15:22:43.229Z",
           "input": 0.09,
           "output": 0.27
+        },
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 0.0563,
+          "output": 0.1688
         }
       ],
       "bedrock": {
@@ -1419,7 +1484,8 @@
         "output": 0.4,
         "regions": 1
       },
-      "cacheRead": 0.045
+      "cacheRead": 0.0281,
+      "maxOutput": 235929
     },
     "google/gemma-4-31b-it": {
       "id": "google/gemma-4-31b-it",
@@ -1445,7 +1511,8 @@
         "output": 0.4,
         "regions": 1
       },
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "x-ai/grok-4.20-multi-agent": {
       "id": "x-ai/grok-4.20-multi-agent",
@@ -1467,7 +1534,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 1800000
     },
     "x-ai/grok-4.20": {
       "id": "x-ai/grok-4.20",
@@ -1489,7 +1557,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 1800000
     },
     "openai/gpt-5.4-nano": {
       "id": "openai/gpt-5.4-nano",
@@ -1511,7 +1580,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.02
+      "cacheRead": 0.02,
+      "maxOutput": 128000
     },
     "openai/gpt-5.4-mini": {
       "id": "openai/gpt-5.4-mini",
@@ -1533,7 +1603,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 128000
     },
     "openai/gpt-5.4-pro": {
       "id": "openai/gpt-5.4-pro",
@@ -1555,7 +1626,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 128000
     },
     "openai/gpt-5.4": {
       "id": "openai/gpt-5.4",
@@ -1577,7 +1649,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.25
+      "cacheRead": 0.25,
+      "maxOutput": 128000
     },
     "google/gemini-3.1-flash-lite-preview": {
       "id": "google/gemini-3.1-flash-lite-preview",
@@ -1599,7 +1672,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.025
+      "cacheRead": 0.025,
+      "maxOutput": 65536
     },
     "google/gemini-3.1-flash-image-preview": {
       "id": "google/gemini-3.1-flash-image-preview",
@@ -1621,7 +1695,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 58982
     },
     "google/gemini-3.1-pro-preview-customtools": {
       "id": "google/gemini-3.1-pro-preview-customtools",
@@ -1643,7 +1718,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 65536
     },
     "openai/gpt-5.3-codex": {
       "id": "openai/gpt-5.3-codex",
@@ -1665,7 +1741,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.175
+      "cacheRead": 0.175,
+      "maxOutput": 128000
     },
     "google/gemini-3.1-pro-preview": {
       "id": "google/gemini-3.1-pro-preview",
@@ -1687,7 +1764,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 65536
     },
     "anthropic/claude-sonnet-4.6": {
       "id": "anthropic/claude-sonnet-4.6",
@@ -1713,7 +1791,8 @@
         "output": 15,
         "regions": 1
       },
-      "cacheRead": 0.3
+      "cacheRead": 0.3,
+      "maxOutput": 128000
     },
     "anthropic/claude-opus-4.6": {
       "id": "anthropic/claude-opus-4.6",
@@ -1739,7 +1818,8 @@
         "output": 25,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 128000
     },
     "openai/gpt-audio": {
       "id": "openai/gpt-audio",
@@ -1761,7 +1841,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "openai/gpt-audio-mini": {
       "id": "openai/gpt-audio-mini",
@@ -1783,7 +1864,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "openai/gpt-5.2-codex": {
       "id": "openai/gpt-5.2-codex",
@@ -1805,7 +1887,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.175
+      "cacheRead": 0.175,
+      "maxOutput": 128000
     },
     "google/gemini-3-flash-preview": {
       "id": "google/gemini-3-flash-preview",
@@ -1827,7 +1910,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.05
+      "cacheRead": 0.05,
+      "maxOutput": 65536
     },
     "openai/gpt-5.2-chat": {
       "id": "openai/gpt-5.2-chat",
@@ -1849,7 +1933,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.175
+      "cacheRead": 0.175,
+      "maxOutput": 32000
     },
     "openai/gpt-5.2-pro": {
       "id": "openai/gpt-5.2-pro",
@@ -1871,7 +1956,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 128000
     },
     "openai/gpt-5.2": {
       "id": "openai/gpt-5.2",
@@ -1893,7 +1979,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.175
+      "cacheRead": 0.175,
+      "maxOutput": 128000
     },
     "openai/gpt-5.1-codex-max": {
       "id": "openai/gpt-5.1-codex-max",
@@ -1915,7 +2002,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.125
+      "cacheRead": 0.125,
+      "maxOutput": 128000
     },
     "anthropic/claude-opus-4.5": {
       "id": "anthropic/claude-opus-4.5",
@@ -1941,7 +2029,8 @@
         "output": 25,
         "regions": 1
       },
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 64000
     },
     "google/gemini-3-pro-image-preview": {
       "id": "google/gemini-3-pro-image-preview",
@@ -1963,7 +2052,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 32768
     },
     "openai/gpt-5.1": {
       "id": "openai/gpt-5.1",
@@ -1985,7 +2075,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.125
+      "cacheRead": 0.125,
+      "maxOutput": 128000
     },
     "openai/gpt-5.1-codex": {
       "id": "openai/gpt-5.1-codex",
@@ -2007,7 +2098,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.13
+      "cacheRead": 0.13,
+      "maxOutput": 128000
     },
     "openai/gpt-5.1-codex-mini": {
       "id": "openai/gpt-5.1-codex-mini",
@@ -2029,7 +2121,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 128000
     },
     "openai/gpt-oss-safeguard-20b": {
       "id": "openai/gpt-oss-safeguard-20b",
@@ -2055,7 +2148,8 @@
         "output": 0.2,
         "regions": 1
       },
-      "cacheRead": 0.09
+      "cacheRead": 0.09,
+      "maxOutput": 65536
     },
     "anthropic/claude-haiku-4.5": {
       "id": "anthropic/claude-haiku-4.5",
@@ -2081,7 +2175,8 @@
         "output": 5,
         "regions": 1
       },
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 64000
     },
     "google/gemini-2.5-flash-image": {
       "id": "google/gemini-2.5-flash-image",
@@ -2103,7 +2198,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 8192
     },
     "anthropic/claude-sonnet-4.5": {
       "id": "anthropic/claude-sonnet-4.5",
@@ -2129,7 +2225,8 @@
         "output": 15,
         "regions": 1
       },
-      "cacheRead": 0.3
+      "cacheRead": 0.3,
+      "maxOutput": 64000
     },
     "openai/gpt-5": {
       "id": "openai/gpt-5",
@@ -2151,7 +2248,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.125
+      "cacheRead": 0.125,
+      "maxOutput": 128000
     },
     "openai/gpt-5-mini": {
       "id": "openai/gpt-5-mini",
@@ -2173,7 +2271,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 360000
     },
     "openai/gpt-5-nano": {
       "id": "openai/gpt-5-nano",
@@ -2195,25 +2294,31 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.01
+      "cacheRead": 0.01,
+      "maxOutput": 360000
     },
     "openai/gpt-oss-120b": {
       "id": "openai/gpt-oss-120b",
       "provider": "openai",
       "name": "gpt-oss-120b",
-      "input": 0.09,
-      "output": 0.36,
+      "input": 0.037,
+      "output": 0.17,
       "context": 131072,
       "released": "2025-08-05",
       "originalInput": 0.09,
       "originalOutput": 0.36,
       "firstSeen": "2026-12-17T01:43:26.798Z",
-      "lastChanged": null,
+      "lastChanged": "2026-12-21T04:03:29.158Z",
       "history": [
         {
           "at": "2026-12-17T01:43:26.798Z",
           "input": 0.09,
           "output": 0.36
+        },
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 0.037,
+          "output": 0.17
         }
       ],
       "bedrock": {
@@ -2221,7 +2326,8 @@
         "output": 0.6,
         "regions": 2
       },
-      "cacheRead": null
+      "cacheRead": 0.0185,
+      "maxOutput": 117964
     },
     "openai/gpt-oss-20b": {
       "id": "openai/gpt-oss-20b",
@@ -2247,7 +2353,8 @@
         "output": 0.3,
         "regions": 2
       },
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 117964
     },
     "anthropic/claude-opus-4.1": {
       "id": "anthropic/claude-opus-4.1",
@@ -2273,7 +2380,8 @@
         "output": 75,
         "regions": 1
       },
-      "cacheRead": 1.5
+      "cacheRead": 1.5,
+      "maxOutput": 32000
     },
     "google/gemini-2.5-flash-lite": {
       "id": "google/gemini-2.5-flash-lite",
@@ -2295,7 +2403,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.01
+      "cacheRead": 0.01,
+      "maxOutput": 65535
     },
     "google/gemini-2.5-pro-preview": {
       "id": "google/gemini-2.5-pro-preview",
@@ -2317,7 +2426,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.125
+      "cacheRead": 0.125,
+      "maxOutput": 65536
     },
     "meta-llama/llama-guard-4-12b": {
       "id": "meta-llama/llama-guard-4-12b",
@@ -2339,7 +2449,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "openai/gpt-4.1": {
       "id": "openai/gpt-4.1",
@@ -2361,7 +2472,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.5
+      "cacheRead": 0.5,
+      "maxOutput": 32768
     },
     "openai/gpt-4.1-mini": {
       "id": "openai/gpt-4.1-mini",
@@ -2383,7 +2495,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "maxOutput": 32768
     },
     "openai/gpt-4.1-nano": {
       "id": "openai/gpt-4.1-nano",
@@ -2405,7 +2518,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 942818
     },
     "meta-llama/llama-4-maverick": {
       "id": "meta-llama/llama-4-maverick",
@@ -2427,7 +2541,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.17
+      "cacheRead": 0.17,
+      "maxOutput": 32768
     },
     "meta-llama/llama-4-scout": {
       "id": "meta-llama/llama-4-scout",
@@ -2449,7 +2564,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "google/gemma-3-4b-it": {
       "id": "google/gemma-3-4b-it",
@@ -2471,7 +2587,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "google/gemma-3-12b-it": {
       "id": "google/gemma-3-12b-it",
@@ -2493,7 +2610,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "google/gemma-3-27b-it": {
       "id": "google/gemma-3-27b-it",
@@ -2515,7 +2633,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "meta-llama/llama-3.3-70b-instruct": {
       "id": "meta-llama/llama-3.3-70b-instruct",
@@ -2541,7 +2660,8 @@
         "output": 0.72,
         "regions": 1
       },
-      "cacheRead": 0.295
+      "cacheRead": 0.295,
+      "maxOutput": 32768
     },
     "openai/gpt-4o-2024-11-20": {
       "id": "openai/gpt-4o-2024-11-20",
@@ -2563,7 +2683,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1.25
+      "cacheRead": 1.25,
+      "maxOutput": 16384
     },
     "meta-llama/llama-3.2-3b-instruct": {
       "id": "meta-llama/llama-3.2-3b-instruct",
@@ -2585,7 +2706,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 117964
     },
     "openai/gpt-4o-2024-08-06": {
       "id": "openai/gpt-4o-2024-08-06",
@@ -2607,7 +2729,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1.25
+      "cacheRead": 1.25,
+      "maxOutput": 16384
     },
     "meta-llama/llama-3.1-70b-instruct": {
       "id": "meta-llama/llama-3.1-70b-instruct",
@@ -2633,7 +2756,8 @@
         "output": 0.72,
         "regions": 1
       },
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 8192
     },
     "meta-llama/llama-3.1-8b-instruct": {
       "id": "meta-llama/llama-3.1-8b-instruct",
@@ -2659,7 +2783,8 @@
         "output": 0.22,
         "regions": 1
       },
-      "cacheRead": 0.025
+      "cacheRead": 0.025,
+      "maxOutput": 117964
     },
     "openai/gpt-4o-mini": {
       "id": "openai/gpt-4o-mini",
@@ -2681,7 +2806,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 16384
     },
     "openai/gpt-4o-mini-2024-07-18": {
       "id": "openai/gpt-4o-mini-2024-07-18",
@@ -2703,7 +2829,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.075
+      "cacheRead": 0.075,
+      "maxOutput": 16384
     },
     "google/gemma-2-27b-it": {
       "id": "google/gemma-2-27b-it",
@@ -2725,7 +2852,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 2048
     },
     "openai/gpt-4o": {
       "id": "openai/gpt-4o",
@@ -2747,7 +2875,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 1.25
+      "cacheRead": 1.25,
+      "maxOutput": 16384
     },
     "openai/gpt-4o-2024-05-13": {
       "id": "openai/gpt-4o-2024-05-13",
@@ -2769,7 +2898,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 4096
     },
     "meta/muse-ember-1.1": {
       "id": "meta/muse-ember-1.1",
@@ -2791,7 +2921,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.002
+      "cacheRead": 0.002,
+      "maxOutput": 943718
     },
     "meta/muse-ember": {
       "id": "meta/muse-ember",
@@ -2813,7 +2944,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.004
+      "cacheRead": 0.004,
+      "maxOutput": 524288
     },
     "meta/muse-spark-open": {
       "id": "meta/muse-spark-open",
@@ -2835,7 +2967,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 943718
     },
     "meta/muse-wonder": {
       "id": "meta/muse-wonder",
@@ -2857,7 +2990,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "maxOutput": 943718
     },
     "meta/muse-spark-1.3-contributor": {
       "id": "meta/muse-spark-1.3-contributor",
@@ -2901,7 +3035,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 943718
     },
     "meta/muse-spark-1.2-contributor": {
       "id": "meta/muse-spark-1.2-contributor",
@@ -2929,23 +3064,29 @@
       "id": "meta/muse-glimmer-30b",
       "provider": "meta",
       "name": "Muse Glimmer 30B",
-      "input": 0.13,
-      "output": 0.9,
+      "input": 0.3,
+      "output": 1.2,
       "context": 131072,
       "released": "2026-08-09",
       "originalInput": 0.13,
       "originalOutput": 0.9,
       "firstSeen": "2026-12-17T02:13:17.379Z",
-      "lastChanged": null,
+      "lastChanged": "2026-12-21T04:03:29.158Z",
       "history": [
         {
           "at": "2026-12-17T02:13:17.379Z",
           "input": 0.13,
           "output": 0.9
+        },
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 0.3,
+          "output": 1.2
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.02
+      "cacheRead": 0.04,
+      "maxOutput": 16384
     },
     "meta/muse-spark-1.2": {
       "id": "meta/muse-spark-1.2",
@@ -2967,7 +3108,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 943718
     },
     "meta/muse-spark-1.1": {
       "id": "meta/muse-spark-1.1",
@@ -2989,7 +3131,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.15
+      "cacheRead": 0.15,
+      "maxOutput": 943718
     },
     "amazon/ergo-1.0": {
       "id": "amazon/ergo-1.0",
@@ -3015,7 +3158,8 @@
           "output": 3
         }
       ],
-      "cacheRead": 0.03
+      "cacheRead": 0.03,
+      "maxOutput": 131072
     },
     "nvidia/nemotron-3.5-super-vl": {
       "id": "nvidia/nemotron-3.5-super-vl",
@@ -3037,7 +3181,8 @@
           "output": 0.47
         }
       ],
-      "cacheRead": 0.02
+      "cacheRead": 0.02,
+      "maxOutput": 943718
     },
     "ibm-granite/granite-4.2-8b": {
       "id": "ibm-granite/granite-4.2-8b",
@@ -3059,29 +3204,36 @@
           "output": 0.15
         }
       ],
-      "cacheRead": 0.015
+      "cacheRead": 0.015,
+      "maxOutput": 117964
     },
     "nvidia/nemotron-3.5-lightning": {
       "id": "nvidia/nemotron-3.5-lightning",
       "provider": "nvidia",
       "name": "Nemotron 3.5 Lightning",
-      "input": 0.03,
-      "output": 0.15,
-      "context": 1048576,
+      "input": 0.025,
+      "output": 0.1,
+      "context": 262144,
       "released": "2026-08-11",
       "bedrock": null,
       "originalInput": 0.03,
       "originalOutput": 0.15,
       "firstSeen": "2026-12-17T02:43:03.032Z",
-      "lastChanged": null,
+      "lastChanged": "2026-12-21T04:03:29.158Z",
       "history": [
         {
           "at": "2026-12-17T02:43:03.032Z",
           "input": 0.03,
           "output": 0.15
+        },
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 0.025,
+          "output": 0.1
         }
       ],
-      "cacheRead": 0.006
+      "cacheRead": 0.005,
+      "maxOutput": 235929
     },
     "nvidia/nemotron-3-ultra-550b-a55b": {
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -3108,7 +3260,8 @@
           "output": 1.2
         }
       ],
-      "cacheRead": 0.06
+      "cacheRead": 0.06,
+      "maxOutput": 235929
     },
     "nvidia/nemotron-3-super-120b-a12b": {
       "id": "nvidia/nemotron-3-super-120b-a12b",
@@ -3130,7 +3283,8 @@
           "output": 0.4
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 16384
     },
     "nvidia/nemotron-3-nano-30b-a3b": {
       "id": "nvidia/nemotron-3-nano-30b-a3b",
@@ -3152,7 +3306,8 @@
           "output": 0.24
         }
       ],
-      "cacheRead": 0.012
+      "cacheRead": 0.012,
+      "maxOutput": 235929
     },
     "amazon/nova-2-lite-v1": {
       "id": "amazon/nova-2-lite-v1",
@@ -3178,7 +3333,8 @@
           "output": 2.75
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 65535
     },
     "perplexity/sonar-pro-search": {
       "id": "perplexity/sonar-pro-search",
@@ -3200,7 +3356,8 @@
           "output": 15
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 8000
     },
     "perplexity/sonar-reasoning-pro": {
       "id": "perplexity/sonar-reasoning-pro",
@@ -3222,7 +3379,8 @@
           "output": 8
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 115200
     },
     "perplexity/sonar-pro": {
       "id": "perplexity/sonar-pro",
@@ -3244,7 +3402,8 @@
           "output": 15
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 8000
     },
     "perplexity/sonar-deep-research": {
       "id": "perplexity/sonar-deep-research",
@@ -3266,7 +3425,8 @@
           "output": 8
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 115200
     },
     "perplexity/sonar": {
       "id": "perplexity/sonar",
@@ -3288,7 +3448,8 @@
           "output": 1
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 114364
     },
     "microsoft/phi-4": {
       "id": "microsoft/phi-4",
@@ -3310,7 +3471,8 @@
           "output": 0.14
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 14745
     },
     "amazon/nova-lite-v1": {
       "id": "amazon/nova-lite-v1",
@@ -3336,7 +3498,8 @@
           "output": 0.24
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 5120
     },
     "amazon/nova-micro-v1": {
       "id": "amazon/nova-micro-v1",
@@ -3362,7 +3525,8 @@
           "output": 0.14
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 5120
     },
     "amazon/nova-pro-v1": {
       "id": "amazon/nova-pro-v1",
@@ -3388,7 +3552,54 @@
           "output": 3.2
         }
       ],
-      "cacheRead": null
+      "cacheRead": null,
+      "maxOutput": 5120
+    },
+    "meta/muse-glimmer-1.5": {
+      "id": "meta/muse-glimmer-1.5",
+      "provider": "meta",
+      "name": "Muse Glimmer 1.5",
+      "input": 0.3,
+      "output": 1.2,
+      "cacheRead": 0.04,
+      "context": 1048576,
+      "maxOutput": 943718,
+      "released": "2026-12-18",
+      "bedrock": null,
+      "originalInput": 0.3,
+      "originalOutput": 1.2,
+      "firstSeen": "2026-12-21T04:03:29.158Z",
+      "lastChanged": null,
+      "history": [
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 0.3,
+          "output": 1.2
+        }
+      ]
+    },
+    "google/gemini-helium": {
+      "id": "google/gemini-helium",
+      "provider": "google",
+      "name": "Gemini Helium",
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.075,
+      "context": 1048576,
+      "maxOutput": 65536,
+      "released": "2026-12-18",
+      "bedrock": null,
+      "originalInput": 1.5,
+      "originalOutput": 7.5,
+      "firstSeen": "2026-12-21T04:03:29.158Z",
+      "lastChanged": null,
+      "history": [
+        {
+          "at": "2026-12-21T04:03:29.158Z",
+          "input": 1.5,
+          "output": 7.5
+        }
+      ]
     }
   }
 }

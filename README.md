@@ -8,9 +8,10 @@ Prices are in US dollars per 1 million tokens (about 750,000 words). *Input* is 
 
 ## What it does
 
-- **All models and prices**: current input, output and cached-input price (input read from the prompt cache, where the source lists one), the first price this dashboard recorded (so rises and drops stand out), AWS Bedrock price, context size and release date. Filter by company, search, sort.
+- **All models and prices**: current input, output and cached-input price (input read from the prompt cache, where the source lists one), the first price this dashboard recorded (so rises and drops stand out), AWS Bedrock price, context window, max output and release date. Filter by company, search, sort.
 - **Prices at a glance**: every model's input price on one scale, labelled with short names. Click a model or company to jump to it in the table.
 - **What would it cost per month?** Pick a workload (chat assistant, document Q&A, content writing, high-volume API, or your own token counts) and how much of the input is read from the prompt cache, and see the monthly bill per model, on log graph paper. Cached input uses each model's cached-input price; models without one pay full input price, and one-off cache-write surcharges are not included.
+- **Copy link**: puts the current view (token volumes, cache share, comparison, filters, search, sort) in a link, so a colleague opens the same comparison. Their own saved settings stay as they were until they change something.
 - **Input vs output price map**: every model on log–log graph paper, coloured by company and labelled in place, with dashed lines of equal monthly cost for your workload.
 - **Same model, bought direct or on AWS Bedrock**: which models cost more (or less) on Bedrock.
 - **Try a model yourself**: a ready-to-run `curl` command for any model and prompt, through the maker's own API (OpenAI, Claude, Gemini, xAI, Perplexity) or through OpenRouter for every model. You run it with your own key; the page never sees it.

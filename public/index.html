@@ -74,13 +74,15 @@ label.tog{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
-th{font-weight:600;font-size:14px;color:var(--mute);vertical-align:bottom}
+th{font-weight:600;font-size:14px;line-height:1.3;color:var(--mute);vertical-align:bottom;white-space:normal}
 th button{all:unset;cursor:pointer;padding:4px 0}
 th button[data-dir]::after{content:" ↑";color:var(--ac)}th button[data-dir=desc]::after{content:" ↓"}
 td .p{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
 td small{display:block;color:var(--mute);font-size:13px}
 .orig{color:var(--mute)}
 td.cache small{display:block;color:var(--mute);font-size:12px}
+.share{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linkbox{flex:1 1 260px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
 .callout{border-left:3px solid var(--ac);padding:8px 12px;margin:4px 0 14px;font-size:14px;color:var(--mute);max-width:110ch}
 .callout b{color:var(--ink)}
 .callout a{color:var(--ac)}
@@ -210,6 +212,7 @@ footer a{color:var(--ac)}
     </select></span></label>
   </div>
   <p class="finding" id="finding"></p>
+  <p class="share"><button type="button" data-share="cost">Copy link to this comparison</button></p>
   <p class="callout"><b>Price per token isn't cost per task.</b> Models use very different numbers of tokens for the same job (longer reasoning, retries, more verbose answers), so a model with higher prices can still finish a task for less. These estimates use the token volumes you enter, the same for every model. To compare tokens used and cost to complete the same benchmark tasks, see <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">Artificial Analysis ↗</a> and, for coding (older models), the <a href="https://aider.chat/docs/leaderboards/" target="_blank" rel="noopener">Aider leaderboard ↗</a>.</p>
   <svg class="gp" id="bars" role="group" aria-label="Monthly cost per model, log scale"></svg>
 
@@ -252,11 +255,12 @@ footer a{color:var(--ac)}
   </div>
 
   <h2 id="models">All models and prices</h2>
-  <p class="sub">Cached input is the price for input tokens read from the provider's prompt cache (repeated system prompts, documents, conversation history); “–” means no cache price is listed. Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
+  <p class="sub">Cached input is the price for input tokens read from the provider's prompt cache (repeated system prompts, documents, conversation history); “–” means no cache price is listed. Context is the most text a model can take in at once, and max output the longest single reply, both in tokens (1K = 1,000 tokens, about 750 words). Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
   <div class="controls">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
     <input id="q" type="search" placeholder="Search models" aria-label="Search models">
     <label class="tog"><input id="changed" type="checkbox"> Price changed only</label>
+    <button type="button" data-share="models">Copy link to this table</button>
   </div>
   <div class="scroll">
     <table id="tbl">
@@ -298,6 +302,7 @@ footer a{color:var(--ac)}
 <footer class="wrap"><a href="https://github.com/jdmunta/models-pricing" target="_blank" rel="noopener">Source on GitHub</a> · MIT license · <a href="/stats">Usage stats</a> · Prices from the <a id="src" href="https://openrouter.ai/api/v1/models">OpenRouter models API</a>; may differ from a provider's direct list price. Routing variants (batch, free) and models without a token price (image, audio) are left out.</footer>
 
 <script src="/playground.js"></script>
+<script src="/share.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -308,14 +313,22 @@ const pct = (o, c) => o ? Math.round((c - o) / o * 1000) / 10 : 0;
 const change = (m) => pct((m.originalInput || 0) + (m.originalOutput || 0), m.input + m.output);
 
 const COLS = [
-  ['provider', 'Provider'], ['name', 'Model'], ['input', 'Input'], ['output', 'Output'], ['cacheRead', 'Cached input'],
+  ['provider', 'Provider'], ['name', 'Model'], ['input', 'Input'], ['output', 'Output'], ['cacheRead', 'Cached input'], ['context', 'Context'], ['maxOutput', 'Max output'],
   ['originalInput', 'Original input'], ['originalOutput', 'Original output'], ['change', 'Change'],
   ['bedrockInput', 'Bedrock input'], ['bedrockOutput', 'Bedrock output'],
-  ['context', 'Context'], ['released', 'Released'],
+  ['released', 'Released'],
 ];
 const state = { data: null, providers: new Set(), q: '', changedOnly: false, bedrockOnly: false, sort: 'input', dir: 'asc' };
 try { Object.assign(state, JSON.parse(localStorage.getItem('mp-view') || '{}'), { data: null, providers: new Set(JSON.parse(localStorage.getItem('mp-prov') || '[]')) }); } catch {}
-const save = () => { try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
+// Opened from a shared link: show the sender's view, and leave this visitor's own saved settings alone
+// until they change something (own()), which also drops the now outdated settings from the address bar.
+let shared = Share.decode(location.search);
+if (shared) {
+  Object.assign(state, { providers: new Set(shared.providers), q: shared.q, changedOnly: shared.changed, bedrockOnly: shared.bedrock, sort: shared.sort, dir: shared.dir });
+  $('q').value = shared.q; $('changed').checked = shared.changed;
+}
+const own = () => { if (shared) { shared = null; window.history.replaceState(null, '', location.pathname + location.hash); } };
+const save = () => { own(); try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
 
 function rows() {
   const { models } = state.data;
@@ -350,11 +363,12 @@ function renderTable() {
       <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
       <td>${money(m.input)}</td><td>${money(m.output)}</td>
       <td class="cache" title="${m.cacheRead == null ? 'No cache price listed: cached input is billed at the normal input price' : 'Price per 1M input tokens read from the prompt cache'}">${m.cacheRead == null ? '–' : money(m.cacheRead) + (m.input ? `<small>${Math.round(m.cacheRead / m.input * 100)}% of input</small>` : '')}</td>
+      <td>${ctx(m.context)}</td><td>${ctx(m.maxOutput)}</td>
       <td class="orig">${money(m.originalInput)}</td><td class="orig">${money(m.originalOutput)}</td>
       <td class="${c > 0 ? 'up' : c < 0 ? 'down' : ''}">${c === 0 ? '–' : (c > 0 ? '+' : '') + c + '%'}</td>
       <td class="bed">${m.bedrock ? money(m.bedrock.input) : '–'}</td><td class="bed">${m.bedrock ? money(m.bedrock.output) : '–'}</td>
-      <td>${ctx(m.context)}</td><td>${esc(m.released || '–')}</td></tr>`;
-  }).join('') || `<tr><td colspan="12" style="text-align:left">No models match.</td></tr>`;
+      <td>${esc(m.released || '–')}</td></tr>`;
+  }).join('') || `<tr><td colspan="13" style="text-align:left">No models match.</td></tr>`;
   $('count').textContent = `${list.length} of ${state.data.models.length} models`;
 }
 
@@ -435,7 +449,7 @@ function drawStrip() {
 
 function showTip(el) {
   const m = state.data.models.find((x) => x.id === el.dataset.id); if (!m) return;
-  tipAt(el, [m.name, `${money(m.input)} in / ${money(m.output)} out per 1M`, `Original ${money(m.originalInput)} / ${money(m.originalOutput)}`, m.bedrock ? `AWS Bedrock ${money(m.bedrock.input)} / ${money(m.bedrock.output)}` : 'Not on AWS Bedrock', `Context ${ctx(m.context)} · released ${m.released || '–'}`]);
+  tipAt(el, [m.name, `${money(m.input)} in / ${money(m.output)} out per 1M`, `Original ${money(m.originalInput)} / ${money(m.originalOutput)}`, m.bedrock ? `AWS Bedrock ${money(m.bedrock.input)} / ${money(m.bedrock.output)}` : 'Not on AWS Bedrock', `Context ${ctx(m.context)}${m.maxOutput ? ` · max output ${ctx(m.maxOutput)}` : ''} · released ${m.released || '–'}`]);
 }
 function tipAt(el, lines) {
   const tip = $('tip');
@@ -456,6 +470,7 @@ const bill = (n) => n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1000 ? '$
 const toks = (n) => (n >= 1000 ? (n / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'B' : n.toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M');
 const work = () => ({ inM: Math.max(0, +$('win').value || 0), outM: Math.max(0, +$('wout').value || 0), cache: Math.min(100, Math.max(0, +$('wcache').value || 0)) / 100 });
 try { const w = JSON.parse(localStorage.getItem('mp-work') || 'null'); if (w) { $('win').value = w.inM; $('wout').value = w.outM; $('wcache').value = String(Math.round((w.cache || 0) * 100)); if (!$('wcache').value) $('wcache').value = '0'; $('view').value = w.view || 'cheap'; hlProv = w.hl || ''; } } catch {}
+if (shared) { $('win').value = shared.inM; $('wout').value = shared.outM; $('wcache').value = String(shared.cache); $('view').value = shared.view; hlProv = shared.hl; }
 let costRows = {};
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -617,7 +632,7 @@ function renderCost() {
   const { inM, outM, cache } = work(), P = state.data.providers, models = state.data.models, view = $('view').value;
   if (hlProv && !(hlProv in P)) hlProv = '';
   const hl = hlProv;
-  try { localStorage.setItem('mp-work', JSON.stringify({ inM, outM, cache, view, hl })); } catch {}
+  if (!shared) try { localStorage.setItem('mp-work', JSON.stringify({ inM, outM, cache, view, hl })); } catch {}
   for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(+b.dataset.in === inM && +b.dataset.out === outM));
   $('hl').innerHTML = `<button type="button" data-hl="" aria-pressed="${!hl}">All models</button>` +
     Object.entries(P).map(([k, p]) => `<button type="button" data-hl="${esc(k)}" aria-pressed="${hl === k}"><span class="p" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--${esc(k)})"></span>${esc(p.name)}</button>`).join('');
@@ -725,6 +740,7 @@ async function load() {
     state.providers = new Set([...state.providers].filter((k) => k in state.data.providers)); // drop stale saved filters
     if (!state.data.models.length) { banner('err', 'No prices saved yet. Click Refresh prices to fetch them.'); $('status').textContent = 'Never refreshed'; return; }
     render();
+    if (shared && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); // charts above have only now got their height
   } catch (e) { banner('err', 'Could not load prices: ' + e.message); $('status').textContent = ''; }
 }
 
@@ -796,6 +812,21 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 });
 
+// Copy a link that reopens the current view (see share.js).
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-share]'); if (!b || b.dataset.busy) return;
+  const { inM, outM, cache } = work();
+  const qs = Share.encode({ inM, outM, cache: Math.round(cache * 100), view: $('view').value, hl: hlProv, providers: [...state.providers], bedrock: state.bedrockOnly, changed: state.changedOnly, q: state.q, sort: state.sort, dir: state.dir });
+  const link = location.origin + location.pathname + (qs ? '?' + qs : '') + '#' + b.dataset.share, label = b.textContent;
+  b.parentNode.querySelector('.linkbox')?.remove();
+  try { await navigator.clipboard.writeText(link); b.textContent = 'Link copied'; }
+  catch { // clipboard blocked: show the link, selected, to copy by hand
+    const i = document.createElement('input'); i.className = 'linkbox'; i.readOnly = true; i.value = link; i.setAttribute('aria-label', 'Link to this view');
+    b.after(i); i.select(); return;
+  }
+  b.dataset.busy = '1'; setTimeout(() => { b.textContent = label; delete b.dataset.busy; }, 1800);
+});
+
 // Theme: Auto follows the device; Light/Dark force a scheme. Every colour is a light-dark() token, so nothing is recomputed in script.
 function setTheme(t) {
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else { delete document.documentElement.dataset.theme; t = 'auto'; }
@@ -853,9 +884,9 @@ for (const id of ['bars', 'dumb', 'map']) {
 }
 const costRO = new ResizeObserver(() => { const w = $('map').clientWidth; if (state.data && state.data.models.length && w !== costRO.w) { costRO.w = w; renderCost(); } });
 costRO.observe($('map'));
-$('hl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; hlProv = b.dataset.hl; renderCost(); });
-for (const id of ['win', 'wout', 'wcache', 'view']) $(id).addEventListener('input', () => state.data && renderCost());
-$('presets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('win').value = b.dataset.in; $('wout').value = b.dataset.out; renderCost(); });
+$('hl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; own(); hlProv = b.dataset.hl; renderCost(); });
+for (const id of ['win', 'wout', 'wcache', 'view']) $(id).addEventListener('input', () => { own(); if (state.data) renderCost(); });
+$('presets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; own(); $('win').value = b.dataset.in; $('wout').value = b.dataset.out; renderCost(); });
 const stripRO = new ResizeObserver(() => { if (state.data && state.data.models.length && $('strip').clientWidth && document.querySelector('#strip .track')?.clientWidth !== stripW) drawStrip(); });
 stripRO.observe($('strip'));
 $('head').addEventListener('click', (e) => {
@@ -865,13 +896,13 @@ $('head').addEventListener('click', (e) => {
 });
 $('chips').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.bedrock) { state.bedrockOnly = !state.bedrockOnly; renderChips(); renderTable(); return; }
+  if (b.dataset.bedrock) { state.bedrockOnly = !state.bedrockOnly; save(); renderChips(); renderTable(); return; }
   const p = b.dataset.p;
   if (!p) state.providers.clear(); else state.providers.has(p) ? state.providers.delete(p) : state.providers.add(p);
   save(); renderChips(); renderTable();
 });
-$('q').addEventListener('input', (e) => { state.q = e.target.value; renderTable(); });
-$('changed').addEventListener('change', (e) => { state.changedOnly = e.target.checked; renderTable(); });
+$('q').addEventListener('input', (e) => { own(); state.q = e.target.value; if (state.data) renderTable(); });
+$('changed').addEventListener('change', (e) => { own(); state.changedOnly = e.target.checked; if (state.data) renderTable(); });
 load();
 }
 </script>

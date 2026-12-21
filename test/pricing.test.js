@@ -112,3 +112,13 @@ test('cached-input price: kept when listed (including 0), null when absent or in
   const second = merge(first, [rec({ input_cache_read: '0.0000005' })], 't2').snapshot; // price unchanged, cache price appears
   assert.equal(second.models['anthropic/claude-x'].cacheRead, 0.5);
 });
+
+test('max output: read from the source, null when absent, and updated on merge when prices are unchanged', () => {
+  const rec = (extra) => normalize(src([m('openai/gpt-x', 0.000002, 0.00001, extra)]))[0];
+  assert.equal(rec({ top_provider: { max_completion_tokens: 128000 } }).maxOutput, 128000);
+  assert.equal(rec({ top_provider: { max_completion_tokens: null } }).maxOutput, null);
+  assert.equal(rec({}).maxOutput, null);
+  const first = merge(emptySnapshot(), [rec({})], 't1').snapshot;
+  const second = merge(first, [rec({ top_provider: { max_completion_tokens: 128000 } })], 't2').snapshot;
+  assert.equal(second.models['openai/gpt-x'].maxOutput, 128000);
+});
