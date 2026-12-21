@@ -8,6 +8,17 @@
 
   const fits = (m, needs = [], minCtx = 0) => needs.every((k) => m[k] === true) && (!minCtx || (m.context || 0) >= minCtx);
 
+  // Still offered: the source lists it and its end date, if any, has not passed. `today` is YYYY-MM-DD.
+  const isLive = (m, today) => !m.delistedAt && !(m.expires && m.expires < today);
+
+  // Where a model is in its life: 'gone', 'ends' (with a date), 'new' (released in the last 30 days), or null.
+  function stage(m, today) {
+    if (!isLive(m, today)) return { kind: 'gone', text: 'No longer listed' };
+    if (m.expires) return { kind: 'ends', text: 'Ends ' + m.expires };
+    const age = (Date.parse(today) - Date.parse(m.released)) / 864e5;
+    return age <= 30 ? { kind: 'new', text: 'New' } : null; // no release date gives NaN, which is never <= 30
+  }
+
   // Add or remove a model from the short list. Returns the same list when it is already full.
   function toggle(list, id) {
     if (list.includes(id)) return list.filter((x) => x !== id);
@@ -24,6 +35,6 @@
     return values.flatMap((v, i) => (v != null && show(v) === top ? [i] : []));
   }
 
-  const api = { NEEDS, CONTEXTS, MAX_COMPARE, fits, toggle, best };
+  const api = { NEEDS, CONTEXTS, MAX_COMPARE, fits, isLive, stage, toggle, best };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Choose = api;
 })(typeof window !== 'undefined' ? window : globalThis);

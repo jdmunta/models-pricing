@@ -133,3 +133,23 @@ test('capabilities: true or false from the source, null when it does not say, an
   assert.deepEqual(pick(s), { images: true, tools: false, openWeights: false });
   assert.equal(s.firstSeen, 't1'); assert.equal(s.originalInput, 2); assert.equal(s.history.length, 1);
 });
+
+test('a model the source stops listing is kept and marked once, and unmarked if it returns', () => {
+  const both = normalize(src([m('openai/a', 0.000002, 0.00001), m('openai/b', 0.000001, 0.000002)]));
+  const r1 = merge(emptySnapshot(), both, 't1');
+  const r2 = merge(r1.snapshot, both.slice(0, 1), 't2');
+  assert.deepEqual(r2.changes.delisted, ['openai/b']);
+  assert.equal(r2.snapshot.models['openai/b'].delistedAt, 't2');
+  assert.equal(r2.snapshot.models['openai/b'].input, 1);
+  const r3 = merge(r2.snapshot, both.slice(0, 1), 't3');
+  assert.deepEqual(r3.changes.delisted, []);
+  assert.equal(r3.snapshot.models['openai/b'].delistedAt, 't2', 'keeps the date it first went missing');
+  assert.equal(merge(r3.snapshot, both, 't4').snapshot.models['openai/b'].delistedAt, null);
+  assert.equal(r1.snapshot.models['openai/b'].delistedAt, null, 'merge must not mutate the old snapshot');
+});
+
+test('end date: kept as a day, null when absent or malformed', () => {
+  const e = (expiration_date) => normalize(src([m('openai/a', 0.000002, 0.00001, { expiration_date })]))[0].expires;
+  assert.equal(e('2026-12-28'), '2026-12-28'); assert.equal(e('2026-12-28T10:00:00Z'), '2026-12-28');
+  assert.equal(e(null), null); assert.equal(e('soon'), null); assert.equal(e(undefined), null);
+});

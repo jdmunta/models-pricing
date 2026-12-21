@@ -1,6 +1,6 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
-  "lastRefreshed": "2026-12-21T05:00:49.569Z",
+  "lastRefreshed": "2026-12-21T05:11:45.710Z",
   "models": {
     "openai/gpt-6.3-astra": {
       "id": "openai/gpt-6.3-astra",
@@ -30,7 +30,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-nano-banana-3": {
       "id": "google/gemini-nano-banana-3",
@@ -56,7 +58,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-4-neon": {
       "id": "google/gemini-4-neon",
@@ -82,7 +86,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.2-astra-pro": {
       "id": "openai/gpt-6.2-astra-pro",
@@ -108,7 +114,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.2-astra": {
       "id": "openai/gpt-6.2-astra",
@@ -138,7 +146,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.2-sol-pro": {
       "id": "openai/gpt-6.2-sol-pro",
@@ -164,7 +174,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.2-sol": {
       "id": "openai/gpt-6.2-sol",
@@ -194,7 +206,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-4-hydrogen": {
       "id": "google/gemini-4-hydrogen",
@@ -220,7 +234,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-4-carbon": {
       "id": "google/gemini-4-carbon",
@@ -246,7 +262,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-fable-5.2": {
       "id": "anthropic/claude-fable-5.2",
@@ -272,7 +290,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-mythos-5.2": {
       "id": "anthropic/claude-mythos-5.2",
@@ -298,7 +318,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-omni-1.2-flash": {
       "id": "google/gemini-omni-1.2-flash",
@@ -324,7 +346,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-omni-1.1-flash": {
       "id": "google/gemini-omni-1.1-flash",
@@ -350,7 +374,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-cyber": {
       "id": "openai/gpt-5.6-cyber",
@@ -376,7 +402,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-mythos-5": {
       "id": "anthropic/claude-mythos-5",
@@ -402,7 +430,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-mythos-5.1": {
       "id": "anthropic/claude-mythos-5.1",
@@ -428,7 +458,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.1-terra-pro": {
       "id": "openai/gpt-6.1-terra-pro",
@@ -454,7 +486,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.1-terra": {
       "id": "openai/gpt-6.1-terra",
@@ -480,7 +514,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-4-argon": {
       "id": "google/gemini-4-argon",
@@ -506,7 +542,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-haiku-5.5": {
       "id": "anthropic/claude-haiku-5.5",
@@ -536,7 +574,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-nano-banana-2.1": {
       "id": "google/gemini-nano-banana-2.1",
@@ -562,7 +602,9 @@
       "maxOutput": 58982,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.1-sol-pro": {
       "id": "openai/gpt-6.1-sol-pro",
@@ -588,7 +630,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6.1-sol": {
       "id": "openai/gpt-6.1-sol",
@@ -618,7 +662,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-sonnet-5.5": {
       "id": "anthropic/claude-sonnet-5.5",
@@ -648,7 +694,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-luna-pro": {
       "id": "openai/gpt-6-luna-pro",
@@ -674,7 +722,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-luna": {
       "id": "openai/gpt-6-luna",
@@ -704,7 +754,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-sol-pro": {
       "id": "openai/gpt-6-sol-pro",
@@ -730,7 +782,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-sol": {
       "id": "openai/gpt-6-sol",
@@ -760,7 +814,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-5.5": {
       "id": "anthropic/claude-opus-5.5",
@@ -790,7 +846,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "x-ai/grok-4.7": {
       "id": "x-ai/grok-4.7",
@@ -820,7 +878,9 @@
       "maxOutput": 450000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-astra": {
       "id": "openai/gpt-6-astra",
@@ -850,7 +910,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-6-astra-pro": {
       "id": "openai/gpt-6-astra-pro",
@@ -876,7 +938,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.8-flash": {
       "id": "google/gemini-3.8-flash",
@@ -902,7 +966,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-fable-5.1": {
       "id": "anthropic/claude-fable-5.1",
@@ -928,7 +994,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.7-flash": {
       "id": "google/gemini-3.7-flash",
@@ -954,7 +1022,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-28",
+      "delistedAt": null
     },
     "x-ai/grok-4.6": {
       "id": "x-ai/grok-4.6",
@@ -980,7 +1050,9 @@
       "maxOutput": 450000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-5": {
       "id": "anthropic/claude-opus-5",
@@ -1010,7 +1082,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.6-flash": {
       "id": "google/gemini-3.6-flash",
@@ -1036,7 +1110,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-28",
+      "delistedAt": null
     },
     "google/gemini-3.5-flash-lite": {
       "id": "google/gemini-3.5-flash-lite",
@@ -1062,7 +1138,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-luna-pro": {
       "id": "openai/gpt-5.6-luna-pro",
@@ -1088,7 +1166,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-luna": {
       "id": "openai/gpt-5.6-luna",
@@ -1118,7 +1198,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-terra-pro": {
       "id": "openai/gpt-5.6-terra-pro",
@@ -1144,7 +1226,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-terra": {
       "id": "openai/gpt-5.6-terra",
@@ -1170,7 +1254,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-sol-pro": {
       "id": "openai/gpt-5.6-sol-pro",
@@ -1196,7 +1282,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.6-sol": {
       "id": "openai/gpt-5.6-sol",
@@ -1226,7 +1314,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "x-ai/grok-4.5": {
       "id": "x-ai/grok-4.5",
@@ -1252,7 +1342,9 @@
       "maxOutput": 450000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-sonnet-5": {
       "id": "anthropic/claude-sonnet-5",
@@ -1282,7 +1374,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.1-flash-lite-image": {
       "id": "google/gemini-3.1-flash-lite-image",
@@ -1308,7 +1402,9 @@
       "maxOutput": 58982,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.1-flash-image": {
       "id": "google/gemini-3.1-flash-image",
@@ -1334,7 +1430,9 @@
       "maxOutput": 58982,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3-pro-image": {
       "id": "google/gemini-3-pro-image",
@@ -1360,7 +1458,9 @@
       "maxOutput": 32768,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-fable-5": {
       "id": "anthropic/claude-fable-5",
@@ -1386,7 +1486,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-4.8": {
       "id": "anthropic/claude-opus-4.8",
@@ -1416,7 +1518,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.5-flash": {
       "id": "google/gemini-3.5-flash",
@@ -1442,7 +1546,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.1-flash-lite": {
       "id": "google/gemini-3.1-flash-lite",
@@ -1468,7 +1574,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-chat-latest": {
       "id": "openai/gpt-chat-latest",
@@ -1494,7 +1602,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "x-ai/grok-4.3": {
       "id": "x-ai/grok-4.3",
@@ -1520,7 +1630,9 @@
       "maxOutput": 900000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.5-pro": {
       "id": "openai/gpt-5.5-pro",
@@ -1546,7 +1658,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.5": {
       "id": "openai/gpt-5.5",
@@ -1572,7 +1686,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.4-image-2": {
       "id": "openai/gpt-5.4-image-2",
@@ -1598,7 +1714,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-4.7": {
       "id": "anthropic/claude-opus-4.7",
@@ -1628,7 +1746,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-4-26b-a4b-it": {
       "id": "google/gemma-4-26b-a4b-it",
@@ -1668,7 +1788,9 @@
       "maxOutput": 235929,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-4-31b-it": {
       "id": "google/gemma-4-31b-it",
@@ -1698,7 +1820,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "x-ai/grok-4.20-multi-agent": {
       "id": "x-ai/grok-4.20-multi-agent",
@@ -1724,7 +1848,9 @@
       "maxOutput": 1800000,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "x-ai/grok-4.20": {
       "id": "x-ai/grok-4.20",
@@ -1750,7 +1876,9 @@
       "maxOutput": 1800000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.4-nano": {
       "id": "openai/gpt-5.4-nano",
@@ -1776,7 +1904,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.4-mini": {
       "id": "openai/gpt-5.4-mini",
@@ -1802,7 +1932,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.4-pro": {
       "id": "openai/gpt-5.4-pro",
@@ -1828,7 +1960,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.4": {
       "id": "openai/gpt-5.4",
@@ -1854,7 +1988,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.1-flash-lite-preview": {
       "id": "google/gemini-3.1-flash-lite-preview",
@@ -1880,7 +2016,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2026-12-28",
+      "delistedAt": null
     },
     "google/gemini-3.1-flash-image-preview": {
       "id": "google/gemini-3.1-flash-image-preview",
@@ -1906,7 +2044,9 @@
       "maxOutput": 58982,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2026-12-28",
+      "delistedAt": null
     },
     "google/gemini-3.1-pro-preview-customtools": {
       "id": "google/gemini-3.1-pro-preview-customtools",
@@ -1932,7 +2072,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.3-codex": {
       "id": "openai/gpt-5.3-codex",
@@ -1958,7 +2100,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3.1-pro-preview": {
       "id": "google/gemini-3.1-pro-preview",
@@ -1984,7 +2128,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-sonnet-4.6": {
       "id": "anthropic/claude-sonnet-4.6",
@@ -2014,7 +2160,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-4.6": {
       "id": "anthropic/claude-opus-4.6",
@@ -2044,7 +2192,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-audio": {
       "id": "openai/gpt-audio",
@@ -2070,7 +2220,9 @@
       "maxOutput": 16384,
       "images": false,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-20",
+      "delistedAt": null
     },
     "openai/gpt-audio-mini": {
       "id": "openai/gpt-audio-mini",
@@ -2096,7 +2248,9 @@
       "maxOutput": 16384,
       "images": false,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-20",
+      "delistedAt": null
     },
     "openai/gpt-5.2-codex": {
       "id": "openai/gpt-5.2-codex",
@@ -2122,7 +2276,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3-flash-preview": {
       "id": "google/gemini-3-flash-preview",
@@ -2148,7 +2304,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.2-chat": {
       "id": "openai/gpt-5.2-chat",
@@ -2174,7 +2332,9 @@
       "maxOutput": 32000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.2-pro": {
       "id": "openai/gpt-5.2-pro",
@@ -2200,7 +2360,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.2": {
       "id": "openai/gpt-5.2",
@@ -2226,7 +2388,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.1-codex-max": {
       "id": "openai/gpt-5.1-codex-max",
@@ -2252,7 +2416,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-4.5": {
       "id": "anthropic/claude-opus-4.5",
@@ -2282,7 +2448,9 @@
       "maxOutput": 64000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-3-pro-image-preview": {
       "id": "google/gemini-3-pro-image-preview",
@@ -2308,7 +2476,9 @@
       "maxOutput": 32768,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2026-12-28",
+      "delistedAt": null
     },
     "openai/gpt-5.1": {
       "id": "openai/gpt-5.1",
@@ -2334,7 +2504,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.1-codex": {
       "id": "openai/gpt-5.1-codex",
@@ -2360,7 +2532,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5.1-codex-mini": {
       "id": "openai/gpt-5.1-codex-mini",
@@ -2386,7 +2560,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-oss-safeguard-20b": {
       "id": "openai/gpt-oss-safeguard-20b",
@@ -2416,7 +2592,9 @@
       "maxOutput": 65536,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-haiku-4.5": {
       "id": "anthropic/claude-haiku-4.5",
@@ -2446,7 +2624,9 @@
       "maxOutput": 64000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-2.5-flash-image": {
       "id": "google/gemini-2.5-flash-image",
@@ -2472,7 +2652,9 @@
       "maxOutput": 8192,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-03-15",
+      "delistedAt": null
     },
     "anthropic/claude-sonnet-4.5": {
       "id": "anthropic/claude-sonnet-4.5",
@@ -2502,7 +2684,9 @@
       "maxOutput": 64000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5": {
       "id": "openai/gpt-5",
@@ -2528,7 +2712,9 @@
       "maxOutput": 128000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-02-09",
+      "delistedAt": null
     },
     "openai/gpt-5-mini": {
       "id": "openai/gpt-5-mini",
@@ -2554,7 +2740,9 @@
       "maxOutput": 360000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-5-nano": {
       "id": "openai/gpt-5-nano",
@@ -2580,7 +2768,9 @@
       "maxOutput": 360000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-02-09",
+      "delistedAt": null
     },
     "openai/gpt-oss-120b": {
       "id": "openai/gpt-oss-120b",
@@ -2615,7 +2805,9 @@
       "maxOutput": 117964,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-oss-20b": {
       "id": "openai/gpt-oss-20b",
@@ -2645,7 +2837,9 @@
       "maxOutput": 117964,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "anthropic/claude-opus-4.1": {
       "id": "anthropic/claude-opus-4.1",
@@ -2675,7 +2869,9 @@
       "maxOutput": 32000,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-08",
+      "delistedAt": null
     },
     "google/gemini-2.5-flash-lite": {
       "id": "google/gemini-2.5-flash-lite",
@@ -2701,7 +2897,9 @@
       "maxOutput": 65535,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-2.5-pro-preview": {
       "id": "google/gemini-2.5-pro-preview",
@@ -2727,7 +2925,9 @@
       "maxOutput": 65536,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2026-12-28",
+      "delistedAt": null
     },
     "meta-llama/llama-guard-4-12b": {
       "id": "meta-llama/llama-guard-4-12b",
@@ -2753,7 +2953,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": false,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4.1": {
       "id": "openai/gpt-4.1",
@@ -2779,7 +2981,9 @@
       "maxOutput": 32768,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4.1-mini": {
       "id": "openai/gpt-4.1-mini",
@@ -2805,7 +3009,9 @@
       "maxOutput": 32768,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-14",
+      "delistedAt": null
     },
     "openai/gpt-4.1-nano": {
       "id": "openai/gpt-4.1-nano",
@@ -2831,7 +3037,9 @@
       "maxOutput": 942818,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-4-maverick": {
       "id": "meta-llama/llama-4-maverick",
@@ -2857,7 +3065,9 @@
       "maxOutput": 32768,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-4-scout": {
       "id": "meta-llama/llama-4-scout",
@@ -2883,7 +3093,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-3-4b-it": {
       "id": "google/gemma-3-4b-it",
@@ -2909,7 +3121,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": false,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-3-12b-it": {
       "id": "google/gemma-3-12b-it",
@@ -2935,7 +3149,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-3-27b-it": {
       "id": "google/gemma-3-27b-it",
@@ -2961,7 +3177,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-3.3-70b-instruct": {
       "id": "meta-llama/llama-3.3-70b-instruct",
@@ -2991,7 +3209,9 @@
       "maxOutput": 32768,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o-2024-11-20": {
       "id": "openai/gpt-4o-2024-11-20",
@@ -3017,7 +3237,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-3.2-3b-instruct": {
       "id": "meta-llama/llama-3.2-3b-instruct",
@@ -3043,7 +3265,9 @@
       "maxOutput": 117964,
       "images": false,
       "tools": false,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o-2024-08-06": {
       "id": "openai/gpt-4o-2024-08-06",
@@ -3069,7 +3293,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-3.1-70b-instruct": {
       "id": "meta-llama/llama-3.1-70b-instruct",
@@ -3099,7 +3325,9 @@
       "maxOutput": 8192,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "meta-llama/llama-3.1-8b-instruct": {
       "id": "meta-llama/llama-3.1-8b-instruct",
@@ -3129,7 +3357,9 @@
       "maxOutput": 117964,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o-mini": {
       "id": "openai/gpt-4o-mini",
@@ -3155,7 +3385,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o-mini-2024-07-18": {
       "id": "openai/gpt-4o-mini-2024-07-18",
@@ -3181,7 +3413,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemma-2-27b-it": {
       "id": "google/gemma-2-27b-it",
@@ -3207,7 +3441,9 @@
       "maxOutput": 2048,
       "images": false,
       "tools": false,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o": {
       "id": "openai/gpt-4o",
@@ -3233,7 +3469,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "openai/gpt-4o-2024-05-13": {
       "id": "openai/gpt-4o-2024-05-13",
@@ -3259,7 +3497,9 @@
       "maxOutput": 4096,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": "2027-01-13",
+      "delistedAt": null
     },
     "meta/muse-ember-1.1": {
       "id": "meta/muse-ember-1.1",
@@ -3285,7 +3525,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-ember": {
       "id": "meta/muse-ember",
@@ -3311,7 +3553,9 @@
       "maxOutput": 524288,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-spark-open": {
       "id": "meta/muse-spark-open",
@@ -3337,7 +3581,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-wonder": {
       "id": "meta/muse-wonder",
@@ -3363,7 +3609,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-spark-1.3-contributor": {
       "id": "meta/muse-spark-1.3-contributor",
@@ -3385,7 +3633,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.002
+      "cacheRead": 0.002,
+      "delistedAt": "2026-12-21T05:11:45.710Z"
     },
     "meta/muse-spark-1.3": {
       "id": "meta/muse-spark-1.3",
@@ -3411,7 +3660,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-spark-1.2-contributor": {
       "id": "meta/muse-spark-1.2-contributor",
@@ -3433,7 +3684,8 @@
         }
       ],
       "bedrock": null,
-      "cacheRead": 0.002
+      "cacheRead": 0.002,
+      "delistedAt": "2026-12-21T05:11:45.710Z"
     },
     "meta/muse-glimmer-30b": {
       "id": "meta/muse-glimmer-30b",
@@ -3464,7 +3716,9 @@
       "maxOutput": 16384,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-spark-1.2": {
       "id": "meta/muse-spark-1.2",
@@ -3490,7 +3744,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-spark-1.1": {
       "id": "meta/muse-spark-1.1",
@@ -3516,7 +3772,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "amazon/ergo-1.0": {
       "id": "amazon/ergo-1.0",
@@ -3546,7 +3804,9 @@
       "maxOutput": 131072,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "nvidia/nemotron-3.5-super-vl": {
       "id": "nvidia/nemotron-3.5-super-vl",
@@ -3572,7 +3832,9 @@
       "maxOutput": 943718,
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "ibm-granite/granite-4.2-8b": {
       "id": "ibm-granite/granite-4.2-8b",
@@ -3598,7 +3860,9 @@
       "maxOutput": 117964,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "nvidia/nemotron-3.5-lightning": {
       "id": "nvidia/nemotron-3.5-lightning",
@@ -3629,7 +3893,9 @@
       "maxOutput": 235929,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "nvidia/nemotron-3-ultra-550b-a55b": {
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
@@ -3660,7 +3926,9 @@
       "maxOutput": 235929,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "nvidia/nemotron-3-super-120b-a12b": {
       "id": "nvidia/nemotron-3-super-120b-a12b",
@@ -3686,7 +3954,9 @@
       "maxOutput": 16384,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "nvidia/nemotron-3-nano-30b-a3b": {
       "id": "nvidia/nemotron-3-nano-30b-a3b",
@@ -3712,7 +3982,9 @@
       "maxOutput": 235929,
       "images": false,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "amazon/nova-2-lite-v1": {
       "id": "amazon/nova-2-lite-v1",
@@ -3742,7 +4014,9 @@
       "maxOutput": 65535,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "perplexity/sonar-pro-search": {
       "id": "perplexity/sonar-pro-search",
@@ -3768,7 +4042,9 @@
       "maxOutput": 8000,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "perplexity/sonar-reasoning-pro": {
       "id": "perplexity/sonar-reasoning-pro",
@@ -3794,7 +4070,9 @@
       "maxOutput": 115200,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "perplexity/sonar-pro": {
       "id": "perplexity/sonar-pro",
@@ -3820,7 +4098,9 @@
       "maxOutput": 8000,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "perplexity/sonar-deep-research": {
       "id": "perplexity/sonar-deep-research",
@@ -3846,7 +4126,9 @@
       "maxOutput": 115200,
       "images": false,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "perplexity/sonar": {
       "id": "perplexity/sonar",
@@ -3872,7 +4154,9 @@
       "maxOutput": 114364,
       "images": true,
       "tools": false,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "microsoft/phi-4": {
       "id": "microsoft/phi-4",
@@ -3898,7 +4182,9 @@
       "maxOutput": 14745,
       "images": false,
       "tools": false,
-      "openWeights": true
+      "openWeights": true,
+      "expires": "2026-12-31",
+      "delistedAt": null
     },
     "amazon/nova-lite-v1": {
       "id": "amazon/nova-lite-v1",
@@ -3928,7 +4214,9 @@
       "maxOutput": 5120,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "amazon/nova-micro-v1": {
       "id": "amazon/nova-micro-v1",
@@ -3958,7 +4246,9 @@
       "maxOutput": 5120,
       "images": false,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "amazon/nova-pro-v1": {
       "id": "amazon/nova-pro-v1",
@@ -3988,7 +4278,9 @@
       "maxOutput": 5120,
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     },
     "meta/muse-glimmer-1.5": {
       "id": "meta/muse-glimmer-1.5",
@@ -4014,7 +4306,9 @@
       ],
       "images": true,
       "tools": true,
-      "openWeights": true
+      "openWeights": true,
+      "expires": null,
+      "delistedAt": null
     },
     "google/gemini-helium": {
       "id": "google/gemini-helium",
@@ -4040,7 +4334,9 @@
       ],
       "images": true,
       "tools": true,
-      "openWeights": false
+      "openWeights": false,
+      "expires": null,
+      "delistedAt": null
     }
   }
 }

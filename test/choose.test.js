@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { fits, toggle, best, MAX_COMPARE } = require('../public/choose');
+const { fits, isLive, stage, toggle, best, MAX_COMPARE } = require('../public/choose');
 
 test('a model fits only when every must-have is known to be true', () => {
   const m = { images: true, tools: false, context: 200000 };
@@ -29,4 +29,15 @@ test('best marks the lowest or largest, ties included, and nothing when values a
   const m = (n) => (n / 1e6).toFixed(2) + 'M';
   assert.deepEqual(best([1050000, 1048576, 1000000], 'max', m), [0, 1], 'values that read the same share the mark');
   assert.deepEqual(best([1050000, 1048576], 'max', m), []);
+});
+
+test('stage: no longer listed, then end date, then new; the end day itself still counts as offered', () => {
+  const t = '2026-12-28', kind = (m) => stage(m, t)?.kind;
+  assert.equal(kind({ delistedAt: 't', released: '2026-12-27' }), 'gone');
+  assert.equal(kind({ expires: '2026-12-28' }), 'ends');
+  assert.equal(kind({ expires: '2026-12-27' }), 'gone');
+  assert.equal(isLive({ expires: '2026-12-28' }, t), true);
+  assert.equal(kind({ released: '2026-11-28' }), 'new', '30 days ago');
+  assert.equal(kind({ released: '2026-11-27' }), undefined, '31 days ago');
+  assert.equal(kind({ released: null }), undefined);
 });

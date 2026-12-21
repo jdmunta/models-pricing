@@ -13,6 +13,7 @@ Prices are in US dollars per 1 million tokens (about 750,000 words). *Input* is 
 - **What would it cost per month?** Pick a workload (chat assistant, document Q&A, content writing, high-volume API, or your own token counts) and how much of the input is read from the prompt cache, and see the monthly bill per model, on log graph paper. Cached input uses each model's cached-input price; models without one pay full input price, and one-off cache-write surcharges are not included.
 - **Must-haves**: show only models that read images, use tools, have open weights or a minimum context window; the table and the cost charts both follow.
 - **Compare side by side**: put 2 to 4 models next to each other: monthly cost for your workload, prices, context, max output and capabilities.
+- **New, ending and unlisted models**: each refresh adds newly released models, tags recent ones, shows the end date when OpenRouter gives one, and marks models it no longer lists (kept in the table, left out of the charts).
 - **Copy link**: puts the current view (token volumes, cache share, comparison, must-haves, chosen models, filters, search, sort) in a link, so a colleague opens the same comparison. Their own saved settings stay as they were until they change something.
 - **Input vs output price map**: every model on log–log graph paper, coloured by company and labelled in place, with dashed lines of equal monthly cost for your workload.
 - **Same model, bought direct or on AWS Bedrock**: which models cost more (or less) on Bedrock.

@@ -104,6 +104,9 @@ td.cache small{display:block;color:var(--mute);font-size:12px}
 #cmpbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;padding:8px 8px 8px 16px;border-radius:28px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap}
 #cmpbar[hidden]{display:none}
 #cmpbar button{min-height:40px;border-radius:20px;border:0;font-size:14px;font-weight:600}
+.tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:12px;line-height:18px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.tag.new{color:var(--ac)}.tag.ends{color:light-dark(#8a4b00,#f6c453)}.tag.gone{color:var(--mute)}
+#cmpBox .tag{margin:2px 0 2px 6px}
 .callout{border-left:3px solid var(--ac);padding:8px 12px;margin:4px 0 14px;font-size:14px;color:var(--mute);max-width:110ch}
 .callout b{color:var(--ink)}
 .callout a{color:var(--ac)}
@@ -283,7 +286,7 @@ footer a{color:var(--ac)}
   </div>
 
   <h2 id="models">All models and prices</h2>
-  <p class="sub">Cached input is the price for input tokens read from the provider's prompt cache (repeated system prompts, documents, conversation history); “–” means no cache price is listed. Context is the most text a model can take in at once, and max output the longest single reply, both in tokens (1K = 1,000 tokens, about 750 words). Original price is the first price this dashboard recorded for the model. Change compares current input + output with it.</p>
+  <p class="sub">Cached input is the price for input tokens read from the provider's prompt cache (repeated system prompts, documents, conversation history); “–” means no cache price is listed. Context is the most text a model can take in at once, and max output the longest single reply, both in tokens (1K = 1,000 tokens, about 750 words). Original price is the first price this dashboard recorded for the model. Change compares current input + output with it. “Ends” is the last day OpenRouter plans to list a model; “No longer listed” models keep their last price here but are left out of the charts.</p>
   <div class="needs" data-needs></div>
   <div class="controls">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -361,6 +364,11 @@ if (shared) {
 const own = () => { if (shared) { shared = null; window.history.replaceState(null, '', location.pathname + location.hash); } };
 const save = () => { own(); try { localStorage.setItem('mp-view', JSON.stringify({ sort: state.sort, dir: state.dir, needs: state.needs, minCtx: state.minCtx, compare: state.compare })); localStorage.setItem('mp-prov', JSON.stringify([...state.providers])); } catch {} };
 
+const today = () => new Date().toISOString().slice(0, 10);
+const live = () => { const t = today(); return state.data.models.filter((m) => Choose.isLive(m, t)); }; // charts and summaries leave out models no longer offered
+const STAGE_TIP = { gone: 'OpenRouter no longer lists this model; the price is the last one recorded', ends: 'The last day OpenRouter plans to list this model; check with the maker before you build on it', new: 'Released in the last 30 days' };
+const tag = (m) => { const s = Choose.stage(m, today()); return s ? ` <span class="tag ${s.kind}" title="${STAGE_TIP[s.kind]}">${esc(s.text)}</span>` : ''; };
+const ends = (m) => (Choose.isLive(m, today()) && m.expires ? ` · ends ${m.expires}` : '');
 const fits = (m) => Choose.fits(m, state.needs, state.minCtx);
 
 function rows() {
@@ -393,7 +401,7 @@ function renderTable() {
     const c = change(m);
     return `<tr data-id="${esc(m.id)}">
       <td><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(P[m.provider].name)}</td>
-      <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><button type="button" class="try" data-cmp="${esc(m.id)}" aria-pressed="${state.compare.includes(m.id)}">${state.compare.includes(m.id) ? '✓ Comparing' : 'Compare'}</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a></small></td>
+      <td>${esc(m.name)}<button type="button" class="try" data-try="${esc(m.id)}" title="Get a curl command for this model">Try</button><button type="button" class="try" data-cmp="${esc(m.id)}" aria-pressed="${state.compare.includes(m.id)}">${state.compare.includes(m.id) ? '✓ Comparing' : 'Compare'}</button><small><a class="oid" href="https://openrouter.ai/${esc(m.id)}" target="_blank" rel="noopener" title="Open this model's price page on OpenRouter">${esc(m.id)}</a>${tag(m)}</small></td>
       <td>${money(m.input)}</td><td>${money(m.output)}</td>
       <td class="cache" title="${m.cacheRead == null ? 'No cache price listed: cached input is billed at the normal input price' : 'Price per 1M input tokens read from the prompt cache'}">${m.cacheRead == null ? '–' : money(m.cacheRead) + (m.input ? `<small>${Math.round(m.cacheRead / m.input * 100)}% of input</small>` : '')}</td>
       <td>${ctx(m.context)}</td><td>${ctx(m.maxOutput)}</td>
@@ -424,7 +432,7 @@ function bedrockTile(models) {
 }
 
 function renderSummary() {
-  const P = state.data.providers, models = state.data.models;
+  const P = state.data.providers, models = live();
   const by = (k) => models.filter((m) => m.provider === k);
   $('tiles').innerHTML = Object.entries(P).map(([k, p]) => {
     const ms = by(k);
@@ -450,7 +458,7 @@ const measure = document.createElement('canvas').getContext('2d');
 
 // Log-scale strip with a short label beside each dot; labels stack into lanes so none overlap.
 function drawStrip() {
-  const P = state.data.providers, models = state.data.models;
+  const P = state.data.providers, models = live();
   if (!models.length) return;
   const min = Math.min(...models.map((m) => m.input)), max = Math.max(...models.map((m) => m.input));
   const lo = Math.log10(min), span = Math.log10(max) - lo || 1;
@@ -482,7 +490,7 @@ function drawStrip() {
 
 function showTip(el) {
   const m = state.data.models.find((x) => x.id === el.dataset.id); if (!m) return;
-  tipAt(el, [m.name, `${money(m.input)} in / ${money(m.output)} out per 1M`, `Original ${money(m.originalInput)} / ${money(m.originalOutput)}`, m.bedrock ? `AWS Bedrock ${money(m.bedrock.input)} / ${money(m.bedrock.output)}` : 'Not on AWS Bedrock', `Context ${ctx(m.context)}${m.maxOutput ? ` · max output ${ctx(m.maxOutput)}` : ''} · released ${m.released || '–'}`]);
+  tipAt(el, [m.name, `${money(m.input)} in / ${money(m.output)} out per 1M`, `Original ${money(m.originalInput)} / ${money(m.originalOutput)}`, m.bedrock ? `AWS Bedrock ${money(m.bedrock.input)} / ${money(m.bedrock.output)}` : 'Not on AWS Bedrock', `Context ${ctx(m.context)}${m.maxOutput ? ` · max output ${ctx(m.maxOutput)}` : ''} · released ${m.released || '–'}${ends(m)}`]);
 }
 function tipAt(el, lines) {
   const tip = $('tip');
@@ -530,6 +538,7 @@ function paper(x, y, box, fmtX, fmtY) {
   }
   return g + `<rect class="frame" x="${box.l}" y="${box.t}" width="${box.r - box.l}" height="${box.b - box.t}"/>`;
 }
+const textW = (text, font) => { measure.font = font; return measure.measureText(text).width; };
 const fit = (text, px, font = '13px Inter, system-ui, sans-serif') => {
   measure.font = font; if (measure.measureText(text).width <= px) return text;
   while (text.length > 1 && measure.measureText(text + '…').width > px) text = text.slice(0, -1);
@@ -547,11 +556,15 @@ function dotPlot(svg, rows, unitLabel) {
   rows.forEach((r, i) => {
     const top = T + i * rowH, cy = narrow ? top + 32 : top + rowH / 2;
     g += `<line class="gmin" x1="${L}" x2="${R}" y1="${top + rowH}" y2="${top + rowH}"/>`;
-    g += `<g class="brow" tabindex="0" data-row="${esc(r.key)}" role="button" aria-label="${esc(r.name)}, ${esc(r.sub)}, ${esc(r.label)}">`;
+    g += `<g class="brow" tabindex="0" data-row="${esc(r.key)}" role="button" aria-label="${esc(r.name)}, ${esc(r.sub + (r.note || ''))}, ${esc(r.label)}">`;
+    const name = fit(r.name, narrow ? W * 0.6 : L - 24), subFont = '12px Inter, system-ui, sans-serif';
+    // Phone: name and maker share a line. Never cut an end date: drop the maker's name (the dot's colour still says it) instead.
+    const room = narrow ? Math.max(W * 0.35, W - 45 - textW(name, '600 13px Inter, system-ui, sans-serif')) : L - 24;
+    const both = r.sub + (r.note || ''), sub = r.note && fit(both, room, subFont) !== both ? r.note.replace(' · ', r.key.startsWith('bed:') ? 'Bedrock · ' : '') : both;
     g += `<rect class="hit" x="0" y="${top}" width="${W}" height="${rowH}"/>`;
     const lx = narrow ? L : 0, ly = narrow ? top + 14 : cy - 2;
-    g += `<circle cx="${lx + 4}" cy="${ly - 4}" r="4" fill="var(--${esc(r.color)})"/><text class="rl" x="${lx + 13}" y="${ly}">${esc(fit(r.name, (narrow ? W * 0.6 : L - 24)))}</text>`;
-    g += `<text class="rs" x="${narrow ? W - 8 : lx + 13}" y="${narrow ? ly : ly + 14}" ${narrow ? 'text-anchor="end"' : ''}>${esc(fit(r.sub, narrow ? W * 0.35 : L - 24, '12px Inter, system-ui, sans-serif'))}</text>`;
+    g += `<circle cx="${lx + 4}" cy="${ly - 4}" r="4" fill="var(--${esc(r.color)})"/><text class="rl" x="${lx + 13}" y="${ly}">${esc(name)}</text>`;
+    g += `<text class="rs" x="${narrow ? W - 8 : lx + 13}" y="${narrow ? ly : ly + 14}" ${narrow ? 'text-anchor="end"' : ''}>${esc(fit(sub, room, subFont))}</text>`;
     const xs = r.vals.map((v) => x.f(v.v));
     if (xs.length > 1) g += `<line class="conn" x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${cy}" y2="${cy}"/>`;
     r.vals.forEach((v, j) => { g += `<circle class="dot ${v.cls}" cx="${xs[j]}" cy="${cy}" r="6"/>`; });
@@ -662,7 +675,7 @@ function placeLabels(list, all, pos, box, size, name, reserved = [], endsOnly = 
 
 
 function renderCost() {
-  const { inM, outM, cache } = work(), P = state.data.providers, models = state.data.models.filter(fits), view = $('view').value;
+  const { inM, outM, cache } = work(), P = state.data.providers, models = live().filter(fits), view = $('view').value;
   renderCompare();
   if (hlProv && !(hlProv in P)) hlProv = '';
   const hl = hlProv;
@@ -696,7 +709,7 @@ function renderCost() {
       (rows.length > 1 && ratio >= 1.05 ? ` — ${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)}× less than ${hi.m.name}${hi.bed ? ' on Bedrock' : ''} at ${bill(hi.c)}.` : '.');
     dotPlot($('bars'), rows.map((r, i) => {
       const key = (r.bed ? 'bed:' : '') + r.m.id; costRows[key] = r;
-      return { key, name: r.m.name, sub: r.who, color: r.bed ? 'bedrock' : r.m.provider, vals: [{ v: r.c, cls: i === 0 ? 'best' : 'lst' }], label: bill(r.c) };
+      return { key, name: r.m.name, sub: r.who, note: ends(r.m), color: r.bed ? 'bedrock' : r.m.provider, vals: [{ v: r.c, cls: i === 0 ? 'best' : 'lst' }], label: bill(r.c) };
     }), 'Monthly cost, log scale');
     // List price vs Bedrock, only where they differ.
     const pairs = models.filter((m) => m.bedrock).map((m) => ({ m, a: cost(inM, outM, m), b: cost(inM, outM, m.bedrock) }));
@@ -753,7 +766,7 @@ function renderCompare() {
     const top = dir ? Choose.best(vals, dir, show) : [];
     return `<tr><th scope="row">${label}</th>${vals.map((v, i) => `<td${top.includes(i) ? ' class="best"' : ''}>${show(v)}${top.includes(i) ? `<small>${word}</small>` : ''}${note(i, top.includes(i))}</td>`).join('')}</tr>`;
   };
-  $('cmpBox').innerHTML = `<table><thead><tr><td></td>${ms.map((m) => `<th scope="col"><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(m.name)}<small>${esc(P[m.provider].name)}</small><button type="button" class="rm" data-cmp="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">Remove</button></th>`).join('')}</tr></thead><tbody>` +
+  $('cmpBox').innerHTML = `<table><thead><tr><td></td>${ms.map((m) => `<th scope="col"><span class="p" style="background:var(--${esc(m.provider)})"></span>${esc(m.name)}<small>${esc(P[m.provider].name)}</small><div>${tag(m)}</div><button type="button" class="rm" data-cmp="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">Remove</button></th>`).join('')}</tr></thead><tbody>` +
     row(`Monthly cost<small>${toks(inM)} in${cache ? `, ${Math.round(cache * 100)}% cached` : ''} + ${toks(outM)} out</small>`, costs, bill, 'min', 'lowest', (i, isBest) => (!isBest && low > 0 && costs[i] / low >= 1.05 ? `<small>${(costs[i] / low).toFixed(1)}× the lowest</small>` : '')) +
     row('Input per 1M', ms.map((m) => m.input), money, 'min', 'lowest') +
     row('Output per 1M', ms.map((m) => m.output), money, 'min', 'lowest') +
@@ -790,7 +803,7 @@ function costTip(el) {
     ? [`Fresh input ${toks(inM * (1 - cache))} × ${money(r.price.input)} = ${bill(inM * (1 - cache) * r.price.input)}`,
        `Cached input ${toks(inM * cache)} × ${cr == null ? money(r.price.input) + ' (no cache price)' : money(cr)} = ${bill(inM * cache * (cr ?? r.price.input))}`]
     : [`Input ${toks(inM)} × ${money(r.price.input)} = ${bill(inM * r.price.input)}`];
-  tipAt(el, [`${bill(r.c)} per month`, `${r.m.name} · ${r.who}`, ...inLines, `Output ${toks(outM)} × ${money(r.price.output)} = ${bill(outM * r.price.output)}`]);
+  tipAt(el, [`${bill(r.c)} per month`, `${r.m.name} · ${r.who}${ends(r.m)}`, ...inLines, `Output ${toks(outM)} × ${money(r.price.output)} = ${bill(outM * r.price.output)}`]);
 }
 
 // Jump to the table filtered to one provider (and optionally highlight one model).
@@ -866,10 +879,10 @@ async function refresh() {
       banner('ok', `Prices were refreshed ${body.recentMinutes < 1 ? 'less than a minute' : body.recentMinutes + ' minute' + (body.recentMinutes === 1 ? '' : 's')} ago, so these are current. They also refresh automatically every day.`);
       return;
     }
-    const c = body.changes, n = c.changed.length;
+    const c = body.changes, n = c.changed.length, gone = c.delisted?.length || 0;
     const detail = c.changed.slice(0, 5).map((x) => `${x.id} ${money(x.from.input)}/${money(x.from.output)} → ${money(x.to.input)}/${money(x.to.output)}`).join('; ');
-    banner('ok', n || c.added.length
-      ? `Prices updated: ${c.added.length} new model${c.added.length === 1 ? '' : 's'}, ${n} price change${n === 1 ? '' : 's'}${detail ? ': ' + detail : ''}${n > 5 ? '…' : ''}.`
+    banner('ok', n || c.added.length || gone
+      ? `Prices updated: ${c.added.length} new model${c.added.length === 1 ? '' : 's'}, ${n} price change${n === 1 ? '' : 's'}${detail ? ': ' + detail : ''}${n > 5 ? '…' : ''}${gone ? `; ${gone} no longer listed` : ''}.`
       : `Prices are up to date. No changes across ${c.unchanged} models.`);
   } catch (e) {
     banner('err', e.message);
@@ -885,13 +898,13 @@ const play = { id: '', via: 'native' };
 try { Object.assign(play, JSON.parse(localStorage.getItem('mp-play') || '{}')); } catch {}
 function modelOptions(selected, skip = new Set()) {
   const P = state.data.providers, by = {};
-  for (const m of state.data.models) if (!skip.has(m.id)) (by[m.provider] ||= []).push(m);
+  for (const m of live()) if (!skip.has(m.id)) (by[m.provider] ||= []).push(m);
   return Object.keys(P).filter((k) => by[k]).map((k) =>
     `<optgroup label="${esc(P[k].name)}">` + by[k].slice().sort((a, b) => a.name.localeCompare(b.name))
       .map((m) => `<option value="${esc(m.id)}"${m.id === selected ? ' selected' : ''}>${esc(m.name)} · ${money(m.input)} / ${money(m.output)}</option>`).join('') + '</optgroup>').join('');
 }
 function renderPlayOptions() {
-  if (!state.data.models.some((m) => m.id === play.id)) play.id = (state.data.models.find((m) => m.provider === 'anthropic') || state.data.models[0])?.id || '';
+  if (!live().some((m) => m.id === play.id)) play.id = (live().find((m) => m.provider === 'anthropic') || live()[0])?.id || '';
   $('pModel').innerHTML = modelOptions(play.id);
   renderPlay();
 }
